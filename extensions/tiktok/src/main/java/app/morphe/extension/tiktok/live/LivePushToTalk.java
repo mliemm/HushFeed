@@ -55,6 +55,10 @@ public final class LivePushToTalk {
                 @Override public void onActivityResumed(Activity activity) {
                     if (active) {
                         watchKeys(activity);
+                        if (LiveMicrophone.isLiveScreen(activity)) {
+                            host = new WeakReference<>(activity);
+                            tick();
+                        }
                     }
                 }
 
@@ -134,7 +138,9 @@ public final class LivePushToTalk {
         HANDLER.removeCallbacks(TICK);
         try {
             Activity activity = host.get();
-            if (!active || activity == null || LiveRecordChip.pageInFront(activity) == null) {
+            // The host's broadcast screen has no room page, so the screen itself counts.
+            if (!active || activity == null || (!LiveMicrophone.isLiveScreen(activity)
+                    && LiveRecordChip.pageInFront(activity) == null)) {
                 removeChip();
                 return;
             }

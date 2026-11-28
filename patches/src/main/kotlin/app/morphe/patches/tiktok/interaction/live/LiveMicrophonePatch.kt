@@ -34,6 +34,8 @@ private const val LYRAX_RECORD_THREAD =
     "Lcom/ss/lyrax/audio/device/webrtc/WebRtcAudioRecord\$AudioRecordThread;"
 private const val EXTENSION = "Lapp/morphe/extension/tiktok/live/LiveMicrophone;"
 private const val LYRAX_ROUTER = "Lcom/ss/lyrax/audio/device/router/AudioRouteDeviceManager;"
+private const val LYRAX_MODE = "Lcom/ss/lyrax/audio/device/router/device/AudioModeHelper;"
+private const val LYRAX_BUNDLE = "Lcom/ss/lyrax/live_core/utils/base/TEBundle;"
 
 internal enum class CaptureCall(val nativeName: String, val returnType: String) {
     START("nativeStartRecording", "I"),
@@ -200,7 +202,10 @@ val liveMicrophonePatch = bytecodePatch(
         audio.requireControl("enableAudioNoiseDetectionCfg")
 
         val record = mutableClassDefBy(LYRAX_RECORD)
-        if (record.fields.none { it.name == "byteBuffer" }) {
+        // processRecord reads these two by name.
+        if (record.fields.none { it.name == "byteBuffer" && it.type == "Ljava/nio/ByteBuffer;" }
+            || record.fields.none { it.name == "audioRecord" && it.type == "Landroid/media/AudioRecord;" }
+        ) {
             throw PatchException("$PATCH: Lyrax's LIVE record buffer was not found")
         }
         val recorder = record.methods.singleOrNull {
@@ -231,6 +236,27 @@ val liveMicrophonePatch = bytecodePatch(
         release.addInstruction(0, "invoke-static/range {p0 .. p0}, $EXTENSION->unroute(Ljava/lang/Object;)V")
         NATIVE_CAPTURE_CALLS.forEach { (type, calls) -> mutableClassDefBy(type).followNativeCapture(calls) }
 
+        // The LIVE audio engine's setup goes through TEBundle: its media mode and recorder type.
+        val bundle = mutableClassDefBy(LYRAX_BUNDLE)
+        fun bundleSetter(name: String, valueType: String) = bundle.methods.singleOrNull {
+            it.name == name && it.parameters.map { parameter -> parameter.type } == listOf("Ljava/lang/String;", valueType)
+                && it.returnType == "V"
+        } ?: throw PatchException("$PATCH: Lyrax's TEBundle.$name was not found")
+        bundleSetter("setBool", "Z").addInstructions(
+            0,
+            """
+                invoke-static/range {p1 .. p2}, $EXTENSION->bundleBool(Ljava/lang/String;Z)Z
+                move-result p2
+            """,
+        )
+        bundleSetter("setString", "Ljava/lang/String;").addInstructions(
+            0,
+            """
+                invoke-static/range {p1 .. p2}, $EXTENSION->bundleString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+                move-result-object p2
+            """,
+        )
+
         // Lyrax's audio router resets the call mode and stops SCO for a LIVE in media mode.
         val router = mutableClassDefBy(LYRAX_ROUTER).methods.singleOrNull {
             it.name == "setAudioRoute" && it.parameters.map { parameter -> parameter.type } == listOf("I", "Z")
@@ -243,6 +269,19 @@ val liveMicrophonePatch = bytecodePatch(
                 move-result p1
                 invoke-static/range {p2 .. p2}, $EXTENSION->routerMediaMode(Z)Z
                 move-result p2
+            """,
+        )
+
+        // The router and the native engine both change the call mode through this one method.
+        val mode = mutableClassDefBy(LYRAX_MODE).methods.singleOrNull {
+            it.name == "setMode" && it.parameters.map { parameter -> parameter.type } == listOf("I")
+                && it.returnType == "I"
+        } ?: throw PatchException("$PATCH: Lyrax's audio mode setter was not found")
+        mode.addInstructions(
+            0,
+            """
+                invoke-static/range {p1 .. p1}, $EXTENSION->audioMode(I)I
+                move-result p1
             """,
         )
 
@@ -262,8 +301,7 @@ val liveMicrophonePatch = bytecodePatch(
             muteCheck,
             """
                 iget-object v0, p0, $LYRAX_RECORD_THREAD->this${'$'}0:$LYRAX_RECORD
-                iget-object v0, v0, $LYRAX_RECORD->byteBuffer:Ljava/nio/ByteBuffer;
-                invoke-static {v0}, $EXTENSION->processFrame(Ljava/nio/ByteBuffer;)V
+                invoke-static {v0}, $EXTENSION->processRecord(Ljava/lang/Object;)V
             """,
         )
 

@@ -3551,3 +3551,15 @@ Adds a Talk button while you broadcast. Hold it to let the LIVE hear you, and re
 Talk	تحدث
 Hold to talk	اضغط مع الاستمرار للتحدث
 Talking	تتحدث
+LIVE microphone boost	تعزيز ميكروفون البث المباشر
+Makes your voice louder on LIVE when you use the Bluetooth microphone. Earbud microphones are often quiet. A high boost can sound distorted.	يجعل صوتك أعلى في البث المباشر عند استخدام ميكروفون البلوتوث. ميكروفونات سماعات الأذن غالبًا ما تكون منخفضة الصوت. قد يبدو التعزيز العالي مشوّهًا.
+Test microphone	اختبار الميكروفون
+Hear yourself through your earbuds with the boost on, the way your LIVE hears you.	اسمع صوتك عبر سماعات الأذن مع تشغيل التعزيز، كما يسمعك البث المباشر.
+Speak and you hear yourself the way your LIVE would, with the boost on. Use earbuds so the sound doesn't loop through the phone's speaker.	تحدّث وستسمع صوتك كما سيسمعه البث المباشر، مع تشغيل التعزيز. استخدم سماعات الأذن حتى لا يتكرر الصوت عبر مكبر صوت الهاتف.
+Using the Bluetooth headset	يتم استخدام سماعة البلوتوث
+Using the phone's microphone	يتم استخدام ميكروفون الهاتف
+Allow the microphone first	اسمح بالميكروفون أولًا
+The microphone couldn't start. Close apps that use it and try again.	تعذّر تشغيل الميكروفون. أغلق التطبيقات التي تستخدمه وحاول مرة أخرى.
+LIVE noise suppression	كتم الضوضاء في البث المباشر
+Turns down steady background noise like fans, air conditioning and traffic when you use the Bluetooth microphone. Strong removes more but can make your voice sound thinner.	يخفض الضوضاء الثابتة في الخلفية مثل المراوح والمكيفات وحركة المرور عند استخدام ميكروفون البلوتوث. يزيل الخيار القوي ضوضاء أكثر لكنه قد يجعل صوتك أرفع.
+Strong	قوي

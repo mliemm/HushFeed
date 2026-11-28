@@ -646,7 +646,8 @@
     "LIVE microphone": [
       "LIVE_BLUETOOTH_MICROPHONE",
       "LIVE_SOUND_ISOLATION",
-      "LIVE_PUSH_TO_TALK"
+      "LIVE_PUSH_TO_TALK",
+      "LIVE_MIC_BOOST", "LIVE_NOISE_SUPPRESSION"
     ],
     "Location access governor": [
       "BLOCK_LOCATION"

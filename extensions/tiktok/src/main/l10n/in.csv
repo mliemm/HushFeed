@@ -3107,3 +3107,15 @@ Push to talk for LIVE,Tekan untuk bicara di LIVE
 Talk,Bicara
 Hold to talk,Tahan untuk bicara
 Talking,Berbicara
+LIVE microphone boost,Penguat mikrofon LIVE
+Makes your voice louder on LIVE when you use the Bluetooth microphone. Earbud microphones are often quiet. A high boost can sound distorted.,Membuat suaramu lebih keras di LIVE saat kamu memakai mikrofon Bluetooth. Mikrofon earbud sering pelan. Penguatan tinggi bisa terdengar pecah.
+Test microphone,Tes mikrofon
+"Hear yourself through your earbuds with the boost on, the way your LIVE hears you.","Dengarkan suaramu lewat earbud dengan penguat aktif, seperti yang didengar LIVE-mu."
+"Speak and you hear yourself the way your LIVE would, with the boost on. Use earbuds so the sound doesn't loop through the phone's speaker.","Bicaralah dan kamu akan mendengar suaramu seperti yang didengar LIVE-mu, dengan penguat aktif. Gunakan earbud agar suara tidak berulang lewat speaker ponsel."
+Using the Bluetooth headset,Memakai headset Bluetooth
+Using the phone's microphone,Memakai mikrofon ponsel
+Allow the microphone first,Izinkan mikrofon dulu
+The microphone couldn't start. Close apps that use it and try again.,"Mikrofon tidak bisa dimulai. Tutup aplikasi yang memakainya, lalu coba lagi."
+LIVE noise suppression,Peredam bising LIVE
+"Turns down steady background noise like fans, air conditioning and traffic when you use the Bluetooth microphone. Strong removes more but can make your voice sound thinner.","Mengurangi bising latar yang tetap seperti kipas, AC, dan lalu lintas saat kamu memakai mikrofon Bluetooth. Kuat meredam lebih banyak, tapi bisa membuat suaramu terdengar lebih tipis."
+Strong,Kuat

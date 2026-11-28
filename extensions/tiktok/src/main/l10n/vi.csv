@@ -3105,3 +3105,15 @@ Push to talk for LIVE,Nhấn để nói trên LIVE
 Talk,Nói
 Hold to talk,Giữ để nói
 Talking,Đang nói
+LIVE microphone boost,Tăng âm micrô cho LIVE
+Makes your voice louder on LIVE when you use the Bluetooth microphone. Earbud microphones are often quiet. A high boost can sound distorted.,Giúp giọng bạn to hơn trên LIVE khi dùng micrô Bluetooth. Micrô của tai nghe thường nhỏ. Tăng âm cao có thể gây méo tiếng.
+Test microphone,Kiểm tra micrô
+"Hear yourself through your earbuds with the boost on, the way your LIVE hears you.","Nghe chính mình qua tai nghe khi bật tăng âm, giống như LIVE nghe thấy bạn."
+"Speak and you hear yourself the way your LIVE would, with the boost on. Use earbuds so the sound doesn't loop through the phone's speaker.","Hãy nói và bạn sẽ nghe chính mình như LIVE nghe thấy, khi bật tăng âm. Dùng tai nghe để âm thanh không lặp lại qua loa điện thoại."
+Using the Bluetooth headset,Đang dùng tai nghe Bluetooth
+Using the phone's microphone,Đang dùng micrô của điện thoại
+Allow the microphone first,Hãy cho phép micrô trước
+The microphone couldn't start. Close apps that use it and try again.,Không thể bật micrô. Đóng các ứng dụng đang dùng micrô rồi thử lại.
+LIVE noise suppression,Khử tiếng ồn cho LIVE
+"Turns down steady background noise like fans, air conditioning and traffic when you use the Bluetooth microphone. Strong removes more but can make your voice sound thinner.","Giảm tiếng ồn nền đều đặn như quạt, điều hòa và xe cộ khi bạn dùng micrô Bluetooth. Mạnh lọc được nhiều hơn nhưng có thể làm giọng bạn mỏng hơn."
+Strong,Mạnh

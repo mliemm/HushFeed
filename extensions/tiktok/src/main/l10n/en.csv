@@ -283,6 +283,7 @@ Allow storage for TikTok to save profile pictures,Allow storage for TikTok to sa
 Allow storage for TikTok to save sounds,Allow storage for TikTok to save sounds
 Allow storage for TikTok to save stories,Allow storage for TikTok to save stories
 Allow storage for TikTok to save the clip,Allow storage for TikTok to save the clip
+Allow the microphone first,Allow the microphone first
 Allow voice comments,Allow voice comments
 Already marked as not interested,Already marked as not interested
 Already saved. Open TikTok to save another copy.,Already saved. Open TikTok to save another copy.
@@ -913,6 +914,7 @@ Handle or id,Handle or id
 Haptic style,Haptic style
 Haptics on the tabs,Haptics on the tabs
 Hashtags,Hashtags
+"Hear yourself through your earbuds with the boost on, the way your LIVE hears you.","Hear yourself through your earbuds with the boost on, the way your LIVE hears you."
 Help Center,Help Center
 Hid a CAPTCHA. Stuck? Turn off Hide CAPTCHA popups.,Hid a CAPTCHA. Stuck? Turn off Hide CAPTCHA popups.
 Hidden %1$s on this phone,Hidden %1$s on this phone
@@ -1307,7 +1309,9 @@ LIVE feed,LIVE feed
 LIVE feed countries,LIVE feed countries
 LIVE followers range,LIVE followers range
 LIVE for %1$s,LIVE for %1$s
+LIVE microphone boost,LIVE microphone boost
 LIVE name alerts,LIVE name alerts
+LIVE noise suppression,LIVE noise suppression
 LIVE profile card background,LIVE profile card background
 LIVE profile card text,LIVE profile card text
 LIVE recording quality,LIVE recording quality
@@ -1453,6 +1457,7 @@ Make the controls invisible,Make the controls invisible
 "Makes TikTok see the country you pick as your SIM. Your IP address, account history and language don't change, and any one of them can make TikTok keep your current region. Restart TikTok to see the change.","Makes TikTok see the country you pick as your SIM. Your IP address, account history and language don't change, and any one of them can make TikTok keep your current region. Restart TikTok to see the change."
 "Makes TikTok's whole interface smaller, text and buttons alike, so more fits on screen. 100 leaves it as it is. Restart TikTok to see the change.","Makes TikTok's whole interface smaller, text and buttons alike, so more fits on screen. 100 leaves it as it is. Restart TikTok to see the change."
 "Makes the heart easier to tap by using the empty space around it. The icon and spacing look the same, and Reply and other buttons keep their own space.","Makes the heart easier to tap by using the empty space around it. The icon and spacing look the same, and Reply and other buttons keep their own space."
+Makes your voice louder on LIVE when you use the Bluetooth microphone. Earbud microphones are often quiet. A high boost can sound distorted.,Makes your voice louder on LIVE when you use the Bluetooth microphone. Earbud microphones are often quiet. A high boost can sound distorted.
 Making a video of the photos,Making a video of the photos
 Making your sticker,Making your sticker
 Manage posts,Manage posts
@@ -2398,6 +2403,7 @@ Sound saved to %1$s,Sound saved to %1$s
 Sound: %1$s,Sound: %1$s
 Sounds,Sounds
 Source,Source
+"Speak and you hear yourself the way your LIVE would, with the boost on. Use earbuds so the sound doesn't loop through the phone's speaker.","Speak and you hear yourself the way your LIVE would, with the boost on. Use earbuds so the sound doesn't loop through the phone's speaker."
 "Speech recognition has no model for your phone's language. Download one in Android's speech settings, then open the LIVE again.","Speech recognition has no model for your phone's language. Download one in Android's speech settings, then open the LIVE again."
 Speech recognition kept failing in the last LIVE. Open the LIVE again to retry.,Speech recognition kept failing in the last LIVE. Open the LIVE again to retry.
 Speed,Speed
@@ -2500,6 +2506,7 @@ Streak,Streak
 Stream only,Stream only
 "Stream only saves the room's own video, as before. Screen records what your phone shows while you watch, with the sound the app plays when TikTok has the microphone permission. Android asks you to allow screen recording each time, and shows its own notice while it records. A screen recording looks as sharp as the quality you're watching. Hold the Record button in a LIVE to change it.","Stream only saves the room's own video, as before. Screen records what your phone shows while you watch, with the sound the app plays when TikTok has the microphone permission. Android asks you to allow screen recording each time, and shows its own notice while it records. A screen recording looks as sharp as the quality you're watching. Hold the Record button in a LIVE to change it."
 Stretch the video to the screen,Stretch the video to the screen
+Strong,Strong
 Strong blur,Strong blur
 Structured value observed,Structured value observed
 Subscriber-only posts,Subscriber-only posts
@@ -2556,6 +2563,7 @@ Technical details,Technical details
 "Technical details, %1$s","Technical details, %1$s"
 "Tells you when your name comes up in a LIVE, in the chat or said out loud in a room with captions on. You get a notification when TikTok's notifications are on, and a banner in the room when they're off.","Tells you when your name comes up in a LIVE, in the chat or said out loud in a room with captions on. You get a notification when TikTok's notifications are on, and a banner in the room when they're off."
 Terms and Policies,Terms and Policies
+Test microphone,Test microphone
 Text sticker words,Text sticker words
 That JSON file doesn't contain the supported TikTok watch history.,That JSON file doesn't contain the supported TikTok watch history.
 That backup was written by a newer Hushfeed than this one. Nothing was altered.,That backup was written by a newer Hushfeed than this one. Nothing was altered.
@@ -2657,6 +2665,7 @@ The list changed while loading. Results are incomplete.,The list changed while l
 The list reached its limit. More items may remain.,The list reached its limit. More items may remain.
 The list stopped making progress. Results are incomplete.,The list stopped making progress. Results are incomplete.
 The message didn't go through. It tries again at %1$s.,The message didn't go through. It tries again at %1$s.
+The microphone couldn't start. Close apps that use it and try again.,The microphone couldn't start. Close apps that use it and try again.
 The network proxy from that file is off. Check its address before you turn it on,The network proxy from that file is off. Check its address before you turn it on
 "The override changes no fields. Edit the field values, or reset the override.","The override changes no fields. Edit the field values, or reset the override."
 "The override couldn't be applied: %1$s. Edit the field values, or reset the override.","The override couldn't be applied: %1$s. Edit the field values, or reset the override."
@@ -2860,6 +2869,7 @@ Turned off %1$d overrides. Check them for TikTok %2$s.,Turned off %1$d overrides
 Turned off 1 gate,Turned off 1 gate
 Turned off 1 of %2$d gates,Turned off 1 of %2$d gates
 Turned off 1 override. Check it for TikTok %2$s.,Turned off 1 override. Check it for TikTok %2$s.
+"Turns down steady background noise like fans, air conditioning and traffic when you use the Bluetooth microphone. Strong removes more but can make your voice sound thinner.","Turns down steady background noise like fans, air conditioning and traffic when you use the Bluetooth microphone. Strong removes more but can make your voice sound thinner."
 "Turns off TikTok's notification service, so nothing it sends reaches your notification shade and it can't wake your phone. You won't hear about new messages until you open TikTok. Notifications hidden while this is on don't come back. Ongoing ones like media controls stay.","Turns off TikTok's notification service, so nothing it sends reaches your notification shade and it can't wake your phone. You won't hear about new messages until you open TikTok. Notifications hidden while this is on don't come back. Ongoing ones like media controls stay."
 Turns off at %1$s,Turns off at %1$s
 "Turns on TikTok's own microphone noise suppression while you broadcast, so steady sounds like fans and traffic are quieter. It can make your voice sound different.","Turns on TikTok's own microphone noise suppression while you broadcast, so steady sounds like fans and traffic are quieter. It can make your voice sound different."
@@ -2943,6 +2953,8 @@ Username last changed,Username last changed
 "Usernames or group chat names, separated by commas or new lines. Each chat must already exist. A group is found by the name your Inbox shows for it.","Usernames or group chat names, separated by commas or new lines. Each chat must already exist. A group is found by the name your Inbox shows for it."
 Users,Users
 Using TikTok's value,Using TikTok's value
+Using the Bluetooth headset,Using the Bluetooth headset
+Using the phone's microphone,Using the phone's microphone
 Value,Value
 Value to return,Value to return
 Value: %1$s to %2$s,Value: %1$s to %2$s

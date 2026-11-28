@@ -3105,3 +3105,15 @@ Push to talk for LIVE,LIVE 按住说话
 Talk,说话
 Hold to talk,按住说话
 Talking,正在说话
+LIVE microphone boost,LIVE 麦克风增益
+Makes your voice louder on LIVE when you use the Bluetooth microphone. Earbud microphones are often quiet. A high boost can sound distorted.,使用蓝牙麦克风时，让你在 LIVE 中的声音更大。耳机麦克风的音量通常较低。增益过高可能会导致声音失真.
+Test microphone,测试麦克风
+"Hear yourself through your earbuds with the boost on, the way your LIVE hears you.",开启增益后，通过耳机听到自己的声音，与 LIVE 听到的一样.
+"Speak and you hear yourself the way your LIVE would, with the boost on. Use earbuds so the sound doesn't loop through the phone's speaker.",说话即可听到 LIVE 中听到的你的声音，增益已开启。请使用耳机，以免声音通过手机扬声器形成回声.
+Using the Bluetooth headset,正在使用蓝牙耳机
+Using the phone's microphone,正在使用手机麦克风
+Allow the microphone first,请先允许使用麦克风
+The microphone couldn't start. Close apps that use it and try again.,无法启动麦克风。关闭正在使用它的应用后重试.
+LIVE noise suppression,LIVE 降噪
+"Turns down steady background noise like fans, air conditioning and traffic when you use the Bluetooth microphone. Strong removes more but can make your voice sound thinner.",使用蓝牙麦克风时，降低风扇、空调和交通等持续的背景噪音。强效降噪去除得更多，但可能让你的声音变单薄.
+Strong,强

@@ -418,6 +418,12 @@ public class Settings extends BaseSettings {
             new BooleanSetting("live_sound_isolation", TRUE);
     public static final BooleanSetting LIVE_PUSH_TO_TALK =
             new BooleanSetting("live_push_to_talk", TRUE);
+    /** Percent the LIVE microphone is amplified by; 100 leaves it as recorded. */
+    public static final StringSetting LIVE_MIC_BOOST =
+            new StringSetting("live_mic_boost", "100");
+    /** How hard the LIVE microphone's background noise is turned down: off, standard or strong. */
+    public static final StringSetting LIVE_NOISE_SUPPRESSION =
+            new StringSetting("live_noise_suppression", "off");
     // The four Performance patches, in the default selection because each hook asks one of these
     // first. Off until the reader turns one on, and a paused build answers off. The splash, update
     // and traffic hooks act on TikTok's startup tasks, so they need a restart. The animated image

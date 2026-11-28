@@ -3283,3 +3283,15 @@ Adds a Talk button while you broadcast. Hold it to let the LIVE hear you, and re
 Talk	พูด
 Hold to talk	กดค้างเพื่อพูด
 Talking	กำลังพูด
+LIVE microphone boost	เพิ่มเสียงไมโครโฟนสำหรับ LIVE
+Makes your voice louder on LIVE when you use the Bluetooth microphone. Earbud microphones are often quiet. A high boost can sound distorted.	ทำให้เสียงของคุณดังขึ้นใน LIVE เมื่อใช้ไมโครโฟน Bluetooth ไมโครโฟนของหูฟังมักจะเสียงเบา การเพิ่มเสียงมากเกินไปอาจทำให้เสียงแตก
+Test microphone	ทดสอบไมโครโฟน
+Hear yourself through your earbuds with the boost on, the way your LIVE hears you.	ฟังเสียงตัวเองผ่านหูฟังโดยเปิดการเพิ่มเสียงไว้ เหมือนที่ LIVE ได้ยินคุณ
+Speak and you hear yourself the way your LIVE would, with the boost on. Use earbuds so the sound doesn't loop through the phone's speaker.	พูดแล้วคุณจะได้ยินเสียงตัวเองแบบที่ LIVE จะได้ยิน โดยเปิดการเพิ่มเสียงไว้ ใช้หูฟังเพื่อไม่ให้เสียงวนออกทางลำโพงโทรศัพท์
+Using the Bluetooth headset	กำลังใช้หูฟัง Bluetooth
+Using the phone's microphone	กำลังใช้ไมโครโฟนของโทรศัพท์
+Allow the microphone first	อนุญาตไมโครโฟนก่อน
+The microphone couldn't start. Close apps that use it and try again.	เริ่มไมโครโฟนไม่ได้ ปิดแอปที่ใช้ไมโครโฟนอยู่แล้วลองอีกครั้ง
+LIVE noise suppression	ลดเสียงรบกวนสำหรับ LIVE
+Turns down steady background noise like fans, air conditioning and traffic when you use the Bluetooth microphone. Strong removes more but can make your voice sound thinner.	ลดเสียงรบกวนพื้นหลังที่ดังต่อเนื่อง เช่น พัดลม แอร์ และเสียงรถ เมื่อใช้ไมโครโฟน Bluetooth แบบแรงจะลดได้มากกว่าแต่อาจทำให้เสียงของคุณบางลง
+Strong	แรง

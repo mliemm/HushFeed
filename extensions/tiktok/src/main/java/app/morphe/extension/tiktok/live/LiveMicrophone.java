@@ -4,19 +4,26 @@
  */
 package app.morphe.extension.tiktok.live;
 
+import android.app.Activity;
+import android.app.Application;
 import android.content.Context;
 import android.media.AudioDeviceCallback;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
+import android.media.AudioRecord;
 import android.media.MediaRecorder;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 
 import androidx.annotation.RequiresApi;
 
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.ShortBuffer;
 import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Map;
@@ -38,6 +45,8 @@ import app.morphe.extension.tiktok.settings.Settings;
 public final class LiveMicrophone {
     private static final Set<Object> started = Collections.newSetFromMap(new IdentityHashMap<>());
     private static final Set<Object> pending = Collections.newSetFromMap(new IdentityHashMap<>());
+    // Java recorders whose frames came through on a LIVE screen: push to talk can silence these.
+    private static final Set<Object> heard = Collections.newSetFromMap(new IdentityHashMap<>());
     private static final Map<String, Method> METHODS = new ConcurrentHashMap<>();
 
     private static volatile boolean noiseSuppression;
@@ -75,6 +84,61 @@ public final class LiveMicrophone {
         }
     }
 
+    static final String FORCE_MEDIA_MODE = "adm_audio_player_force_media_mode";
+    static final String RECORDING_TYPE = "adm_recording_type";
+    static final String JAVA_RECORDER = "audiorecord";
+    static final String HEADSET_NOISE_SUPPRESSION = "adm_enable_ns_on_headset";
+
+    /**
+     * Lyrax sets up a LIVE's audio engine through a TEBundle. By default the engine is forced
+     * into media mode and records through native OpenSL ES, where the call route never reaches
+     * the microphone. With a headset available for calls, the engine runs in its VoIP mode and
+     * records through the Java recorder, whose source and route this class controls.
+     */
+    public static boolean bundleBool(String key, boolean value) {
+        // TikTok skips its own noise suppression on a headset unless the server says otherwise.
+        if (!value && HEADSET_NOISE_SUPPRESSION.equals(key) && Settings.LIVE_SOUND_ISOLATION.get()) {
+            return true;
+        }
+        if (value && FORCE_MEDIA_MODE.equals(key) && headsetForCalls()) {
+            Logger.printInfo(() -> "LIVE audio engine set to VoIP mode for the Bluetooth headset");
+            return false;
+        }
+        return value;
+    }
+
+    public static String bundleString(String key, String value) {
+        // Push to talk can only silence the Java recorder, so it needs it with any microphone.
+        if (RECORDING_TYPE.equals(key) && !JAVA_RECORDER.equals(value)
+                && (Settings.LIVE_PUSH_TO_TALK.get() || headsetForCalls())) {
+            Logger.printInfo(() -> "LIVE audio engine records through the Java recorder instead of " + value);
+            return JAVA_RECORDER;
+        }
+        return value;
+    }
+
+    static boolean headsetForCalls() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !Settings.LIVE_BLUETOOTH_MICROPHONE.get()) {
+            return false;
+        }
+        try {
+            Context context = Utils.getContext();
+            AudioManager manager = context == null ? null : context.getSystemService(AudioManager.class);
+            if (manager == null) {
+                return false;
+            }
+            for (AudioDeviceInfo device : manager.getAvailableCommunicationDevices()) {
+                int type = device.getType();
+                if (type == AudioDeviceInfo.TYPE_BLE_HEADSET || type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO) {
+                    return true;
+                }
+            }
+        } catch (RuntimeException failure) {
+            Logger.printException(() -> "Could not list the Bluetooth headsets for the LIVE", failure);
+        }
+        return false;
+    }
+
     /** Lyrax's audio router code for a Bluetooth headset, which it routes through SCO. */
     static final int ROUTER_BLUETOOTH_HEADSET = 8;
 
@@ -92,15 +156,51 @@ public final class LiveMicrophone {
     }
 
     public static boolean routerMediaMode(boolean mediaMode) {
-        return mediaMode && !headsetCaptures();
+        if (headsetCaptures()) {
+            return false;
+        }
+        return mediaMode || listeningOnHeadset();
+    }
+
+    /**
+     * Every audio mode change TikTok asks for, from the router or the native engine, which asks
+     * again as other participants connect and leave. With a headset on a LIVE screen the mode
+     * follows the headset route instead: call mode while it is held, media mode while listening.
+     */
+    public static int audioMode(int mode) {
+        if (mode != AudioManager.MODE_NORMAL && mode != AudioManager.MODE_IN_COMMUNICATION) {
+            return mode;
+        }
+        if (headsetCaptures()) {
+            return AudioManager.MODE_IN_COMMUNICATION;
+        }
+        return listeningOnHeadset() ? AudioManager.MODE_NORMAL : mode;
+    }
+
+    private static boolean listeningOnHeadset() {
+        return headsetForCalls() && isLiveScreen(Utils.getVisibleActivity());
     }
 
     private static boolean headsetCaptures() {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && Route.isSelected();
     }
 
+    /** Asks for the headset route again, for a capture that found it not connected yet. */
+    static void refreshRoute() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            Route.refresh();
+        }
+    }
+
     /** A capture {@link #route} followed is stopping or being released. */
     public static void unroute(Object recorder) {
+        boolean silent;
+        synchronized (started) {
+            silent = heard.remove(recorder) && heard.isEmpty() && started.isEmpty();
+        }
+        if (silent) {
+            stopPushToTalk();
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             Route.end(recorder);
             Logger.printInfo(() -> "LIVE capture ended in " + recorder.getClass().getName());
@@ -146,16 +246,51 @@ public final class LiveMicrophone {
         if (!last) {
             return;
         }
+        boolean silent;
+        synchronized (started) {
+            silent = heard.isEmpty();
+        }
         if (noiseSuppression) {
             noiseSuppression = false;
             invoke(recorder, "enableANS", new Class<?>[]{boolean.class}, false);
             invoke(recorder, "enableAudioNoiseDetectionCfg", new Class<?>[]{boolean.class}, false);
         }
+        if (silent) {
+            stopPushToTalk();
+        }
+    }
+
+    private static void stopPushToTalk() {
         if (pushToTalk) {
             pushToTalk = false;
             talking = false;
             LivePushToTalk.stop();
         }
+    }
+
+    /**
+     * A voice chat or guest seat captures without {@link #started}, so the first frame a Java
+     * recorder hands over on a LIVE screen turns push to talk on, before that frame is sent.
+     */
+    private static void armPushToTalk(Object recorder) {
+        if (!Settings.LIVE_PUSH_TO_TALK.get() || !isLiveScreen(Utils.getVisibleActivity())) {
+            return;
+        }
+        synchronized (started) {
+            if (!heard.add(recorder)) {
+                return;
+            }
+        }
+        if (!pushToTalk) {
+            talking = false;
+            pushToTalk = true;
+            LivePushToTalk.start();
+        }
+    }
+
+    /** TikTok's LIVE room and broadcast screens, as a host, guest or viewer. */
+    static boolean isLiveScreen(Activity activity) {
+        return activity != null && activity.getClass().getName().startsWith("com.ss.android.ugc.aweme.live.");
     }
 
     /** True while push to talk is on and the button is not held. */
@@ -168,11 +303,59 @@ public final class LiveMicrophone {
     }
 
     /**
-     * The engine hands the captured PCM to this before the encoder sees it. Push to talk zeroes
+     * The engine's Java recorder hands each captured frame to this before the encoder sees it,
+     * with the buffer it read into. Push to talk zeroes
      * the frame between presses; the app's own mute still zeroes it when TikTok is muted.
      */
-    public static void processFrame(ByteBuffer buffer) {
-        if (!isSilent() || buffer == null) {
+    public static void processRecord(Object recorder) {
+        ByteBuffer buffer;
+        AudioRecord record;
+        try {
+            Class<?> type = recorder.getClass();
+            if (bufferField == null) {
+                bufferField = type.getField("byteBuffer");
+                recordField = type.getField("audioRecord");
+            }
+            buffer = (ByteBuffer) bufferField.get(recorder);
+            record = (AudioRecord) recordField.get(recorder);
+        } catch (ReflectiveOperationException | RuntimeException failure) {
+            Logger.printException(() -> "Could not read the LIVE recorder's buffer", failure);
+            return;
+        }
+        armPushToTalk(recorder);
+        processFrame(buffer, record == null ? 0 : record.getSampleRate(),
+                record == null ? 1 : record.getChannelCount());
+    }
+
+    // The recorder is Lyrax's WebRtcAudioRecord; the extension compiles without it.
+    private static Field bufferField;
+    private static Field recordField;
+
+    // Only the recorder thread touches this.
+    private static LiveDenoiser liveDenoiser;
+
+    /** A {@code rate} of 0 means the format is unknown, so the noise suppression is skipped. */
+    static void processFrame(ByteBuffer buffer, int rate, int channels) {
+        if (buffer == null) {
+            return;
+        }
+        if (!isSilent()) {
+            float gain = boost();
+            float floor = noiseFloor();
+            LiveDenoiser denoiser = null;
+            if (floor > 0 && rate > 0) {
+                denoiser = liveDenoiser;
+                if (denoiser == null || denoiser.rate != rate || denoiser.floor != floor) {
+                    denoiser = new LiveDenoiser(rate, floor);
+                    liveDenoiser = denoiser;
+                }
+            }
+            if (gain != 1f || denoiser != null) {
+                // The recorder reads 16-bit PCM into the buffer in the phone's own byte order.
+                ByteBuffer samples = buffer.duplicate();
+                samples.clear();
+                clean(samples.order(ByteOrder.nativeOrder()).asShortBuffer(), channels, denoiser, gain);
+            }
             return;
         }
         int capacity = buffer.capacity();
@@ -183,6 +366,67 @@ public final class LiveMicrophone {
         }
         buffer.clear();
         buffer.put(zeros);
+    }
+
+    public static final String[] BOOST_LABELS = {"Off", "1.5x", "2x", "3x", "4x"};
+    public static final String[] BOOST_VALUES = {"100", "150", "200", "300", "400"};
+
+    /** The microphone boost as a factor, 1 when it is off or the saved value is not a choice. */
+    public static float boost() {
+        String value = Settings.LIVE_MIC_BOOST.get();
+        for (String choice : BOOST_VALUES) {
+            if (choice.equals(value)) {
+                return Integer.parseInt(choice) / 100f;
+            }
+        }
+        return 1f;
+    }
+
+    public static final String[] NOISE_LABELS = {"Off", "Standard", "Strong"};
+    public static final String[] NOISE_VALUES = {"off", "standard", "strong"};
+
+    /** The level the noise suppression leaves the noise at, as a gain; 0 when it is off. */
+    static float noiseFloor() {
+        String value = Settings.LIVE_NOISE_SUPPRESSION.get();
+        if (NOISE_VALUES[1].equals(value)) return LiveDenoiser.STANDARD;
+        if (NOISE_VALUES[2].equals(value)) return LiveDenoiser.STRONG;
+        return 0;
+    }
+
+    /**
+     * Suppresses the noise with {@code denoiser} when there is one, then applies the boost, and
+     * returns the loudest sample for a level meter. Interleaved channels are mixed to one.
+     */
+    static int clean(ShortBuffer samples, int channels, LiveDenoiser denoiser, float gain) {
+        if (denoiser != null && channels > 0) {
+            int end = samples.limit();
+            for (int i = samples.position(); i + channels <= end; i += channels) {
+                int sum = 0;
+                for (int c = 0; c < channels; c++) sum += samples.get(i + c);
+                short out = denoiser.next((short) (sum / channels));
+                for (int c = 0; c < channels; c++) samples.put(i + c, out);
+            }
+        }
+        return amplify(samples, gain);
+    }
+
+    /**
+     * Multiplies each sample by {@code gain}, clamped to the 16-bit range, and returns the
+     * loudest sample afterwards (0 to 32767) for a level meter.
+     */
+    // ponytail: hard clipping at full scale; a soft limiter if 3x and 4x sound harsh.
+    public static int amplify(ShortBuffer samples, float gain) {
+        int peak = 0;
+        int end = samples.limit();
+        for (int i = samples.position(); i < end; i++) {
+            int value = Math.round(samples.get(i) * gain);
+            if (value > Short.MAX_VALUE) value = Short.MAX_VALUE;
+            else if (value < Short.MIN_VALUE) value = Short.MIN_VALUE;
+            if (gain != 1f) samples.put(i, (short) value);
+            int level = Math.min(Math.abs(value), Short.MAX_VALUE);
+            if (level > peak) peak = level;
+        }
+        return peak;
     }
 
     public static int captureSource(int source) {
@@ -234,6 +478,23 @@ public final class LiveMicrophone {
             }
         };
 
+        // A LIVE screen sits in {@code active} beside its captures, so leaving the mic seat
+        // keeps the call mode and only leaving the room releases it.
+        private static final Application.ActivityLifecycleCallbacks leaving =
+                new Application.ActivityLifecycleCallbacks() {
+                    @Override public void onActivityDestroyed(Activity activity) {
+                        end(activity);
+                    }
+
+                    @Override public void onActivityCreated(Activity activity, Bundle state) { }
+                    @Override public void onActivityStarted(Activity activity) { }
+                    @Override public void onActivityResumed(Activity activity) { }
+                    @Override public void onActivityPaused(Activity activity) { }
+                    @Override public void onActivityStopped(Activity activity) { }
+                    @Override public void onActivitySaveInstanceState(Activity activity, Bundle state) { }
+                };
+        private static Application watched;
+
         private static AudioManager audio;
         private static boolean listening;
         private static boolean ownsMode;
@@ -258,6 +519,7 @@ public final class LiveMicrophone {
                     listening = true;
                 }
                 active.add(recorder);
+                holdForRoom();
                 refresh();
                 return true;
             } catch (RuntimeException failure) {
@@ -267,6 +529,18 @@ public final class LiveMicrophone {
                 }
                 return false;
             }
+        }
+
+        private static void holdForRoom() {
+            Activity screen = Utils.getVisibleActivity();
+            if (!isLiveScreen(screen) || screen.isDestroyed()) {
+                return;
+            }
+            if (watched != screen.getApplication()) {
+                watched = screen.getApplication();
+                watched.registerActivityLifecycleCallbacks(leaving);
+            }
+            active.add(screen);
         }
 
         static synchronized void end(Object recorder) {
@@ -279,7 +553,7 @@ public final class LiveMicrophone {
             return selectedDevice != -1;
         }
 
-        private static synchronized void refresh() {
+        static synchronized void refresh() {
             if (active.isEmpty()) {
                 return;
             }

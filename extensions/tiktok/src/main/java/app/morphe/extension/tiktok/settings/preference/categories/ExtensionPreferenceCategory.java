@@ -17,6 +17,7 @@ import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
 import app.morphe.extension.tiktok.settings.preference.AppIconPreference;
 import app.morphe.extension.tiktok.settings.preference.ChoicePreference;
+import app.morphe.extension.tiktok.settings.preference.LiveMicTestPreference;
 import app.morphe.extension.tiktok.settings.preference.FollowListExportPreference;
 import app.morphe.extension.tiktok.settings.preference.ImportedFontPreference;
 import app.morphe.extension.tiktok.settings.preference.InputTextPreference;
@@ -584,6 +585,18 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
                             + "release it to mute. The LIVE is muted until you press it.",
                     Settings.LIVE_PUSH_TO_TALK
             ));
+            addPreference(new ChoicePreference(context, "LIVE microphone boost", Settings.LIVE_MIC_BOOST,
+                    app.morphe.extension.tiktok.live.LiveMicrophone.BOOST_LABELS,
+                    app.morphe.extension.tiktok.live.LiveMicrophone.BOOST_VALUES)
+                    .withNote("Makes your voice louder on LIVE when you use the Bluetooth microphone. Earbud "
+                            + "microphones are often quiet. A high boost can sound distorted."));
+            addPreference(new ChoicePreference(context, "LIVE noise suppression", Settings.LIVE_NOISE_SUPPRESSION,
+                    app.morphe.extension.tiktok.live.LiveMicrophone.NOISE_LABELS,
+                    app.morphe.extension.tiktok.live.LiveMicrophone.NOISE_VALUES)
+                    .withNote("Turns down steady background noise like fans, air conditioning and traffic "
+                            + "when you use the Bluetooth microphone. Strong removes more but can make "
+                            + "your voice sound thinner."));
+            addPreference(new LiveMicTestPreference(context));
         }
         if (SettingsStatus.launcherShortcutsEnabled) {
             addPreference(new TogglePreference(

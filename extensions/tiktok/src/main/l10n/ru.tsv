@@ -3481,3 +3481,15 @@ Adds a Talk button while you broadcast. Hold it to let the LIVE hear you, and re
 Talk	Говорить
 Hold to talk	Удерживайте, чтобы говорить
 Talking	Говорите
+LIVE microphone boost	Усиление микрофона в LIVE
+Makes your voice louder on LIVE when you use the Bluetooth microphone. Earbud microphones are often quiet. A high boost can sound distorted.	Делает ваш голос громче в LIVE, когда вы используете микрофон Bluetooth. Микрофоны наушников часто звучат тихо. Сильное усиление может звучать с искажениями.
+Test microphone	Проверить микрофон
+Hear yourself through your earbuds with the boost on, the way your LIVE hears you.	Услышьте себя в наушниках с включённым усилением так, как вас слышит LIVE.
+Speak and you hear yourself the way your LIVE would, with the boost on. Use earbuds so the sound doesn't loop through the phone's speaker.	Говорите, и вы услышите себя так, как вас услышит LIVE, с включённым усилением. Используйте наушники, чтобы звук не зацикливался через динамик телефона.
+Using the Bluetooth headset	Используется гарнитура Bluetooth
+Using the phone's microphone	Используется микрофон телефона
+Allow the microphone first	Сначала разрешите микрофон
+The microphone couldn't start. Close apps that use it and try again.	Не удалось включить микрофон. Закройте приложения, которые его используют, и попробуйте снова.
+LIVE noise suppression	Шумоподавление в LIVE
+Turns down steady background noise like fans, air conditioning and traffic when you use the Bluetooth microphone. Strong removes more but can make your voice sound thinner.	Приглушает постоянный фоновый шум, например вентиляторы, кондиционеры и улицу, когда вы используете микрофон Bluetooth. Сильное убирает больше, но голос может звучать тоньше.
+Strong	Сильная

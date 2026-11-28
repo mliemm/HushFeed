@@ -3280,3 +3280,15 @@ Adds a Talk button while you broadcast. Hold it to let the LIVE hear you, and re
 Talk	Konuş
 Hold to talk	Konuşmak için basılı tutun
 Talking	Konuşuyorsunuz
+LIVE microphone boost	LIVE için mikrofon güçlendirme
+Makes your voice louder on LIVE when you use the Bluetooth microphone. Earbud microphones are often quiet. A high boost can sound distorted.	Bluetooth mikrofonunu kullandığında LIVE'da sesini yükseltir. Kulaklık mikrofonlarının sesi genelde düşüktür. Yüksek güçlendirme sesi bozabilir.
+Test microphone	Mikrofonu test et
+Hear yourself through your earbuds with the boost on, the way your LIVE hears you.	Güçlendirme açıkken kendini kulaklıktan LIVE'ın seni duyduğu gibi dinle.
+Speak and you hear yourself the way your LIVE would, with the boost on. Use earbuds so the sound doesn't loop through the phone's speaker.	Konuş, güçlendirme açıkken kendini LIVE'ın duyacağı gibi duy. Sesin telefonun hoparlöründen geri dönmemesi için kulaklık kullan.
+Using the Bluetooth headset	Bluetooth kulaklık kullanılıyor
+Using the phone's microphone	Telefonun mikrofonu kullanılıyor
+Allow the microphone first	Önce mikrofona izin ver
+The microphone couldn't start. Close apps that use it and try again.	Mikrofon başlatılamadı. Onu kullanan uygulamaları kapat ve tekrar dene.
+LIVE noise suppression	LIVE için gürültü bastırma
+Turns down steady background noise like fans, air conditioning and traffic when you use the Bluetooth microphone. Strong removes more but can make your voice sound thinner.	Bluetooth mikrofonunu kullandığında vantilatör, klima ve trafik gibi sabit arka plan gürültüsünü azaltır. Güçlü daha fazlasını temizler ama sesini daha ince gösterebilir.
+Strong	Güçlü

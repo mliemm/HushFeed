@@ -650,7 +650,9 @@
     "LIVE microphone": [
       "live_bluetooth_microphone",
       "live_sound_isolation",
-      "live_push_to_talk"
+      "live_push_to_talk",
+      "live_mic_boost",
+      "live_noise_suppression"
     ],
     "Lift text length limits": [
       "lift_length_limits"
@@ -3637,6 +3639,12 @@
       "type": "string",
       "default": ""
     },
+    "live_mic_boost": {
+      "field": "LIVE_MIC_BOOST",
+      "key": "live_mic_boost",
+      "type": "string",
+      "default": "100"
+    },
     "live_min_max_followers": {
       "field": "LIVE_MIN_MAX_FOLLOWERS",
       "key": "live_min_max_followers",
@@ -3666,6 +3674,12 @@
       "key": "live_name_alerts_listen",
       "type": "boolean",
       "default": false
+    },
+    "live_noise_suppression": {
+      "field": "LIVE_NOISE_SUPPRESSION",
+      "key": "live_noise_suppression",
+      "type": "string",
+      "default": "off"
     },
     "live_push_to_talk": {
       "field": "LIVE_PUSH_TO_TALK",

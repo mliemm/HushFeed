@@ -3283,3 +3283,15 @@ Adds a Talk button while you broadcast. Hold it to let the LIVE hear you, and re
 Talk	Sprechen
 Hold to talk	Zum Sprechen halten
 Talking	Spricht
+LIVE microphone boost	Mikrofonverstärkung für LIVE
+Makes your voice louder on LIVE when you use the Bluetooth microphone. Earbud microphones are often quiet. A high boost can sound distorted.	Macht deine Stimme im LIVE lauter, wenn du das Bluetooth-Mikrofon verwendest. Ohrhörer-Mikrofone sind oft leise. Eine hohe Verstärkung kann verzerrt klingen.
+Test microphone	Mikrofon testen
+Hear yourself through your earbuds with the boost on, the way your LIVE hears you.	Hör dich mit eingeschalteter Verstärkung über deine Ohrhörer so, wie dein LIVE dich hört.
+Speak and you hear yourself the way your LIVE would, with the boost on. Use earbuds so the sound doesn't loop through the phone's speaker.	Sprich und du hörst dich so, wie dein LIVE dich hören würde, mit eingeschalteter Verstärkung. Verwende Ohrhörer, damit der Ton nicht über den Lautsprecher des Handys zurückkoppelt.
+Using the Bluetooth headset	Bluetooth-Headset wird verwendet
+Using the phone's microphone	Mikrofon des Handys wird verwendet
+Allow the microphone first	Erlaube zuerst das Mikrofon
+The microphone couldn't start. Close apps that use it and try again.	Das Mikrofon konnte nicht starten. Schließe Apps, die es verwenden, und versuch es noch einmal.
+LIVE noise suppression	Rauschunterdrückung für LIVE
+Turns down steady background noise like fans, air conditioning and traffic when you use the Bluetooth microphone. Strong removes more but can make your voice sound thinner.	Dämpft gleichmäßige Hintergrundgeräusche wie Ventilatoren, Klimaanlagen und Verkehr, wenn du das Bluetooth-Mikrofon verwendest. Stark entfernt mehr, kann deine Stimme aber dünner klingen lassen.
+Strong	Stark
