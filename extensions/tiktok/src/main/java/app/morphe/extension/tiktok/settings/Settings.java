@@ -1330,7 +1330,7 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting FEED_MUTED = new BooleanSetting("feed_muted", FALSE, false, false);
     public static final BooleanSetting FEED_MUTE_BUTTON = new BooleanSetting("feed_mute_button", FALSE);
     /** A save button on the video itself, so a save doesn't start with a long press or the share sheet (#299). */
-    public static final BooleanSetting DOWNLOAD_BUTTON = new BooleanSetting("download_button", TRUE);
+    public static final BooleanSetting DOWNLOAD_BUTTON = new BooleanSetting("download_button", FALSE);
     /** How big Hushfeed's buttons on videos are, in dp (#433). */
     public static final StringSetting VIDEO_BUTTON_SIZE = new StringSetting("video_button_size", "48");
     /** Those buttons stand in a column over TikTok's own on the right, not where they were dragged (#433). */

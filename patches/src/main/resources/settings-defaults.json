@@ -1783,7 +1783,7 @@
       "field": "DOWNLOAD_BUTTON",
       "key": "download_button",
       "type": "boolean",
-      "default": true
+      "default": false
     },
     "download_button_position": {
       "field": "DOWNLOAD_BUTTON_POSITION",

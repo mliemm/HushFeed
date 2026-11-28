@@ -347,9 +347,9 @@ val advancedDownloadsPatch = bytecodePatch(
         "it, save a story, a video's cover or a mini drama's episodes from the share sheet, put " +
         "a save button on the video, and pick videos on a profile grid to save in one run (or " +
         "delete your own picked posts). " +
-        "Save buttons and story, profile and grid saving start on. Adjust them in " +
-        "Hushfeed settings > Downloads. The save button's switch is in Feed screen > Buttons " +
-        "on videos.",
+        "The share sheet's save buttons and story, profile and grid saving start on. Adjust " +
+        "them in Hushfeed settings > Downloads. The save button on the video starts off; its " +
+        "switch is in Feed screen > Buttons on videos.",
 ) {
     category("Downloads")
     compatibleWith(*AppCompatibilities.tiktok())
