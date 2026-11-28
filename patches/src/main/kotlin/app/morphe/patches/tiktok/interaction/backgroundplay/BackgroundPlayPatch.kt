@@ -221,7 +221,7 @@ private fun awemeChecks(method: Method): List<MethodReference> =
 /**
  * Whether the scene [check] hands its post to [post]: straight (47.1.x to 47.9.3 call the static
  * helper), or through one method that passes it on to the class or an interface [post] answers
- * for (48.0.2 calls `LX/07fF;->LIZLLL`, which asks its `IBackgroundPlayService`).
+ * for (48.0.2 calls `LX/055G;->LJ`, which asks its `IBackgroundPlayService`).
  */
 internal fun reachesPostCheck(check: Method, post: Method, classOf: (String) -> ClassDef?): Boolean {
     val owner = classOf(post.definingClass) ?: return false

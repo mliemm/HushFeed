@@ -29,7 +29,7 @@
 #          order of their ids; to:<class>, the id is handed to a method of that class other than
 #          a find or setId; at:<n>, the n-th distinct id the owner loads, for an id nothing else
 #          tells apart. A type may be written in full or by its simple name, never by an R8 name
-#          (X.06Kp is a different name on every build). - only where the owner loads one id.
+#          (X.03hu is a different name on every build). - only where the owner loads one id.
 #          A method-string owner's order is that of the one method; a class-method owner's is
 #          the whole class's
 #

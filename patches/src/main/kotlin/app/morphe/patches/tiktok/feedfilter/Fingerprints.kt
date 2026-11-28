@@ -162,7 +162,7 @@ internal object OpenedListFillFingerprint : Fingerprint(
  * The Following feed's loader: the static method that builds a `FollowFeedList` from the request
  * and reads its items back. It took the request and a cache on 47.5.3 (`LX/0NMJ;->LIZ`) and
  * five on 47.6.3 (`LX/0NHh;->LIZ`, a tag, a cursor and a count joining), and four on 47.7.2
- * (`LX/1Qpm;->LIZ`, the cache gone), so only
+ * (`LX/0feC;->LIZ`, the cache gone), so only
  * "more than one" is asked of the parameter list. The one-argument cache lookup beside it also
  * reads the items, but never logs the "feed" it was asked for.
  */
@@ -1404,7 +1404,7 @@ internal object Lemon8CardRequestFingerprint : Fingerprint(
 )
 
 /**
- * The full-screen "people you may know" card's request builder (#478), X.07kv.LIZLLL(List, X) on
+ * The full-screen "people you may know" card's request builder (#478), X.05Ar.LIZLLL(List, X) on
  * 47.9.3: it reads the last round's card results and answers a one-item list asking for card
  * type 49 (FEED_REC_USER_BIG_CARD, drawn by TTRecUserBigCardViewHolder), or an empty list when
  * TikTok's experiment is off. Its log line names the flow index it asks at.

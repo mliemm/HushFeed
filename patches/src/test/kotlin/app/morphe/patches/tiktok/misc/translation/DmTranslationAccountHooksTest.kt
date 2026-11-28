@@ -53,9 +53,9 @@ class DmTranslationAccountHooksTest {
         assertEquals(listOf(0, 1), constants(targets.login))
         assertEquals(listOf(0, 0, 4, 1), constants(targets.logout))
         assertEquals(listOf(71776, 2, 0), constants(targets.switch))
-        val adapter = classes.getValue("LX/1GQG;").methods.single { it.name == "onAccountResult" }
+        val adapter = classes.getValue("LX/12Ww;").methods.single { it.name == "onAccountResult" }
         assertTrue(adapter.implementation!!.instructions.any {
-            it.getReference<MethodReference>()?.let { call -> call.definingClass == "LX/039b;" && call.name == "onAccountResult" } == true
+            it.getReference<MethodReference>()?.let { call -> call.definingClass == "LX/02sO;" && call.name == "onAccountResult" } == true
         })
     }
 
@@ -145,7 +145,7 @@ class DmTranslationAccountHooksTest {
                 assertEquals(mapOf(call.registerC to 0, call.registerD to 0), loads)
             }
             if (method.definingClass == "LX/1JM9;") assertTrue(index < code.indexOfFirst {
-                it.getReference<MethodReference>()?.let { continuation -> continuation.definingClass == "LX/1JNL;" && continuation.name == "LIZIZ" } == true
+                it.getReference<MethodReference>()?.let { continuation -> continuation.definingClass == "LX/1Gen;" && continuation.name == "LIZIZ" } == true
             })
         }
     }

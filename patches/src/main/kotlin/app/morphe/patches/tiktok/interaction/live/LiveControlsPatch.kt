@@ -387,7 +387,7 @@ internal fun hookFullScreenAttach(method: MutableMethod) = method.apply {
 }
 
 /**
- * LIVE's per-room controller (X.0MCy on 48.0.2, whose obfuscated name moves every build), found by
+ * LIVE's per-room controller (X.0KCL on 48.0.2, whose obfuscated name moves every build), found by
  * its constructor. It owns the actual clear state, including swipe gestures, and that constructor
  * may restore Clear screen before the room page has resumed.
  */
@@ -541,7 +541,7 @@ internal const val LIVE_STREAM_URL = "Lcom/bytedance/android/livesdkapi/depend/m
 internal const val AUDIO_SWITCH_REFUSED = "not support switch to audio, streamFormat: "
 
 /**
- * The LIVE player's resolution switch (X.0Jg4.LJJJJZ on 48.0.2, called from its message loop). A switch to "ao", a room's sound on its own,
+ * The LIVE player's resolution switch (X.0HdX.LJJJJZ on 48.0.2, called from its message loop). A switch to "ao", a room's sound on its own,
  * goes through there only while the server's EnableOnlyAudioInAoRes flag is on, and logs
  * [AUDIO_SWITCH_REFUSED] otherwise (#265).
  */
@@ -1321,7 +1321,7 @@ private const val DATA_CHANNEL = "Lcom/bytedance/ies/sdk/datachannel/DataChannel
 /**
  * Adds Audio only to the older picker's rows (#265), the one Share > Video quality opens on some
  * accounts (Login2, 2026-11-05). [viewCreated] gets its rows from a static builder that takes the
- * room's data channel (X.18xD.LIZ on 48.0.2). TikTok also reads that builder to find the next lower
+ * room's data channel (X.1BXo.LIZ on 48.0.2). TikTok also reads that builder to find the next lower
  * quality on a weak connection, so the row goes only into the dialog's copy: right after the
  * builder answers, the extension answers the rows. A jump to the instruction after the answer
  * skips the hook, as it should, since the rows didn't just come from the builder there. Returns
@@ -1453,7 +1453,7 @@ private const val COLOR_SPAN = "Landroid/text/style/ForegroundColorSpan;"
 /**
  * The profile card's bio being shown (HeaderCell.LJIJJLI on 47.4.3, #159). A translated bio ends
  * in a "See original" link. Its ForegroundColorSpan gets the right color from the card's theme,
- * but the link also carries a replacement span (X.0YKm), which Android draws without color spans,
+ * but the link also carries a replacement span (X.1Ee1), which Android draws without color spans,
  * in the view's own text color: the light theme's dark one, on the dark card.
  */
 internal object LiveProfileBioFingerprint : Fingerprint(
@@ -1864,7 +1864,7 @@ internal fun guideBubbleView(builder: Method, classOf: (String) -> ClassDef?): S
 
 /**
  * The container LIVE anchors its toolbar tips in, the creator's direct message tip among them
- * (X.0Wpz on 48.0.2, #362): the one FrameLayout answering getWindowRect, beside getAnchorRect.
+ * (X.0VAW on 48.0.2, #362): the one FrameLayout answering getWindowRect, beside getAnchorRect.
  * TikTok draws the tip white, and its text took the darkened room's white, so it read white on
  * white. Its (Context) constructor builds the tip's own view from that context too.
  */
@@ -2166,7 +2166,7 @@ private const val ANDROID_THEME = "Landroid/content/res/Resources\$Theme;"
 
 /**
  * LIVE's themed fragment base being created (#362). It hands its context, in a room the room
- * activity, to TikTok's LIVE color theme (X.0Kip.LIZ on 48.0.2), which applies one of LIVE's color
+ * activity, to TikTok's LIVE color theme (X.0Igo.LIZ on 48.0.2), which applies one of LIVE's color
  * theme styles to that context's theme without force. Those styles define attributes the room's
  * views look up, the gift guide bubble's text among them, and they reach the room after the room
  * hook took its light copy.
@@ -2695,7 +2695,7 @@ internal data class ViewerCountSite(
 
 /**
  * Every call in [widget] to a static (J)Ljava/lang/String; helper that isn't the JDK's, or only
- * those to [formatter] when given. That helper is the "K+", "M+" and "B+" abbreviator (X.0NE7.LIZJ
+ * those to [formatter] when given. That helper is the "K+", "M+" and "B+" abbreviator (X.0LFD.LIZJ
  * on 47.0.3, X.0LDD on 47.1.3, X.0LDH on 47.1.4), renamed per build, so the shape is matched, not
  * the name. Throws if any such call has a shape the hook can't take: a site the patch skipped would
  * keep showing the rounded count with nothing to say so.

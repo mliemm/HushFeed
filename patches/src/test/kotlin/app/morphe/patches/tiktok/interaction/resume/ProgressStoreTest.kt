@@ -21,16 +21,16 @@ class ProgressStoreTest {
     /** The names on one build: the holder, its Lazy and its record type. */
     private class Build(val holder: String, val lazy: String, val record: String)
 
-    private val v4623 = Build("LX/195L;", "LX/01v9;", "LX/0NqM;")
-    private val v4683 = Build("LX/0OQ4;", "LX/015u;", "LX/0OSC;")
+    private val v4623 = Build("LX/195L;", "LX/0BZg;", "LX/0Lrv;")
+    private val v4683 = Build("LX/0MRr;", "LX/0fgG;", "LX/0MTz;")
 
     @Test
     fun `the store is read off the put that ends the progress callback`() {
         val store = storeOf(v4623)
-        assertEquals("LX/195L;->LIZLLL:LX/01v9;", store.cache.smali())
-        assertEquals("LX/01v9;->getValue()Ljava/lang/Object;", store.cacheValue.smali())
+        assertEquals("LX/195L;->LIZLLL:LX/0BZg;", store.cache.smali())
+        assertEquals("LX/0BZg;->getValue()Ljava/lang/Object;", store.cacheValue.smali())
         assertEquals("invoke-interface", store.cacheValueInvoke)
-        assertEquals("LX/195L;->LJ:LX/0NqM;", store.lastRecord.smali())
+        assertEquals("LX/195L;->LJ:LX/0Lrv;", store.lastRecord.smali())
         assertEquals("LX/195L;->LJFF:Ljava/lang/String;", store.lastAid.smali())
     }
 
@@ -39,10 +39,10 @@ class ProgressStoreTest {
         // 46.8.3, where every one of the three classes has another name and LX/0Lze; is a
         // class with no fields at all.
         val store = storeOf(v4683)
-        assertEquals("LX/0OQ4;->LIZLLL:LX/015u;", store.cache.smali())
-        assertEquals("LX/015u;->getValue()Ljava/lang/Object;", store.cacheValue.smali())
-        assertEquals("LX/0OQ4;->LJ:LX/0OSC;", store.lastRecord.smali())
-        assertEquals("LX/0OQ4;->LJFF:Ljava/lang/String;", store.lastAid.smali())
+        assertEquals("LX/0MRr;->LIZLLL:LX/0fgG;", store.cache.smali())
+        assertEquals("LX/0fgG;->getValue()Ljava/lang/Object;", store.cacheValue.smali())
+        assertEquals("LX/0MRr;->LJ:LX/0MTz;", store.lastRecord.smali())
+        assertEquals("LX/0MRr;->LJFF:Ljava/lang/String;", store.lastAid.smali())
     }
 
     @Test

@@ -22,11 +22,11 @@ class TargetBuildTest {
     }
 
     @Test fun `another compile of the same version is refused with the files to use`() {
-        // A different compile of 48.0.2 defines LX/0IMZ; with other members, and the others not at all.
-        val other = ImmutableClassDef("LX/0IMZ;", AccessFlags.PUBLIC.value, "Ljava/lang/Object;", emptyList(), null,
-            emptySet(), emptyList(), listOf(ImmutableMethod("LX/0IMZ;", "LIZ", listOf(ImmutableMethodParameter("LX/0FCk;", null, null)),
+        // A different compile of 48.0.2 defines LX/0GIY; with other members, and the others not at all.
+        val other = ImmutableClassDef("LX/0GIY;", AccessFlags.PUBLIC.value, "Ljava/lang/Object;", emptyList(), null,
+            emptySet(), emptyList(), listOf(ImmutableMethod("LX/0GIY;", "LIZ", listOf(ImmutableMethodParameter("LX/0D1z;", null, null)),
                 "V", AccessFlags.PUBLIC.value, emptySet(), emptySet(), null)))
-        val lookup: (String) -> ClassDef? = { if (it == "LX/0IMZ;") other else null }
+        val lookup: (String) -> ClassDef? = { if (it == "LX/0GIY;") other else null }
         assertEquals(TARGET_BUILD_ANCHORS, missingTargetAnchors(lookup))
         val refusal = assertThrows(PatchException::class.java) { checkTargetBuild("48.0.2", lookup) }
         assertTrue(refusal.message!!, refusal.message!!.startsWith("This TikTok 48.0.2 file is a different build"))
@@ -37,14 +37,14 @@ class TargetBuildTest {
         val owners = TARGET_BUILD_ANCHORS.groupBy({ it.substringBefore("->") }, { it.substringAfter("->") })
         val classes = owners.mapValues { (type, members) ->
             ImmutableClassDef(type, AccessFlags.PUBLIC.value, "Ljava/lang/Object;", emptyList(), null, emptySet(), emptyList(),
-                members.drop(if (type == "LX/04Do;") 1 else 0).map { member ->
+                members.drop(if (type == "LX/01S0;") 1 else 0).map { member ->
                     val parameters = Regex("L[^;]+;|\\[*[ZBSCIJFD]").findAll(member.substringAfter('(').substringBefore(')'))
                         .map { ImmutableMethodParameter(it.value, null, null) }.toList()
                     ImmutableMethod(type, member.substringBefore('('), parameters, member.substringAfter(')'),
                         AccessFlags.PUBLIC.value, emptySet(), emptySet(), null)
                 })
         }
-        assertEquals(listOf("LX/04Do;->LIZJ()Lcom/ss/android/ugc/aweme/ILoginService;"), missingTargetAnchors { classes[it] })
+        assertEquals(listOf("LX/01S0;->LIZJ()Lcom/ss/android/ugc/aweme/ILoginService;"), missingTargetAnchors { classes[it] })
         assertThrows(PatchException::class.java) { checkTargetBuild(null) { classes[it] } }
     }
 

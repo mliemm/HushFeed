@@ -31,7 +31,7 @@ class FeedTextFixturesTest {
     @Test
     fun `all declared hosts resolve native owners and safely size before line breaking`() {
         val expected = mapOf(
-            "48.0.2" to Triple("LX/08bE;", "LX/08LG;", 0x7f0a20ba to 0x7f0a89bc),
+            "48.0.2" to Triple("LX/063B;", "LX/05lv;", 0x7f0a20ba to 0x7f0a89bc),
         )
         // The instruction after each of the factory's two calls to the builder's font input. 47.7.3
         // had them at 86 and 276. 48.0.2's LJLLLL calls 08LG.LJII at 83 and 273.
