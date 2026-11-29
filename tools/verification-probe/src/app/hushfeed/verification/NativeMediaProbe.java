@@ -39,7 +39,7 @@ import org.json.JSONObject;
 
 /** Controlled local files only. Calls the installed extension, never a probe copy of its muxer. */
 final class NativeMediaProbe {
-    static final String TARGET = "com.zhiliaoapp.musically";
+    static final String TARGET = "com.ss.android.ugc.trill";
     static final String MUXER = "app.morphe.extension.tiktok.download.TrackMuxer";
     static final String BUDGET = "app.morphe.extension.tiktok.download.MediaBudget";
     static final String[] INPUTS = {"video-90.mp4", "audio.m4a", "av-90.mp4"};

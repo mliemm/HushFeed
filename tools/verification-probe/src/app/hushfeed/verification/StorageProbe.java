@@ -32,7 +32,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 /** Context-only entry, also usable on a matched unpatched host with the existing signer. */
 public final class StorageProbe extends Instrumentation {
     private static final String ACTION = "app.hushfeed.verification.PROBE";
-    private static final String TARGET = "com.zhiliaoapp.musically";
+    private static final String TARGET = "com.ss.android.ugc.trill";
     private static final AtomicBoolean LISTENING = new AtomicBoolean();
     private static final AtomicBoolean BUSY = new AtomicBoolean();
     private static final long MAX_ENTRIES = 100_000L;

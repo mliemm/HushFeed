@@ -29,7 +29,7 @@ import java.util.List;
  * Native state/alpha evidence comes from the existing target-process fadestate/fadewatch probe.
  */
 public final class GestureProbe extends Instrumentation {
-    private static final String TARGET = "com.zhiliaoapp.musically";
+    private static final String TARGET = "com.ss.android.ugc.trill";
     private Bundle arguments;
     private UiAutomation ui;
     private int expectedWindow, injected;

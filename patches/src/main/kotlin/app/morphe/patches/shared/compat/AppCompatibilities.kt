@@ -23,7 +23,7 @@ internal object AppCompatibilities {
      */
     const val TIKTOK_SIGNER_SHA256 = "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
 
-    /** TikTok 48.0.2's version code. APKMirror carries its universal APK and a split bundle. */
+    /** TikTok 48.0.2's version code, the build Google Play serves. */
     const val TIKTOK_4802_VERSION_CODE = 480002
 
     /** The version codes of every declared TikTok build. */
@@ -46,7 +46,7 @@ internal object AppCompatibilities {
     const val TIKTOK_LITE_4782_VERSION_CODE = 470802
 
     /**
-     * Targets: the TikTok global package, 48.0.2 only. Only the newest stable build is declared:
+     * Targets: the TikTok package Google Play serves, 48.0.2 only. Only the newest stable build is declared:
      * when a newer one is supported, the one before it is dropped in the same release, so every
      * patch is read against one fixture.
      */

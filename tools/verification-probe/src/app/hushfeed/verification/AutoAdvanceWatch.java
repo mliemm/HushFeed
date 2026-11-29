@@ -23,7 +23,7 @@ import java.util.List;
 
 /** Passive 47.9.3 feed observation. It never creates a native player, seeks or dispatches input. */
 final class AutoAdvanceWatch implements Application.ActivityLifecycleCallbacks {
-    private static final String PACKAGE="com.zhiliaoapp.musically";
+    private static final String PACKAGE="com.ss.android.ugc.trill";
     private static final String MAIN="com.ss.android.ugc.aweme.main.MainActivity";
     private static final String PAGER="com.ss.android.ugc.aweme.common.widget.VerticalViewPager";
     private static final int HOLDER_TAG=0x7f0a2d04,MAX_NODES=6000;

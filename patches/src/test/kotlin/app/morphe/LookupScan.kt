@@ -30,7 +30,7 @@ internal object LookupScan {
         val framework: List<Pair<String, String>>,
     )
 
-    private const val APP_PACKAGE = "com.zhiliaoapp.musically"
+    private const val APP_PACKAGE = "com.ss.android.ugc.trill"
     private const val MAX_DEPTH = 6
 
     private class Named(val group: String, val names: List<String>)

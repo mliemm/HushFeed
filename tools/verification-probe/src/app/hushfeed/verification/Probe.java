@@ -55,7 +55,7 @@ import java.util.Map;
  *
  * <pre>
  *   adb -s S shell am instrument app.hushfeed.verification/.Probe
- *   adb -s S shell am broadcast -a app.hushfeed.verification.PROBE -p com.zhiliaoapp.musically \
+ *   adb -s S shell am broadcast -a app.hushfeed.verification.PROBE -p com.ss.android.ugc.trill \
  *       -e action dump
  *       -e action secure-popup
  *       -e action secure-popup-close
