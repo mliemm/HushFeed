@@ -23,6 +23,7 @@ import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowEnvironment;
 
 import java.io.File;
 import java.io.IOException;
@@ -67,6 +68,11 @@ public class RecordingRetentionTest {
                         return this;
                     }
                 };
+        // The ownership guard refuses a destination reached through a symlink, and macOS's
+        // java.io.tmpdir sits behind /var -> /private/var. Pin the external storage to the
+        // resolved path so the guard is exercised the way it is on a device.
+        ShadowEnvironment.setExternalStorageDirectory(
+                temporary.getRoot().toPath().toRealPath().resolve("external"));
         store = RecordingRetention.in(app);
         Provider.reset(temporary.newFolder("provider"), app.getPackageName());
         Robolectric.setupContentProvider(Provider.class, "media");

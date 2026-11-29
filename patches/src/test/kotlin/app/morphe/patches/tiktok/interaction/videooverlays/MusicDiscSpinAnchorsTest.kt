@@ -158,7 +158,10 @@ class MusicDiscSpinAnchorsTest {
                 for (instruction in code) {
                     when (instruction.opcode) {
                         Opcode.INVOKE_STATIC -> instruction.getReference<MethodReference>()?.let {
-                            if (it.definingClass == closeHolder && it.returnType == "I" && it.parameterTypes.isEmpty()) asksClose = true
+                            if (it.returnType == "I" && it.parameterTypes.isEmpty()) {
+                                if (it.definingClass == closeHolder) asksClose = true
+                                if (it.definingClass == durationHolder) readsDuration = true
+                            }
                         }
                         Opcode.SGET_OBJECT -> instruction.getReference<FieldReference>()?.let {
                             if (it.definingClass == durationHolder) readsDuration = true

@@ -25,17 +25,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -95,17 +95,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -193,17 +193,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -223,7 +223,7 @@
     },
     {
       "name": "Advanced downloads",
-      "description": "Adds more ways to save: pick the video quality, save full-size photos, the sound on its own or a photo post as one video, hold a profile picture or story to save it, save a story, a video's cover or a mini drama's episodes from the share sheet, put a save button on the video, and pick videos on a profile grid to save in one run (or delete your own picked posts). Save buttons and story, profile and grid saving start on. Adjust them in Hushfeed settings > Downloads. The save button's switch is in Feed screen > Buttons on videos.",
+      "description": "Adds more ways to save: pick the video quality, save full-size photos, the sound on its own or a photo post as one video, hold a profile picture or story to save it, save a story, a video's cover or a mini drama's episodes from the share sheet, put a save button on the video, and pick videos on a profile grid to save in one run (or delete your own picked posts). The share sheet's save buttons and story, profile and grid saving start on. Adjust them in Hushfeed settings > Downloads. The save button on the video starts off; its switch is in Feed screen > Buttons on videos.",
       "category": "Downloads",
       "use": true,
       "dependencies": [
@@ -243,17 +243,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -266,7 +266,7 @@
           "description": null,
           "required": false,
           "type": "kotlin.Boolean",
-          "default": true,
+          "default": false,
           "values": null
         },
         {
@@ -670,17 +670,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -728,17 +728,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -780,17 +780,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -1048,17 +1048,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -1097,17 +1097,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -1155,17 +1155,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -1230,17 +1230,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -1269,17 +1269,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -1564,17 +1564,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -1637,17 +1637,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -1707,17 +1707,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -1774,17 +1774,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -1823,17 +1823,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -1875,17 +1875,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -1947,17 +1947,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -2016,17 +2016,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -2055,17 +2055,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -2094,17 +2094,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -2144,17 +2144,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -2491,17 +2491,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -2576,17 +2576,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -2652,17 +2652,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -2700,17 +2700,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -2739,17 +2739,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -2833,17 +2833,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -2909,17 +2909,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -2988,17 +2988,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -3102,17 +3102,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -3143,17 +3143,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -3203,17 +3203,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -3252,17 +3252,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -3301,17 +3301,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -3351,17 +3351,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -3445,17 +3445,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -3602,17 +3602,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -3651,17 +3651,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -3700,17 +3700,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -3748,17 +3748,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -3787,17 +3787,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -3829,17 +3829,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -4439,17 +4439,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -4758,17 +4758,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -4834,17 +4834,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -4936,17 +4936,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -4974,17 +4974,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -5013,17 +5013,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -5052,17 +5052,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -5109,17 +5109,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -5148,17 +5148,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -5200,17 +5200,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -5324,17 +5324,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -5373,17 +5373,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -5421,17 +5421,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -5461,17 +5461,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -5555,17 +5555,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -5604,17 +5604,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -5653,17 +5653,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -5720,17 +5720,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -5769,17 +5769,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -5818,17 +5818,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -5867,17 +5867,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -5925,17 +5925,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -6217,17 +6217,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -6266,17 +6266,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -6387,17 +6387,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -6436,17 +6436,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -6503,17 +6503,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -6552,17 +6552,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -6610,17 +6610,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -6659,17 +6659,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -6698,17 +6698,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -7359,17 +7359,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -7411,17 +7411,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -7481,17 +7481,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -7575,17 +7575,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -7642,17 +7642,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -7690,17 +7690,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -7729,17 +7729,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -7787,17 +7787,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -7836,17 +7836,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -7885,17 +7885,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -7934,17 +7934,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -7983,17 +7983,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -8041,17 +8041,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -8468,17 +8468,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -8511,6 +8511,24 @@
           "type": "kotlin.Boolean",
           "default": true,
           "values": null
+        },
+        {
+          "key": "live_mic_boost",
+          "title": "Default: live mic boost",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "100",
+          "values": null
+        },
+        {
+          "key": "live_noise_suppression",
+          "title": "Default: live noise suppression",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "off",
+          "values": null
         }
       ]
     },
@@ -8535,17 +8553,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -8584,17 +8602,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -8641,17 +8659,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -8680,17 +8698,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -8731,17 +8749,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -8870,17 +8888,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -8929,17 +8947,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -9023,17 +9041,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -9119,17 +9137,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -9180,17 +9198,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -9265,17 +9283,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -9341,17 +9359,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -9390,17 +9408,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -9439,17 +9457,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -9488,17 +9506,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -9537,17 +9555,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -9586,17 +9604,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -9653,17 +9671,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -9801,17 +9819,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -9850,17 +9868,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -9900,17 +9918,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -10030,17 +10048,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -10123,17 +10141,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -10162,17 +10180,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -10237,7 +10255,7 @@
     },
     {
       "name": "Remove content credential and card scanner assets",
-      "description": "Removes TikTok's payment card scanner and content credential files, saving about 11 MB of storage. Anything in TikTok that needs them may stop working. Only patching again without it brings them back.",
+      "description": "Removes TikTok's payment card scanner and content credential files, saving about 3.5 MB of storage. Anything in TikTok that needs them may stop working. Only patching again without it brings them back.",
       "category": "Performance",
       "use": false,
       "dependencies": [
@@ -10255,17 +10273,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -10293,17 +10311,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -10331,17 +10349,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -10361,7 +10379,7 @@
     },
     {
       "name": "Remove voice tools",
-      "description": "Removes TikTok's speech recognition files, saving about 16 MB of storage. The catch: voice search, naming a song by listening, talking to TikTok's AI assistant and TikTok's music check on videos you post all stop working. Only patching again without it brings them back.",
+      "description": "Removes TikTok's speech recognition files, saving about 1 MB of storage. The catch: voice search, naming a song by listening, talking to TikTok's AI assistant and TikTok's music check on videos you post all stop working. Only patching again without it brings them back.",
       "category": "Performance",
       "use": false,
       "dependencies": [
@@ -10379,17 +10397,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -10418,17 +10436,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -10476,17 +10494,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -10525,17 +10543,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -10564,17 +10582,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -10622,17 +10640,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -10670,17 +10688,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -10712,17 +10730,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -10818,17 +10836,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -10887,17 +10905,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -11133,17 +11151,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -11262,17 +11280,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -11314,17 +11332,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -11438,17 +11456,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -11514,17 +11532,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -11563,17 +11581,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -11612,17 +11630,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -11724,17 +11742,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -11826,17 +11844,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -11875,17 +11893,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -11942,17 +11960,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -11991,17 +12009,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -12040,17 +12058,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -12089,17 +12107,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -12138,17 +12156,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -12196,17 +12214,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -12245,17 +12263,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -12294,17 +12312,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -12343,17 +12361,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -12392,17 +12410,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -12441,17 +12459,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -12490,17 +12508,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -12539,17 +12557,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -12599,17 +12617,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -12758,17 +12776,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -12807,17 +12825,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -12921,17 +12939,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -12981,17 +12999,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -13030,17 +13048,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -13079,17 +13097,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -13118,17 +13136,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -13167,17 +13185,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]
@@ -13216,17 +13234,17 @@
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
           ],
           "targets": [
             {
               "version": "48.0.2",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024800020,
-                "ARMEABI_V7A": 2024800020,
-                "X86": 2024800020,
-                "X86_64": 2024800020
+                "ARM64_V8A": 480002,
+                "ARMEABI_V7A": 480002,
+                "X86": 480002,
+                "X86_64": 480002
               }
             }
           ]

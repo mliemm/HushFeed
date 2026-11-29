@@ -97,9 +97,21 @@ class RuntimeViewIdAnchorsTest {
         for (version in Fixtures.declaredVersions()) {
             val apk = Fixtures.apkOf(version)
             val coverage = coverage(apk, anchors, checkNotNull(compatibility.packageName), version)
+            // A group whose module this build delivers on demand has no table and no code here.
+            val skipped = coverage.filter {
+                it.state != State.OWNED && it.anchor.lookup.substringBeforeLast('|') in DELIVERED_ON_DEMAND
+            }.map { it.anchor.lookup.substringBeforeLast('|') }.toSortedSet()
+            assertEquals(
+                "Groups whose module the declared $version build delivers on demand. One that " +
+                    "resolves here now is in the fixture, so drop its entry.",
+                DELIVERED_ON_DEMAND.keys.toSortedSet(),
+                skipped,
+            )
             // Every group has had an owner since fdaec7f8. A group that only resolves passes
             // whatever view TikTok hands its name to next, so a missing owner fails like a broken one.
-            val failures = coverage.filter { it.state != State.OWNED }.map {
+            val failures = coverage.filter {
+                it.state != State.OWNED && it.anchor.lookup.substringBeforeLast('|') !in DELIVERED_ON_DEMAND
+            }.map {
                 "${it.anchor.lookup}: " +
                     if (it.state == State.UNOWNED) "no owner holds it (${it.detail})" else it.detail
             }
@@ -195,10 +207,10 @@ class RuntimeViewIdAnchorsTest {
     /** Each group handed another group's id on each declared build, by that build's name for it. */
     @Test
     fun `semantic owners reject an unrelated id for every group that needs one`() {
-        val actions = "share/ShareSheetTools.java|ACTIONS_LIST_IDS|48.0.2:a9m"
-        val dislike = "comment/CommentTools.java|DISLIKE_BUTTON_IDS|48.0.2:k7x"
-        val dislikeIcon = "comment/CommentTools.java|DISLIKE_ICON_IDS|48.0.2:mty"
-        val captionText = "captions/CaptionStyle.java|TEXT_IDS|48.0.2:dtc"
+        val actions = "share/ShareSheetTools.java|ACTIONS_LIST_IDS|48.0.2:aan"
+        val dislike = "comment/CommentTools.java|DISLIKE_BUTTON_IDS|48.0.2:k6l"
+        val dislikeIcon = "comment/CommentTools.java|DISLIKE_ICON_IDS|48.0.2:moe"
+        val captionText = "captions/CaptionStyle.java|TEXT_IDS|48.0.2:dui"
         val wrongNames = mapOf(
             "48.0.2" to mapOf(actions to "k2g", dislike to "a6b", dislikeIcon to "a6b", captionText to "k2g"),
         )
@@ -1056,6 +1068,19 @@ class RuntimeViewIdAnchorsTest {
 
         /** The groups that may look up more than one name, as `source|group|names`, and why. */
         val MORE_THAN_ONE_NAME = mapOf<String, String>(
+        )
+
+        /**
+         * The groups whose view lives in a module the declared build delivers on demand, keyed
+         * `source|group`, so the
+         * fixture's base APK carries neither the module's resource table nor its code and the
+         * group cannot be held here. The Play build names `df_search_biz` in its dex and ships no
+         * such split, so the visual search views exist on a phone that has fetched the module and
+         * nowhere in the fixture. A group that starts resolving loses its entry.
+         */
+        val DELIVERED_ON_DEMAND = mapOf(
+            "feed/VideoOverlayHider.java|VISUAL_SEARCH_LAYER_IDS" to "df_search_biz",
+            "feed/VideoOverlayHider.java|VISUAL_SEARCH_PILL_IDS" to "df_search_biz",
         )
     }
 }

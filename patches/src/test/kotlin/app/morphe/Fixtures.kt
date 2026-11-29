@@ -12,6 +12,7 @@ import java.security.DigestInputStream
 import java.security.MessageDigest
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.zip.ZipFile
 import org.junit.Assert.fail
 import org.junit.Assume.assumeTrue
 
@@ -111,6 +112,33 @@ internal object Fixtures {
 
     /** One universal APK of every declared build, oldest first. A declared build without one fails. */
     fun declared(): List<File> = declaredVersions().map(::apkOf)
+
+    /**
+     * The declared build's own APK: the base split of its `.apkm` bundle, extracted once into a
+     * temporary folder. A universal APK merged by a desktop tool moves the config splits'
+     * resource files into folders named for their type, which the resource rebuild cannot tell
+     * from the names it gives its own files, so a test that rewrites the resource table reads
+     * this one instead. The base split keeps TikTok's own paths. A fixture folder without the
+     * bundle fails.
+     */
+    fun baseSplitOf(version: String): File {
+        val bundles = files { it.extension == "apkm" && it.name.contains(version) }
+        if (bundles.size != 1) fail("The fixture folder holds ${bundles.size} .apkm bundles of TikTok $version, not one: $bundles")
+        val bundle = bundles.single()
+        val cached = File(
+            File(System.getProperty("java.io.tmpdir"), "hushfeed-base-splits"),
+            "${bundle.nameWithoutExtension}-${bundle.length()}-base.apk",
+        )
+        if (cached.isFile && cached.length() > 0) return cached
+        cached.parentFile.mkdirs()
+        val entry = "com.ss.android.ugc.trill.apk"
+        ZipFile(bundle).use { zip ->
+            val found = zip.getEntry(entry)
+            if (found == null) fail("$bundle holds no $entry.")
+            zip.getInputStream(found).use { input -> cached.outputStream().use { input.copyTo(it) } }
+        }
+        return cached
+    }
 
     /**
      * Runs [check] on each declared build's APK and names the build in a failure, since the

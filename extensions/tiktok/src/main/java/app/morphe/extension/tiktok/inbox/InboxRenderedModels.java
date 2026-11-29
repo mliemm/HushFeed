@@ -100,15 +100,15 @@ public final class InboxRenderedModels {
                 throw invalid("loading type hierarchy changed");
             }
             this.adapter = adapter; this.stub = stub; refreshState = refresh; emptyState = empty;
-            this.diff = field(adapter, "LLLII", diff, false);
-            cached = field(diff, "LJIIJJI", List.class, false);
-            this.config = field(adapter, "LLLIIIIL", config, false);
+            this.diff = field(adapter, "LLLIL", diff, false);
+            cached = field(diff, "LJIILJJIL", List.class, false);
+            this.config = field(adapter, "LLLILZJ", config, false);
             useCache = field(config, "LJ", boolean.class, false);
-            primary = field(adapter, "LLJJJJLIIL", stub, false);
-            extras = field(adapter, "LLJJL", List.class, false);
-            stubModels = field(stub, "LLL", List.class, false);
-            loadingClass = field(adapter, "LLLIIL", Class.class, false);
-            this.loading = field(adapter, "LLJLLL", loading, false);
+            primary = field(adapter, "LLJLL", stub, false);
+            extras = field(adapter, "LLJLLIL", List.class, false);
+            stubModels = field(stub, "LLLF", List.class, false);
+            loadingClass = field(adapter, "LLLIZZ", Class.class, false);
+            this.loading = field(adapter, "LLLFFI", loading, false);
             loadingModel = field(loading, "LLJJIJIIJIL", model, false);
             loadingState = field(model, "LIZIZ", state, false);
             this.phase = field(state, "LIZIZ", phase, false);

@@ -154,11 +154,16 @@ class AmoledRestoreResourcesTest {
      * the added names all carry the switch's prefix, the twins hold TikTok's grays while the palette
      * turns black, each style's stock items hold what that style gave the attribute, and the
      * restore styles point every attribute at its stock item. Patching the result again is refused.
+     *
+     * <p>Reads the build's own APK, the base split of its bundle, not the universal APK a desktop
+     * merge makes: that merge moves the config splits' resource files into folders named for their
+     * type, which the rebuild cannot tell from the names it gives its own files, and the patch
+     * refuses such an APK before it changes anything.
      */
     @Test
     fun `the declared build keeps TikTok's grays and every id`() {
-        Fixtures.forEachDeclared { apk ->
-            val version = Fixtures.versionOf(apk)
+        for (version in Fixtures.declaredVersions()) {
+            val apk = Fixtures.baseSplitOf(version)
             val before = FixtureResourceTable(apk)
             var restorable = emptyList<String>()
             var again: Throwable? = null

@@ -15,6 +15,7 @@ import app.morphe.util.getReference
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.iface.Method
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -79,10 +80,13 @@ class LikedJumpHooksTest {
                 it.opcode == Opcode.CONST_STRING && it.getReference<StringReference>()!!.string == "cursor"
             }
             assertTrue("$version: the address names a cursor", cursorName >= 0)
-            val cursorRead = addressOps[cursorName + 1] as TwoRegisterInstruction
-            assertTrue("$version: the cursor is read as a wide", addressOps[cursorName + 1].opcode in WIDE_MOVES)
-            assertEquals("$version: the Favorites cursor is p5", addressP0 + 5, cursorRead.registerB)
-            val typeCheck = addressOps[cursorName + 2]
+            // The name goes to the builder with the cursor itself, so the wide pair it reads is p5.
+            val cursorRead = addressOps[cursorName + 1] as FiveRegisterInstruction
+            assertEquals("$version: the cursor's name goes to the builder", "LIZJ",
+                cursorRead.getReference<MethodReference>()?.name)
+            assertEquals("$version: the Favorites cursor is p5", addressP0 + 5, cursorRead.registerD)
+            assertEquals("$version: the Favorites cursor is p5", addressP0 + 6, cursorRead.registerE)
+            val typeCheck = addressOps[cursorName - 1]
             assertEquals("$version: the cursor's name hangs on the type", Opcode.IF_NE, typeCheck.opcode)
             assertEquals("$version: the type is p2", addressP0 + 2, (typeCheck as TwoRegisterInstruction).registerA)
             val four = addressOps.take(cursorName).filterIsInstance<NarrowLiteralInstruction>().lastOrNull {
@@ -198,6 +202,5 @@ class LikedJumpHooksTest {
         const val PROFILE_TAB =
             "Lcom/ss/android/ugc/profile/platform/framework/aweme/profile/tab/profiletab/ProfileBaseAwemeListFragment;"
         val OWNER = LikedJumpHooksTest::class.java
-        val WIDE_MOVES = setOf(Opcode.MOVE_WIDE, Opcode.MOVE_WIDE_FROM16, Opcode.MOVE_WIDE_16)
     }
 }

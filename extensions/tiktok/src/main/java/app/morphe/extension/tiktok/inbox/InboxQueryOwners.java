@@ -21,14 +21,14 @@ import java.util.concurrent.CopyOnWriteArrayList;
 final class InboxQueryOwners {
     static final String FAMILY = "loaded Inbox query";
     // TikTok 48.0.2 names. InboxQueryOwnerFixturesTest reads these lines and checks each on the fixture.
-    static final String FRAGMENT_LIST = "bZ";
-    static final String FRAGMENT_SPRING = "aZ";
-    static final String FRAGMENT_CONTAINER = "LLJJJIL";
-    static final String ADAPTER_PRIMARY_STUB = "LLLLILI";
-    static final String ADAPTER_DIFF = "LLLII";
-    static final String ADAPTER_PAGER = "LLJLL";
+    static final String FRAGMENT_LIST = "bY";
+    static final String FRAGMENT_SPRING = "aY";
+    static final String FRAGMENT_CONTAINER = "LLJJJJ";
+    static final String ADAPTER_PRIMARY_STUB = "LLLLIIIILLL";
+    static final String ADAPTER_DIFF = "LLLIL";
+    static final String ADAPTER_PAGER = "LLLF";
     static final String STUB_STATE = "LJIIZILJ";
-    static final String STUB_ADAPTER = "LLJJIJIIJIL";
+    static final String STUB_ADAPTER = "LLJJIJIL";
     private static final List<Owner> OWNERS = new CopyOnWriteArrayList<>();
     private static final List<Vm> VMS = new CopyOnWriteArrayList<>();
 
