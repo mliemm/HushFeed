@@ -8,7 +8,7 @@
     Dot-sourced by walk-app.ps1, which drives the phone.
 #>
 
-$WalkPackage = 'com.zhiliaoapp.musically'
+$WalkPackage = 'com.ss.android.ugc.trill'
 
 # Labels the walk never taps, by text or content description, in every language a walk phone
 # runs. Each one acts on a real account or another person (a follow, a like, a message, a post,
@@ -51,8 +51,8 @@ $WalkConsentDeclineLabel = '^(Don.t allow|Non consentire)$'
 # What the walk opens. MainFeed is swiped first, OtherFeeds are visited from it and Tabs are the
 # bottom tabs after Home. The receipt's profile name comes from walk-receipt.ps1's $WalkProfilePackages.
 $WalkProfiles = @{
-    'com.zhiliaoapp.musically' = @{
-        Package = 'com.zhiliaoapp.musically'; App = 'TikTok'; Labels = $WalkLabels
+    'com.ss.android.ugc.trill' = @{
+        Package = 'com.ss.android.ugc.trill'; App = 'TikTok'; Labels = $WalkLabels
         MainFeed = 'ForYou'; MainFeedName = 'For You'; OtherFeeds = @('Following'); Tabs = @('Friends', 'Inbox', 'Profile'); Activity = $true
     }
 }

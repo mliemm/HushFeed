@@ -10,7 +10,7 @@
 
 # The whole-app walk profile and the one package it walks.
 $WalkProfilePackages = [ordered]@{
-    'tiktok-whole-app-v1' = 'com.zhiliaoapp.musically'
+    'tiktok-whole-app-v1' = 'com.ss.android.ugc.trill'
 }
 . (Join-Path (Split-Path -Parent $PSScriptRoot) 'audit/evidence.ps1')
 . (Join-Path $PSScriptRoot 'apk-facts.ps1')

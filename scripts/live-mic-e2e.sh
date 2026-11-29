@@ -11,7 +11,7 @@
 # Start the LIVE (voice chat or video) with the headset connected once it says "waiting".
 # Everything it read is kept in build/live-mic-e2e/<time>/ for a closer look.
 set -u
-PKG=com.zhiliaoapp.musically
+PKG=com.ss.android.ugc.trill
 SERIAL="" APK="" WAIT=180
 while getopts "s:i:t:" opt; do
     case $opt in

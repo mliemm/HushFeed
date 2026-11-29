@@ -81,7 +81,7 @@ elif ! ADB=$(find_adb); then
     exit 127
 fi
 SP=$(normalise_path "${PHONE_SHOTS:-${TEMP:-/tmp}/hushfeed-device/shots}")
-PKG=com.zhiliaoapp.musically
+PKG=com.ss.android.ugc.trill
 SCALE="${PHONE_SCALE:-1.15756}"
 mkdir -p "$SP"
 

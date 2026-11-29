@@ -40,7 +40,7 @@
 param(
     [Parameter(Mandatory = $true)][string]$Serial,
     # The app to walk, one of the packages in walk-app-core.ps1's $WalkProfiles.
-    [string]$Package = 'com.zhiliaoapp.musically',
+    [string]$Package = 'com.ss.android.ugc.trill',
     # The bundle the receipt vouches for.
     [string]$Bundle,
     # Walk the build already installed, described by the .audit-build.json patch-for-device.ps1

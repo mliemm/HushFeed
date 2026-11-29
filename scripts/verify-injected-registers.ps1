@@ -141,7 +141,7 @@ if ($FromDevice) {
     }
     try {
         Assert-DeviceLease -Lease $deviceLease -Serial $Serial
-        $paths = @(& $adbPath -s $Serial shell pm path com.zhiliaoapp.musically 2>&1 |
+        $paths = @(& $adbPath -s $Serial shell pm path com.ss.android.ugc.trill 2>&1 |
             ForEach-Object { "$_" } | Where-Object { $_ -match '^package:' })
         if ($paths.Count -eq 0) { throw "The target is not installed on $Serial." }
         if ($paths.Count -ne 1) {
