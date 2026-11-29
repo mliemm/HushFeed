@@ -15,6 +15,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
+ * The green a few themes send UIShapePrimary and UITextPrimaryDisplay to, per build, which stays
+ * as it is. Read off each build's fixture like the tokens themselves.
+ */
+private val ACCENT_GREEN = mapOf("48.0.2" to "ea")
+
+/**
  * Which colors Accent color recolors, held to each declared build's fixture (#84).
  *
  * <p>TikTok's TUX token table (one obfuscated method, a chain of `"Name".equals(token)` checks
@@ -32,16 +38,17 @@ class AccentColorPaletteTest {
             val table = FixtureResourceTable(apk)
             val named = tokenTable(apk)
             val tokens = ACCENT_TOKENS.getValue(version)
+            val green = ACCENT_GREEN.getValue(version)
             val accentAttrs = mutableSetOf<String>()
             for ((token, palette) in tokens) {
                 val attr = table.attrNames[named[token] ?: error("$version: the token table has no $token")]
                     ?: error("$version: $token's attr isn't in the resource table")
                 accentAttrs += attr
-                // A few themes send UIShapePrimary and UITextPrimaryDisplay to e7, their own green.
+                // A few themes send UIShapePrimary and UITextPrimaryDisplay to the build's own green.
                 assertEquals(
                     "$version: what the themes point $token ($attr) at",
                     setOf("?attr/${palette.first}", "?attr/${palette.second}"),
-                    table.styleValues(attr).toSet() - "?attr/e7",
+                    table.styleValues(attr).toSet() - "?attr/$green",
                 )
             }
 
@@ -62,12 +69,12 @@ class AccentColorPaletteTest {
             }.toSet()
             assertEquals("$version: attrs that point at an accent token", accentAttrs, pointing)
 
-            // Warnings keep their red, and e7 keeps its green.
+            // Warnings keep their red, and the green keeps its own color.
             val danger = table.attrNames.getValue(named.getValue("UIShapeDanger"))
             val dangerTokens = table.styleValues(danger).map { it.removePrefix("?attr/") }.toSet()
             assertTrue("$version: UIShapeDanger points at $dangerTokens", dangerTokens.isNotEmpty())
             assertTrue("$version: a danger token is recolored", dangerTokens.none { it in recolored })
-            assertTrue("$version: e7 is recolored", "e7" !in recolored)
+            assertTrue("$version: $green is recolored", green !in recolored)
         }
     }
 

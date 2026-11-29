@@ -67,7 +67,7 @@ class PhotoSaveJobFixturesTest {
             assertEquals("conversion entries ${matches.map { "${it.definingClass}->${it.name}" }}", 1, matches.size)
             val native = matches.single()
             assertEquals(owners.getValue(Fixtures.versionOf(apk)), native.definingClass)
-            assertEquals("LIZJ", native.name)
+            assertEquals("LJFF", native.name)
             assertTrue(AccessFlags.PUBLIC.isSet(native.accessFlags) && AccessFlags.STATIC.isSet(native.accessFlags))
             assertEquals(listOf("Lcom/ss/android/ugc/aweme/feed/model/Aweme;", "Ljava/lang/String;",
                 "Lkotlin/jvm/functions/Function1;"), native.parameterTypes.map(CharSequence::toString))
@@ -87,7 +87,7 @@ class PhotoSaveJobFixturesTest {
             assertEquals("the native method-id frame starts at entry", 1, push)
             assertTrue("native conversion owns its active flag", original.any {
                 it.opcode == Opcode.SPUT_BOOLEAN && it.getReference<FieldReference>()?.let { field ->
-                    field.definingClass == native.definingClass && field.name == "LIZJ" && field.type == "Z"
+                    field.definingClass == native.definingClass && field.name == "LJIILIIL" && field.type == "Z"
                 } == true
             })
             assertTrue("native conversion publishes video progress", original.any {

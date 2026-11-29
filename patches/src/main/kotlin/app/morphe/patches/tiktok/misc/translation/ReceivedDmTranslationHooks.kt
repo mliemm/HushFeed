@@ -26,14 +26,14 @@ internal const val RECEIVED_ROW = "${RECEIVED_CONTENT}TextTranslateReceiveAssem;
 internal const val RECEIVED_CELL = "${RECEIVED_CONTENT}TextTranslateReceiveCell;"
 internal const val RECEIVED_MENU = "${RECEIVED_CONTENT}TextTranslateReceiveCell\$createAssemAttached2Cell\$1;"
 /** The row's no-argument job cancellation, called by the bind and by unBind (47.7.3's zq, 47.8.3's Gq, 47.9.3's er). */
-internal const val RECEIVED_CANCEL = "Tr"
+internal const val RECEIVED_CANCEL = "Lr"
 /** On 48.0.2, the received menu's builder and the row's bind, current-model getter and session lazy (47.9.3's lr, Uq, mr and LLJL). */
-internal const val RECEIVED_MENU_BUILD = "cs"
-internal const val RECEIVED_BIND = "zr"
-internal const val RECEIVED_BODY = "gs"
-internal const val RECEIVED_SESSION_LAZY = "LLJJL"
+internal const val RECEIVED_MENU_BUILD = "Xr"
+internal const val RECEIVED_BIND = "vr"
+internal const val RECEIVED_BODY = "Zr"
+internal const val RECEIVED_SESSION_LAZY = "LLJLIL"
 /** The menu's cell (47.9.3's LLLILZLLLI). */
-internal const val RECEIVED_MENU_CELL = "LLLIIIIL"
+internal const val RECEIVED_MENU_CELL = "LLLLIILLL"
 /** The received model's translated text, through LX/0OLv;->LIZJ (47.9.3's LLJJ). */
 internal const val RECEIVED_TRANSLATED_TEXT = "LLLLIL"
 private const val RECEIVED = "Translate comments (received message preview)"

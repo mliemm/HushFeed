@@ -429,9 +429,13 @@ class LiveDarkPanelsAnchorsTest {
             assertEquals("${apk.name}: the hook's call", "eventBox", ((hook as ReferenceInstruction).reference as MethodReference).name)
             assertEquals(event.box, (hook as FiveRegisterInstruction).registerC)
             assertEquals(Opcode.IGET_OBJECT, code[event.at - 1].opcode)
-            assertEquals("${apk.name}: the null check comes next", Opcode.IF_EQZ, code[event.at + 1].opcode)
-            assertEquals(event.box, (code[event.at + 1] as OneRegisterInstruction).registerA)
-            assertTrue("${apk.name}: a branch skips the hook", code[event.at + 1].location.labels.isEmpty())
+            // 48.0.2 null-checks the box straight after the read; the Play build puts a const/4
+            // between them, so the check is the first IF_EQZ on the box within three.
+            val check = (event.at + 1..minOf(event.at + 3, code.lastIndex)).firstOrNull {
+                code[it].opcode == Opcode.IF_EQZ && (code[it] as OneRegisterInstruction).registerA == event.box
+            }
+            assertNotNull("${apk.name}: the null check comes next", check)
+            assertTrue("${apk.name}: a branch skips the hook", code[check!!].location.labels.isEmpty())
             assertEquals("${apk.name}", emptyList<BridgeTypeFlow.Problem>(), BridgeTypeFlow.check(hooked))
         }
     }
@@ -475,11 +479,11 @@ class LiveDarkPanelsAnchorsTest {
             val bind = found.single()
             val calls = badgeTileCalls(bind)!!
             if ("48.0.2" in apk.name) {
-                // X.106E.LJIJI(BadgeStruct)V: its tile is a lazy field cast to View, and each
+                // X.106E.LJJIIZI(User)Z: its tile is a lazy field cast to View, and each
                 // background it picks (a border around the server's art, a server color, or a
                 // border alone) goes on in a call of its own.
                 assertEquals("${apk.name}: the badge module", "LX/106E;", bind.definingClass)
-                assertEquals("${apk.name}: the badge bind", "LJIJI", bind.name)
+                assertEquals("${apk.name}: the badge bind", "LJJIIZI", bind.name)
                 assertEquals("${apk.name}: one background call per path", 3, calls.size)
             }
 
@@ -1011,10 +1015,11 @@ class LiveDarkPanelsAnchorsTest {
                 listOf(target.definingClass, target.name, target.parameterTypes.map(CharSequence::toString)))
             assertEquals(listOf(2, 0, 1), (back as FiveRegisterInstruction).let { listOf(it.registerCount, it.registerC, it.registerD) })
             if ("48.0.2" in apk.name) {
-                // X.0Igo.LIZ: style/v_ sets attr/f7j, the DM tip's text, to #fff6f6f6 and style/vb
-                // to #ff000000 (aapt2 dump, 2026-11-13).
+                // X.0Igo.LIZ applies style/uw (dark: #ff121212 surfaces, #1affffff text) or
+                // style/uy (light: #fff8f8f8 surfaces, #1a161823 text), which differ in 319
+                // attributes (aapt2 dump, 2026-11-29).
                 val literals = colorTheme.implementation!!.instructions.mapNotNull { (it as? NarrowLiteralInstruction)?.narrowLiteral }
-                assertTrue("${apk.name}: v_ and vb", literals.containsAll(listOf(0x7f120304, 0x7f120306)))
+                assertTrue("${apk.name}: the dark and light LIVE color schemes", literals.containsAll(listOf(0x7f1202f6, 0x7f1202f8)))
             }
         }
         assertThrows(PatchException::class.java) {

@@ -53,7 +53,7 @@ class FeedMuteAnchorsTest {
 
             val members = resolveFeedMuteMembers(play, setIsMute, abandon, request) { classes[it] }
             // 47.9.3's TTVideoEngine reaches the impl through the engine interface it implements.
-            assertEquals("$version: the mute forwarder", "$TT_VIDEO_ENGINE->LJIIL(Z)V",
+            assertEquals("$version: the mute forwarder", "$TT_VIDEO_ENGINE->LJIILIIL(Z)V",
                 "${members.setMute.definingClass}->${members.setMute.name}(${members.setMute.parameterTypes.joinToString("")})${members.setMute.returnType}")
             val session = classes.getValue(members.session)
             val sessionRequest = session.methods.single { it.name == members.sessionRequest && it.parameterTypes.isEmpty() }

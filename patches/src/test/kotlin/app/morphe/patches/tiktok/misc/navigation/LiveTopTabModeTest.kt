@@ -23,6 +23,9 @@ import org.junit.Test
  * 47.0.3 compares the mode once, right after reading it; 47.1.3 reads it at the top of the method
  * and compares it twice, so the hook takes the read, not the first comparison.
  */
+/** The two opcodes a mode string loads with: the pool is past 65,535 entries on 48.0.2. */
+private val MODE_LOADS = setOf(Opcode.CONST_STRING, Opcode.CONST_STRING_JUMBO)
+
 class LiveTopTabModeTest {
     @Test
     fun `the button mode read has one anchor on every fixture and is answered before every comparison`() {
@@ -32,7 +35,7 @@ class LiveTopTabModeTest {
             assertTrue("${apk.name}: the mode read has another shape", read != null)
             read!!
             val comparisons = mode.implementation!!.instructions.count {
-                it.opcode == Opcode.CONST_STRING && it.getReference<StringReference>()?.string in LIVE_TOP_TAB_MODES
+                it.opcode in MODE_LOADS && it.getReference<StringReference>()?.string in LIVE_TOP_TAB_MODES
             }
             assertTrue("${apk.name}: $comparisons comparisons", comparisons >= 2)
 
@@ -59,7 +62,7 @@ class LiveTopTabModeTest {
             val read = mode.liveTopTabModeRead()!!
             val instructions = mode.implementation!!.instructions.toList()
             val firstCheck = instructions.indexOfFirst {
-                it.opcode == Opcode.CONST_STRING && it.getReference<StringReference>()?.string in LIVE_TOP_TAB_MODES
+                it.opcode in MODE_LOADS && it.getReference<StringReference>()?.string in LIVE_TOP_TAB_MODES
             } + 1
             val rewritten = MutableMethod(mode)
             rewritten.addInstructions(firstCheck + 2, "const/4 v${read.register}, 0x0")

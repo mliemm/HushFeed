@@ -28,7 +28,7 @@ class FeatureGateRegionPresetFixturesTest {
     private val app by lazy {
         val container = Fixtures.dexContainer(Fixtures.apkOf("48.0.2"), Opcodes.getDefault())
         val owners = setOf(
-            DANMAKU_READ, DANMAKU_HOLDER, DANMAKU_MASTER, LANDSCAPE_READ, DANMAKU_SERVICE, AWEME,
+            DANMAKU_READ, DANMAKU_HOLDER, DANMAKU_STRATEGY, LANDSCAPE_READ, DANMAKU_SERVICE, AWEME,
             PHOTOS_READ, PHOTOS_GATE, PHOTO_COUNT, PUBLISH, KEYBOARD, TAB_READ, AB_READS, AB_CALLBACK,
             TAG_TRIGGER, FEED_TAG_GATE, FEED_TAG_READ, AFTER_BLOCK_HOLDER, AFTER_BLOCK_READ, VISION_GATE, VISION_READ,
         )
@@ -44,22 +44,28 @@ class FeatureGateRegionPresetFixturesTest {
         assertEquals(AB_INT_READ, read.calls().single { it.returnType == "I" }.toString())
 
         val holder = method(DANMAKU_HOLDER, "<clinit>")
-        assertTrue("the holder's lazy group and master", holder.created().containsAll(listOf(DANMAKU_READ, DANMAKU_MASTER)))
-        assertEquals("the master is read back as a boolean", listOf("$DANMAKU_HOLDER->LIZLLL:LX/001Z;"),
-            method(DANMAKU_HOLDER, "LIZIZ").fields())
+        assertTrue("the holder's lazy group", holder.created().containsAll(listOf(DANMAKU_READ, "LX/0DJu;", "LX/0DJw;", "LX/0DJz;")))
+        // The master is the holder's own LIZIZ now, not a lambda of its own, so nothing creates
+        // it. It memoizes its answer: the guard, the lazy, the cached Boolean and the lock.
+        assertEquals("the master memoizes its answer", listOf("$DANMAKU_HOLDER->LJ:I", "$DANMAKU_HOLDER->LJIIL:LX/001Z;",
+            "$DANMAKU_HOLDER->LIZLLL:Ljava/lang/Boolean;", "$DANMAKU_HOLDER->LJIIIIZZ:Ljava/lang/Object;"),
+            method(DANMAKU_HOLDER, "LIZIZ").fields().filter { it.startsWith(DANMAKU_HOLDER) }.distinct())
         assertEquals("the service asks the master", "$DANMAKU_HOLDER->LIZIZ()Z",
-            method(DANMAKU_SERVICE, "LJIIIIZZ").calls().single().toString())
+            method(DANMAKU_SERVICE, "LJFF").calls().single().toString())
 
-        // The master keeps TikTok's own strategy switch and ends on group 1 or group 2.
-        val master = method(DANMAKU_MASTER, "invoke")
-        assertTrue("TikTok's strategy switch still decides first", "strategy_control_enable_danmaku" in master.strings())
+        // The master keeps TikTok's own strategy switch, which moved out of it into
+        // LX/0DEd;->LIZ, and ends on group 1 or group 2.
+        val master = method(DANMAKU_HOLDER, "LIZIZ")
+        val strategy = method(DANMAKU_STRATEGY, "LIZ")
+        assertTrue("TikTok's strategy switch still decides first", "strategy_control_enable_danmaku" in strategy.strings())
+        assertTrue("the master asks the strategy switch", "$DANMAKU_STRATEGY->LIZ()V" in master.calls().map { it.toString() })
         val code = master.implementation!!.instructions.toList()
         val groupReads = code.indices.filter { code[it].getReference<MethodReference>()?.toString() == "$DANMAKU_HOLDER->LIZ()I" }
         assertEquals("the group is read twice at the end", 2, groupReads.size)
-        val first = groupReads[0] + 2
-        val second = groupReads[1] + 3
-        assertEquals(Opcode.IF_EQ, code[first].opcode)
-        assertEquals(Opcode.IF_EQ, code[second].opcode)
+        // Each read is followed by its comparison, with the literal loaded in between on trill.
+        val comparisons = groupReads.map { at -> (at until code.size).first { code[it].opcode == Opcode.IF_EQ } }
+        val first = comparisons[0]
+        val second = comparisons[1]
         // The first comparison's 1 is also what the shared landing passes to Boolean.valueOf.
         assertEquals("the first comparison is with 1", 1, literalIn(code, first, (code[first] as TwoRegisterInstruction).registerB))
         assertEquals("the second comparison is with 2", 2, literalIn(code, second, (code[second] as TwoRegisterInstruction).registerB))
@@ -79,7 +85,7 @@ class FeatureGateRegionPresetFixturesTest {
             assertEquals("master=$master value=$value", master && value == 1, run(read) { call, _ ->
                 when (call.toString()) {
                     "LX/05Sw;->LJFF()Z" -> if (master) 1 else 0
-                    "Lvq4/m;->LJIIIZ()Lvq4/m;" -> Any()
+                    "Lls4/m;->LJIIIZ()Lls4/m;" -> Any()
                     AB_INT_READ -> value
                     "Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;" -> null
                     else -> error("Unexpected call: $call")
@@ -91,9 +97,13 @@ class FeatureGateRegionPresetFixturesTest {
     @Test
     fun `each video still carries its own server flag for scrolling comments`() {
         assertEquals(listOf("$AWEME->isSupportDanmaku:Z"), method(AWEME, "isSupportDanmaku").fields())
-        val perVideo = method(DANMAKU_SERVICE, "LJIIIZ").calls().map { it.toString() }
-        assertEquals("the video's flag is read before the master", "$AWEME->isSupportDanmaku()Z", perVideo.first())
-        assertTrue("$DANMAKU_HOLDER->LIZIZ()Z" in perVideo)
+        // LJIIIZ is a debug-service call on trill, so the flag is read from the three per-video
+        // gates that still ask it, each before it asks the master.
+        for (name in listOf("LJIILLIIL", "LJJI", "LJJII")) {
+            val perVideo = method(DANMAKU_SERVICE, name).calls().map { it.toString() }
+            assertEquals("$name reads the video's flag before the master", "$AWEME->isSupportDanmaku()Z", perVideo.first())
+            assertTrue("$name asks the master", "$DANMAKU_HOLDER->LIZIZ()Z" in perVideo)
+        }
     }
 
     @Test
@@ -103,24 +113,28 @@ class FeatureGateRegionPresetFixturesTest {
         assertEquals(AB_INT_READ, read.calls().single { it.returnType == "I" }.toString())
         assertTrue(method(PHOTOS_GATE, "<clinit>").created().contains(PHOTOS_READ))
 
-        val gate = method(PHOTOS_GATE, "LIZ")
+        // The gate is the holder's LIZIZ now: LIZ is the memoized int read and LIZIZ turns it
+        // into the boolean the callers ask for.
+        val gate = method(PHOTOS_GATE, "LIZIZ")
         for (group in -1..4) {
             assertEquals("group $group", group == 2, run(gate) { call, _ ->
                 when (call.toString()) {
-                    "LX/001Z;->getValue()Ljava/lang/Object;" -> group
-                    "Ljava/lang/Number;->intValue()I" -> group
+                    "$PHOTOS_GATE->LIZ()I" -> group
                     else -> error("Unexpected call: $call")
                 }
             })
         }
-        // 47.9.3 names 47.7.3's iJ Sr (47.9.2's Jr, 47.9.1's Dr), the same signature and the same first read.
-        for ((owner, name) in listOf(KEYBOARD to "Sr", KEYBOARD to "onViewCreated")) {
-            assertTrue("$owner $name reads the gate", reads(owner, name, "$PHOTOS_GATE->LIZ()Z"))
+        // The keyboard asks the gate from nine places on trill. onViewCreated is still the
+        // lifecycle entry, and Is is the small ()Z helper that reads the gate first.
+        for (name in listOf("Is", "onViewCreated")) {
+            assertTrue("$KEYBOARD $name reads the gate", reads(KEYBOARD, name, "$PHOTOS_GATE->LIZIZ()Z"))
         }
-        // Publishing (47.7.3's x53, now P93) asks a helper that takes the photo count, and the
-        // helper asks the gate when there's more than one photo.
-        assertTrue("$PUBLISH P93 counts the photos", reads(PUBLISH, "P93", "$PHOTO_COUNT->LIZ(I)Z"))
-        assertTrue("$PHOTO_COUNT reads the gate", reads(PHOTO_COUNT, "LIZ", "$PHOTOS_GATE->LIZ()Z"))
+        // Publishing asks a helper that takes the photo count from three places, and the helper
+        // asks the gate when there's more than one photo.
+        for (name in listOf("Aa3", "K12", "sa3")) {
+            assertTrue("$PUBLISH $name counts the photos", reads(PUBLISH, name, "$PHOTO_COUNT->LIZIZ(I)Z"))
+        }
+        assertTrue("$PHOTO_COUNT reads the gate", reads(PHOTO_COUNT, "LIZIZ", "$PHOTOS_GATE->LIZIZ()Z"))
     }
 
     @Test
@@ -137,7 +151,7 @@ class FeatureGateRegionPresetFixturesTest {
         }
 
         // The tag is mounted only when TikTok's visual search part is there and both gates pass.
-        val trigger = method(TAG_TRIGGER, "Uq")
+        val trigger = method(TAG_TRIGGER, TAG_TRIGGER_METHOD)
         for (loaded in listOf(false, true)) for (feedTag in listOf(false, true)) for (vision in listOf(false, true)) {
             assertEquals("loaded=$loaded feedTag=$feedTag vision=$vision", loaded && feedTag && vision,
                 run(trigger) { call, _ ->
@@ -156,15 +170,17 @@ class FeatureGateRegionPresetFixturesTest {
             assertEquals("enable_vision_search=$value", value == 1, run(vision) { call, args ->
                 when (call.toString()) {
                     "LX/001Z;->getValue()Ljava/lang/Object;" -> value
-                    "Ljava/lang/Number;->intValue()I" -> args.single()
+                    "Ljava/lang/Integer;->intValue()I" -> args.single()
                     else -> error("Unexpected call: $call")
                 }
             })
         }
 
         // The feed tag at 1 comes first. A home page that blocks Circle to Search then takes
-        // show_tag_after_circle_search_block at 1. Anything else falls to the server's Crowd: none
-        // at all lets it through, and so does enableVTag (or enableFallbackVTag) from 100 to 199.
+        // show_tag_after_circle_search_block at 1, which the gate asks the holder's LIZ for
+        // rather than reading the holder's lazy itself. Anything else falls to the server's
+        // Crowd: none at all lets it through, and so does enableVTag (or enableFallbackVTag)
+        // from 100 to 199.
         val gate = method(FEED_TAG_GATE, "LIZ")
         for (feedTag in 0..2) for (blocked in listOf(false, true)) for (after in 0..2) for (crowd in listOf(null, 0, 150)) {
             val expected = feedTag == 1 && ((blocked && after == 1) || crowd == null || crowd == 150)
@@ -177,17 +193,20 @@ class FeatureGateRegionPresetFixturesTest {
             assertEquals("feedTag=$feedTag blocked=$blocked after=$after crowd=$crowd", expected, run(gate, field) { call, args ->
                 when (call.toString()) {
                     "LX/001Z;->getValue()Ljava/lang/Object;" -> when (args.single()) {
-                        "$FEED_TAG_GATE->LIZIZ:LX/001Z;" -> feedTag
-                        "$AFTER_BLOCK_HOLDER->LIZ:LX/001Z;" -> after
+                        "$FEED_TAG_GATE->LJ:LX/001Z;" -> feedTag
                         else -> error("Unexpected lazy: ${args.single()}")
                     }
-                    "Ljava/lang/Number;->intValue()I" -> args.single()
-                    "Ljava/lang/Integer;->intValue()I" -> (args.single() as Boxed).value
+                    // The lazy and the Crowd fields are both Integers on trill.
+                    "Ljava/lang/Integer;->intValue()I" -> when (val read = args.single()) {
+                        is Boxed -> read.value
+                        else -> read
+                    }
                     "$SERVICES->get()$SERVICES" -> Any()
                     "$SERVICES->getService(Ljava/lang/Class;)Ljava/lang/Object;" -> Any()
-                    "Lcom/ss/android/ugc/aweme/spi/IHomePageService;->LJ()Z" -> blocked.toInt()
+                    "Lcom/ss/android/ugc/aweme/spi/IHomePageService;->LIZIZ()Z" -> blocked.toInt()
                     "Ljava/lang/Object;->getClass()Ljava/lang/Class;" -> Any()
                     "LX/063L;->LIZ()$CROWD" -> if (crowd == null) null else Any()
+                    "$AFTER_BLOCK_HOLDER->LIZ()I" -> after
                     else -> error("Unexpected call: $call")
                 }
             })
@@ -248,7 +267,8 @@ class FeatureGateRegionPresetFixturesTest {
     /**
      * Runs a small native gate to its return, with each call answered by [answer] (booleans as
      * 0 and 1) and each object field read by [field]. Boolean.valueOf passes its argument
-     * through, and a static object read leaves the field's name in its register.
+     * through, a static object read leaves the field's name in its register, and the int guard
+     * a memoized gate opens with reads as its unset default.
      */
     private fun run(
         method: Method,
@@ -271,6 +291,9 @@ class FeatureGateRegionPresetFixturesTest {
                     registers[(instruction as OneRegisterInstruction).registerA] = instruction.getReference<StringReference>()!!.string
                 Opcode.SGET_OBJECT -> registers[(instruction as OneRegisterInstruction).registerA] =
                     instruction.getReference<FieldReference>()!!.toString()
+                // The memoization guard every trill gate opens with is kt_lazy_load_exp, unset
+                // by default, so the gate takes its lazy path.
+                Opcode.SGET -> registers[(instruction as OneRegisterInstruction).registerA] = -1
                 Opcode.CONST_CLASS -> registers[(instruction as OneRegisterInstruction).registerA] = Any()
                 Opcode.IGET_OBJECT -> {
                     instruction as TwoRegisterInstruction
@@ -306,6 +329,10 @@ class FeatureGateRegionPresetFixturesTest {
                     val zero = value == null || value == 0
                     branch = if (instruction.opcode == Opcode.IF_EQZ) zero else !zero
                 }
+                Opcode.IF_GEZ, Opcode.IF_LTZ -> {
+                    val value = registers[(instruction as OneRegisterInstruction).registerA] as Int
+                    branch = if (instruction.opcode == Opcode.IF_GEZ) value >= 0 else value < 0
+                }
                 Opcode.GOTO, Opcode.GOTO_16 -> branch = true
                 Opcode.RETURN, Opcode.RETURN_OBJECT -> return (registers[(instruction as OneRegisterInstruction).registerA] as Int) != 0
                 else -> error("Unexpected native gate instruction: ${instruction.opcode}")
@@ -317,31 +344,32 @@ class FeatureGateRegionPresetFixturesTest {
     }
 
     private companion object {
-        const val AB_INT_READ = "Lvq4/m;->LJIIJJI(IILjava/lang/String;Z)I"
-        const val DANMAKU_READ = "LX/0FTG;"
+        const val AB_INT_READ = "Lls4/m;->LJIIJJI(IILjava/lang/String;Z)I"
+        const val DANMAKU_READ = "LX/0DJs;"
         const val DANMAKU_HOLDER = "LX/0DE7;"
-        const val DANMAKU_MASTER = "LX/0FTN;"
-        const val LANDSCAPE_READ = "LX/1AKp;"
+        const val DANMAKU_STRATEGY = "LX/0DEd;"
+        const val LANDSCAPE_READ = "LX/1EFC;"
         const val LANDSCAPE_METHOD = "invoke"
         const val DANMAKU_SERVICE = "Lcom/ss/android/ugc/aweme/service/DanmakuServiceImpl;"
         const val AWEME = "Lcom/ss/android/ugc/aweme/feed/model/Aweme;"
-        const val PHOTOS_READ = "LX/0Iiy;"
+        const val PHOTOS_READ = "LX/0GfM;"
         const val PHOTOS_GATE = "LX/0GfL;"
         const val PHOTO_COUNT = "LX/1Lcq;"
         const val PUBLISH = "Lcom/ss/android/ugc/aweme/commentv2/commentlist/viewmodel/CommentPublishViewModel;"
         const val KEYBOARD = "Lcom/ss/android/ugc/aweme/comment/keyboard/keyboardv2/refactor/PortraitInputKeyboard;"
-        const val TAB_READ = "LX/03ey;"
+        const val TAB_READ = "LX/00sG;"
         const val TAB_CONFIG = "Lcom/ss/android/ugc/aweme/experiment/TabConfig;"
-        const val AB_READS = "Lvq4/m;"
-        const val AB_CALLBACK = "LX/04Fv;"
+        const val AB_READS = "Lls4/m;"
+        const val AB_CALLBACK = "LX/01rM;"
         const val TAG_TRIGGER = "Lcom/ss/android/ugc/aweme/search/entry/visualsearch/ui/SearchVisualTagComponentTrigger;"
+        const val TAG_TRIGGER_METHOD = "vr"
         const val VISUAL_SEARCH_LOADED = "LX/06Ff;"
         const val FEED_TAG_GATE = "LX/061i;"
-        const val FEED_TAG_READ = "LX/08bB;"
-        const val AFTER_BLOCK_HOLDER = "LX/0ERG;"
-        const val AFTER_BLOCK_READ = "LX/0Eak;"
+        const val FEED_TAG_READ = "LX/0639;"
+        const val AFTER_BLOCK_HOLDER = "LX/0CF4;"
+        const val AFTER_BLOCK_READ = "LX/0COp;"
         const val VISION_GATE = "LX/05mL;"
-        const val VISION_READ = "LX/08Ly;"
+        const val VISION_READ = "LX/05mg;"
         const val CROWD = "Lcom/ss/android/ugc/aweme/config/Crowd;"
         const val SERVICES = "Lcom/ss/android/ugc/aweme/framework/services/ServiceManager;"
     }

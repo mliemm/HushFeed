@@ -36,10 +36,19 @@ internal val SKIPPED = setOf(
 /**
  * Every step id the declared builds set up, by build. A build that adds one fails here, so
  * somebody reads what the new step is (consent or taste) before it's left showing by default.
+ *
+ * The Play build (com.ss.android.ugc.trill 48.0.2) sets up neither `ad_subscription` nor
+ * `free_trial`, which the musically build this list was first written against did. Its step
+ * enum, LX/1P8t;, names the ad-subscription step JOURNEY_AD_SUBSCRIPTION_AGE_GATE ->
+ * `ad_subscription_age_gate`, and has no free-trial constant at all; neither id has a provider
+ * class, so neither is a step this build sets up. The only strings in the dex that begin with
+ * those two are `ad_subscription_age_gate`, `ad_subscription_age_gate_page`,
+ * `ad_subscription_local`, `free_trial_info` and `free_trial_duration_units`, none of them a
+ * step id.
  */
 private val STEP_IDS = setOf(
-    "ad_choice", "ad_subscription", "age_gate", "consent_box_page", "consent_box_page_hu",
-    "content_language", "deep_link", "feed_refresh", "follow_trending_creators", "free_trial",
+    "ad_choice", "age_gate", "consent_box_page", "consent_box_page_hu",
+    "content_language", "deep_link", "feed_refresh", "follow_trending_creators",
     "gender_selection", "interest_list", "interest_sub_tag", "login", "login_routing", "m2_one_tap_login",
     "privacy_for_teens", "private_account", "push_auth_preposition_page", "push_page_advance",
     "push_popup_background", "server_delay", "skippable_login", "slogan_consent_box_page",

@@ -56,10 +56,11 @@ internal fun findDmPreviewPlans(required: Boolean, classOf: (String) -> ClassDef
     return DmPreviewPlans(outgoing, received, accounts)
 }
 
-private fun ClassDef.abi(name: String, result: String, parameters: List<String>, static: Boolean = false): Method =
+private fun ClassDef.abi(name: String, result: String, parameters: List<String>, static: Boolean = false,
+    public: Boolean = true): Method =
     methods.singleOrNull { it.name == name && it.returnType == result &&
         it.parameterTypes.map(CharSequence::toString) == parameters &&
-        AccessFlags.PUBLIC.isSet(it.accessFlags) && AccessFlags.STATIC.isSet(it.accessFlags) == static }
+        AccessFlags.PUBLIC.isSet(it.accessFlags) == public && AccessFlags.STATIC.isSet(it.accessFlags) == static }
         ?: throw PatchException("$DM: changed $type->$name ABI")
 
 private fun ClassDef.field(name: String, fieldType: String, static: Boolean = false) {
@@ -84,7 +85,7 @@ internal fun findDmPreviewTargets(classOf: (String) -> ClassDef?): DmPreviewTarg
     val input = owner(DM_INPUT)
     if (DM_ABILITY !in input.interfaces) throw PatchException("$DM: changed native input ability owner")
     input.field("LLJJIJIIJIL", EDITOR)
-    input.abi("I72", EDITOR, emptyList())
+    input.abi("Y72", EDITOR, emptyList())
     val assem = owner(DM_ASSEM)
     assem.field("LLJJIJIL", "LX/0Bbc;")
     val created = assem.abi("onViewCreated", "V", listOf(VIEW))
@@ -93,15 +94,15 @@ internal fun findDmPreviewTargets(classOf: (String) -> ClassDef?): DmPreviewTarg
         instruction.opcode == Opcode.RETURN_VOID && index <= store.index
     }) throw PatchException("$DM: editor assignment no longer precedes every ready return")
     val composer = owner(DM_COMPOSER)
-    composer.field("LL", DM_ABILITY)
-    composer.field("LLJJJ", DM_SESSION)
+    composer.field("LLJL", DM_ABILITY)
+    composer.field("LLJLLIL", DM_SESSION)
     val parameters = listOf(DM_ABILITY, "LX/0MLv;", "LX/0MLk;", "LX/0Lqk;", DM_SESSION,
         "LX/0MRx;", "LX/0MKu;", "LX/0MTl;", "Lcom/ss/android/ugc/aweme/im/customize/api/ui/wallpaper/IChatWallpaperAbility;")
     val constructor = composer.abi("<init>", "V", parameters)
     val code = constructor.implementation ?: throw PatchException("$DM: no composer constructor body")
     if (code.registerCount > 16) throw PatchException("$DM: composer parameters no longer fit the reviewed invoke")
     val receiver = code.registerCount - parameters.size - 1
-    for ((name, fieldType, parameter) in listOf(Triple("LL", DM_ABILITY, 1), Triple("LLJJJ", DM_SESSION, 5))) {
+    for ((name, fieldType, parameter) in listOf(Triple("LLJL", DM_ABILITY, 1), Triple("LLJLLIL", DM_SESSION, 5))) {
         val assignments = code.instructions.filter { it.opcode == Opcode.IPUT_OBJECT &&
             it.getReference<FieldReference>()?.let { field -> field.definingClass == DM_COMPOSER && field.name == name && field.type == fieldType } == true }
         val assignment = assignments.singleOrNull() as? TwoRegisterInstruction
@@ -131,13 +132,18 @@ internal fun validateNativeDmTranslation(classOf: (String) -> ClassDef?) {
     language.field("LIZIZ", language.type, true)
     // The target language and the do-not-translate list (47.9.3's LLILL and LL).
     language.abi("LJJLIIIJJIZ", STRING, emptyList())
-    language.abi("LJJJJZ", "[Ljava/lang/String;", emptyList())
-    owner("LX/0FfI;").abi("LIZ", "LX/0FfR;", emptyList(), true)
-    val api = owner("LX/0FfR;")
+    language.abi("LJJJJZI", "[Ljava/lang/String;", emptyList())
+    // 48.0.2 keeps the Retrofit interface behind a holder: LX/1Lq6.LIZ is the LX/0DWI wrapper,
+    // whose private LIZ() builds the interface off the native Retrofit factory.
+    owner("LX/1Lq6;").field("LIZ", "LX/0DWI;", true)
+    owner("LX/0DWI;").abi("LIZ", "LX/0DWS;", emptyList(), public = false)
+    val api = owner("LX/0DWS;")
     if (!AccessFlags.INTERFACE.isSet(api.accessFlags)) throw PatchException("$DM: changed native request interface")
     // The DM translation request (47.9.3's LJ; 48.0.2's LJ is another request with a fourth int).
     api.abi("LIZLLL", "LX/08Dy;", listOf(STRING, STRING, STRING))
-    owner("LX/08Dy;").abi("LIZJ", "V", listOf("LX/08Aj;"))
+    // 48.0.2 declares the subscribe on the LX/08Dt interface the observable implements.
+    owner("LX/08Dt;").abi("LIZIZ", "V", listOf("LX/08Aj;"))
+    if ("LX/08Dt;" !in owner("LX/08Dy;").interfaces) throw PatchException("$DM: changed native observable")
     val observer = owner("LX/08Aj;")
     if (!AccessFlags.INTERFACE.isSet(observer.accessFlags)) throw PatchException("$DM: changed native observer")
     observer.abi("onSubscribe", "V", listOf("LX/089x;"))

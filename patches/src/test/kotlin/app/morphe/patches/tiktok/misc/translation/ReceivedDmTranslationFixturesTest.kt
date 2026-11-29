@@ -78,15 +78,15 @@ class ReceivedDmTranslationFixturesTest {
     }
 
     @Test fun `native menu styles custom text and invokes only the added callback`() = withClasses { classes ->
-        for (owner in listOf("LX/19BP;", "LX/1MBo;")) {
+        for (owner in listOf("LX/1MBn;", "LX/1MBo;")) {
             val binder = classes.getValue(owner).methods.single { it.name == "onBindViewHolder" }
             assertTrue(binder.implementation!!.instructions.any { it.opcode == Opcode.CHECK_CAST && it.getReference<TypeReference>()?.type == "LX/1MBZ;" })
             assertTrue(binder.fields().any { it.definingClass == "LX/1MBZ;" && it.name == "LIZ" && it.type == "Ljava/lang/String;" })
             assertTrue(binder.calls().any { it.definingClass == "Landroid/widget/TextView;" && it.name == "setText" })
             assertTrue(binder.calls().any { it.definingClass == "Lcom/bytedance/tux/icon/TuxIconView;" && it.name == "setIconRes" })
         }
-        val dispatch = classes.getValue("Lxv6/AbS682S0100000_31_I1;")
-        for (name in listOf("LIZ\$0", "LIZ\$19")) {
+        val dispatch = classes.getValue("Lyv6/AbS727S0100000_38_I1;")
+        for (name in listOf("LIZ\$0", "LIZ\$8")) {
             val method = dispatch.methods.single { it.name == name }
             assertEquals(listOf("Lkotlin/jvm/functions/Function1;->invoke"), method.calls().map { "${it.definingClass}->${it.name}" })
             assertEquals(listOf("LJII"), method.fields().filter { it.definingClass == "LX/1MBm;" }.map { it.name })
@@ -96,24 +96,31 @@ class ReceivedDmTranslationFixturesTest {
 
     @Test fun `native text session and current model remain distinct from alignment and sent row owners`() = withClasses { classes ->
         val assem = classes.getValue(RECEIVED_ASSEM)
-        // 47.9.3's Yq.
-        val rendering = assem.methods.single { it.name == "Jr" }
+        // 47.9.3's Yq, 48.0.2's Br.
+        val rendering = assem.methods.single { it.name == "Br" }
         assertTrue(rendering.fields().any { it.definingClass == RECEIVED_ASSEM && it.name == RECEIVED_SESSION_LAZY && it.type == "LX/022V;" })
         assertTrue(rendering.fields().any { it.definingClass == "LX/0Lwt;" && it.name == "LL" && it.type.endsWith("/SessionInfo;") })
         val getter = assem.methods.single { it.name == RECEIVED_BODY }
-        assertTrue(getter.fields().any { it.name == "LLJJLIIIJLLLLLLLZ" && it.type == "LX/022V;" })
+        assertTrue(getter.fields().any { it.name == "LLJLILLLLZIIL" && it.type == "LX/022V;" })
         assertTrue(classes.getValue("LX/0MGW;").fields.any { it.name == "LL" && it.type == "Landroid/view/View;" })
-        // The skeleton's own body (47.9.3's hr, from its tr layout) wraps the view it finds in its own container.
+        // The skeleton's own body (47.9.3's hr, 48.0.2's Vr) wraps the view it finds in its own container.
         val skeletonType = "Lcom/ss/android/ugc/aweme/im/sdk/chat/messagelist/skeleton/cell/IMSkeletonLayoutReusedUISlotAssem;"
         val skeleton = classes.getValue(skeletonType)
-        val alignment = skeleton.methods.single { it.name == "as" && it.returnType == "LX/0MGW;" }
-        val alignmentLazy = alignment.fields().single { it.definingClass == skeletonType }.name
-        val skeletonInit = skeleton.methods.single { it.name == "<init>" }.implementation!!.instructions.toList()
-        val stored = skeletonInit.indexOfFirst { it.opcode == Opcode.IPUT_OBJECT && it.getReference<FieldReference>()?.name == alignmentLazy }
-        val builder = skeletonInit.subList(0, stored).last { it.opcode == Opcode.NEW_INSTANCE }.getReference<TypeReference>()!!.type
-        val build = classes.getValue(builder).methods.single { it.name == "invoke" }
-        assertTrue(build.calls().any { it.definingClass == "LX/0MGW;" && it.name == "<init>" && it.parameterTypes.first().toString() == "Landroid/view/View;" })
-        assertTrue(build.fields().any { it.definingClass == builder && it.type == skeletonType })
+        val alignment = skeleton.methods.single { it.name == "Vr" && it.returnType == "LX/0MGW;" }
+        val alignmentCode = alignment.implementation!!.instructions.toList()
+        val stored = alignmentCode.indexOfFirst { it.opcode == Opcode.IPUT_OBJECT &&
+            it.getReference<FieldReference>()?.definingClass == skeletonType }
+        assertTrue(stored >= 0)
+        val alignmentLazy = alignmentCode[stored].getReference<FieldReference>()!!
+        val built = alignmentCode.subList(0, stored)
+        val constructed = built.last { it.opcode == Opcode.NEW_INSTANCE }.getReference<TypeReference>()!!.type
+        // The skeleton wraps the view it finds in the container the received row's body getter
+        // returns, so the row reads that container instead of building one of its own.
+        assertEquals(getter.returnType, constructed)
+        assertEquals(constructed, alignmentLazy.type)
+        val build = built.single { it.getReference<MethodReference>()?.let { reference ->
+            reference.definingClass == constructed && reference.name == "<init>" } == true }
+        assertEquals("Landroid/view/View;", build.getReference<MethodReference>()!!.parameterTypes.first().toString())
         val unbind = assem.methods.single { it.name == "unBind" }
         assertEquals(listOf(RECEIVED_CANCEL), unbind.calls().map { it.name })
         val cancel = assem.methods.single { it.name == RECEIVED_CANCEL }
@@ -177,10 +184,10 @@ class ReceivedDmTranslationFixturesTest {
 
     @Test fun `incoming qualification independently requires the shared request language cancellation and response ABIs`() = withClasses { classes ->
         val defects = listOf(
-            "LX/00sO;" to replace(classes.getValue("LX/00sO;"), methods = classes.getValue("LX/00sO;").methods.filterNot { it.name == "LJJJJZ" }),
-            "LX/0FfI;" to replace(classes.getValue("LX/0FfI;"), methods = classes.getValue("LX/0FfI;").methods.filterNot { it.name == "LIZ" }),
-            "LX/0FfR;" to replace(classes.getValue("LX/0FfR;"), methods = classes.getValue("LX/0FfR;").methods.filterNot { it.name == "LIZLLL" }),
-            "LX/08Dy;" to replace(classes.getValue("LX/08Dy;"), methods = classes.getValue("LX/08Dy;").methods.filterNot { it.name == "LIZJ" }),
+            "LX/00sO;" to replace(classes.getValue("LX/00sO;"), methods = classes.getValue("LX/00sO;").methods.filterNot { it.name == "LJJJJZI" }),
+            "LX/0DWI;" to replace(classes.getValue("LX/0DWI;"), methods = classes.getValue("LX/0DWI;").methods.filterNot { it.name == "LIZ" }),
+            "LX/0DWS;" to replace(classes.getValue("LX/0DWS;"), methods = classes.getValue("LX/0DWS;").methods.filterNot { it.name == "LIZLLL" }),
+            "LX/08Dy;" to replace(classes.getValue("LX/08Dy;"), interfaces = emptyList()),
             "LX/08Aj;" to replace(classes.getValue("LX/08Aj;"), methods = classes.getValue("LX/08Aj;").methods.filterNot { it.name == "onSubscribe" }),
             "LX/089x;" to replace(classes.getValue("LX/089x;"), methods = classes.getValue("LX/089x;").methods.filterNot { it.name == "dispose" }),
             "Lcom/ss/android/ugc/aweme/translation/model/MultiTranslationResultDM;".let { type ->
@@ -266,9 +273,10 @@ class ReceivedDmTranslationFixturesTest {
     private fun Method.calls() = implementation?.instructions?.mapNotNull { it.getReference<MethodReference>() }.orEmpty()
     private fun Method.fields() = implementation?.instructions?.mapNotNull { it.getReference<FieldReference>() }.orEmpty()
     private fun replace(owner: ClassDef, superclass: String? = owner.superclass,
+        interfaces: List<String> = owner.interfaces,
         fields: Iterable<com.android.tools.smali.dexlib2.iface.Field> = owner.fields,
         methods: Iterable<Method> = owner.methods) = ImmutableClassDef(owner.type, owner.accessFlags, superclass,
-        owner.interfaces, owner.sourceFile, owner.annotations, fields, methods)
+        interfaces, owner.sourceFile, owner.annotations, fields, methods)
     private fun withClasses(block: (Map<String, ClassDef>) -> Unit) {
         Fixtures.forEachDeclared { apk ->
             val container = Fixtures.dexContainer(apk, Opcodes.getDefault())

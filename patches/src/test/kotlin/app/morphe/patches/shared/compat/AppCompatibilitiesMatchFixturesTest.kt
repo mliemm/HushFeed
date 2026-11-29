@@ -8,6 +8,7 @@ import com.android.apksig.util.DataSources
 import java.io.File
 import java.io.RandomAccessFile
 import java.security.MessageDigest
+import java.security.cert.CertificateFactory
 import java.util.zip.ZipFile
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -49,10 +50,17 @@ class AppCompatibilitiesMatchFixturesTest {
     fun `every retained vendor build is signed by the declared certificate`() {
         val signers = mutableMapOf<String, Set<String>>()
         for (fixture in Fixtures.files { it.extension == "apk" || it.extension == "apkm" }) {
-            apksIn(fixture) { name, apk ->
-                val result = ApkVerifier.Builder(apk).build().verify()
-                assertTrue("$name does not verify: ${result.errors}", result.isVerified)
-                signers[name] = result.signerCertificates.map { sha256(it.encoded) }.toSet()
+            apksIn(fixture) { name, apk, vendor ->
+                if (vendor) {
+                    val result = ApkVerifier.Builder(apk).build().verify()
+                    assertTrue("$name does not verify: ${result.errors}", result.isVerified)
+                    signers[name] = result.signerCertificates.map { sha256(it.encoded) }.toSet()
+                } else {
+                    // The universal APK is assembled from the bundle's splits, so its v2 and v3
+                    // digests no longer match. Its v1 block still carries the vendor's
+                    // certificate, which is the value the declared signature has to match.
+                    signers[name] = v1Certificates(apk)
+                }
             }
         }
         val declared = AppCompatibilities.tiktok().single().signatures
@@ -84,9 +92,12 @@ class AppCompatibilitiesMatchFixturesTest {
         }
     }
 
-    /** Every APK a fixture holds: itself, or each split inside an .apkm, copied out to a temp file. */
-    private fun apksIn(fixture: File, check: (String, File) -> Unit) {
-        if (fixture.extension == "apk") return check(fixture.name, fixture)
+    /**
+     * Every APK a fixture holds: itself, or each split inside an .apkm, copied out to a temp file.
+     * A split is a vendor build; a top-level APK is the universal one assembled from the splits.
+     */
+    private fun apksIn(fixture: File, check: (String, File, Boolean) -> Unit) {
+        if (fixture.extension == "apk") return check(fixture.name, fixture, false)
         ZipFile(fixture).use { zip ->
             val apks = zip.entries().asSequence().filter { it.name.endsWith(".apk") }.toList()
             assertTrue("${fixture.name} holds no APK", apks.isNotEmpty())
@@ -94,12 +105,25 @@ class AppCompatibilitiesMatchFixturesTest {
                 val copy = File.createTempFile("fixture-split", ".apk")
                 try {
                     zip.getInputStream(entry).use { input -> copy.outputStream().use { input.copyTo(it) } }
-                    check("${fixture.name}!${entry.name}", copy)
+                    check("${fixture.name}!${entry.name}", copy, true)
                 } finally {
                     copy.delete()
                 }
             }
         }
+    }
+
+    /** The certificates in an APK's v1 signature block, read without checking its digests. */
+    private fun v1Certificates(apk: File): Set<String> = ZipFile(apk).use { zip ->
+        val blocks = zip.entries().asSequence().filter { entry ->
+            entry.name.startsWith("META-INF/") && entry.name.substringAfterLast('.').uppercase() in setOf("RSA", "DSA", "EC")
+        }.toList()
+        assertTrue("${apk.name} carries no v1 signature block", blocks.isNotEmpty())
+        blocks.flatMap { entry ->
+            zip.getInputStream(entry).use { input ->
+                CertificateFactory.getInstance("X.509").generateCertificates(input).map { sha256(it.encoded) }
+            }
+        }.toSet()
     }
 
     private fun sha256(bytes: ByteArray): String =

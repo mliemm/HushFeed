@@ -15,6 +15,7 @@ import com.android.tools.smali.dexlib2.iface.Annotation
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -42,7 +43,7 @@ class DmTranslationAnchorsTest {
             assertEquals("onViewCreated", targets.viewCreated.name)
             assertEquals(DM_COMPOSER, targets.constructor.definingClass)
             assertEquals(9, targets.constructor.parameterTypes.size)
-            assertEquals(14, targets.constructor.implementation!!.registerCount)
+            assertEquals(15, targets.constructor.implementation!!.registerCount)
             assertEquals(DM_ABILITY, targets.constructor.parameterTypes[0].toString())
             assertEquals(DM_SESSION, targets.constructor.parameterTypes[4].toString())
             assertEquals("onCleared", targets.cleared.name)
@@ -92,7 +93,7 @@ class DmTranslationAnchorsTest {
         Fixtures.forEachDeclared { apk ->
             val owners = owners(apk)
             assertTrue(DM_ABILITY in owners.getValue(DM_INPUT).interfaces)
-            val scopeFactory = owners.getValue("LY/AObjectS163S0100000_16_I1;").methods.single { it.name == "invoke\$54" }
+            val scopeFactory = owners.getValue("LY/AObjectS162S0100000_16_I1;").methods.single { it.name == "invoke\$62" }
             assertTrue(scopeFactory.implementation!!.instructions.any { it.getReference<StringReference>() == null &&
                 it.getReference<com.android.tools.smali.dexlib2.iface.reference.TypeReference>()?.type == DM_ABILITY })
             assertTrue(calls(scopeFactory).any { it.definingClass == "LX/02Qg;" && it.name == "getAbility" })
@@ -110,7 +111,7 @@ class DmTranslationAnchorsTest {
     @Test fun `the raw request has only text language and exclusion fields and exact response schemas`() {
         Fixtures.forEachDeclared { apk ->
             val owners = owners(apk)
-            val request = owners.getValue("LX/0FfR;").methods.single { it.name == "LIZLLL" }
+            val request = owners.getValue("LX/0DWS;").methods.single { it.name == "LIZLLL" }
             assertEquals("/aweme/v1/translation/dm/", annotation(request.annotations, "LX/04Ko;"))
             assertTrue(request.annotations.any { it.type == "LX/053p;" })
             assertEquals(listOf("original_list", "target_lang", "dnt_lang_list"),
@@ -132,11 +133,7 @@ class DmTranslationAnchorsTest {
     @Test fun `the API factory uses the native Retrofit origin and target and DNT come from the same service`() {
         Fixtures.forEachDeclared { apk ->
             val owners = owners(apk)
-            val getter = owners.getValue("LX/0FfI;").methods.single { it.name == "LIZ" }
-            assertTrue(getter.implementation!!.instructions.any { it.getReference<FieldReference>()?.definingClass == "LX/1NgR;" })
-            val lazy = owners.getValue("LX/1NgR;").methods.single { it.name == "<clinit>" }
-            assertTrue(calls(lazy).any { it.definingClass == "Lkotlin/jvm/internal/AFwS149S0000000_8_I1;" && it.name == "get\$arr\$" })
-            val factory = owners.getValue("Lkotlin/jvm/internal/AFwS149S0000000_8_I1;").methods.single { it.name == "invoke\$46" }
+            val factory = owners.getValue("LX/0DWI;").methods.single { it.name == "LIZ" }
             assertTrue(calls(factory).any { it.definingClass == "Lcom/ss/android/ugc/aweme/framework/services/ServiceManager;" && it.name == "getService" })
             assertTrue(factory.implementation!!.instructions.any { it.getReference<FieldReference>()?.let { field ->
                 field.definingClass == "LX/0OdB;" && field.name == "LIZ" && field.type == "Ljava/lang/String;"
@@ -147,8 +144,8 @@ class DmTranslationAnchorsTest {
             assertTrue(strings(origin).contains("https://"))
             assertTrue(origin.implementation!!.instructions.any { it.getReference<FieldReference>()?.definingClass == "LX/0031;" })
             val caller = owners.getValue("LX/1M6S;").methods.single { it.name == "LJIILJJIL" }
-            assertTrue(calls(caller).any { it.definingClass == "LX/0FfR;" && it.name == "LIZLLL" })
-            assertTrue(calls(caller).any { it.definingClass == "LX/00sO;" && it.name == "LJJJJZ" })
+            assertTrue(calls(caller).any { it.definingClass == "LX/0DWI;" && it.name == "LJI" })
+            assertTrue(calls(caller).any { it.definingClass == "LX/00sO;" && it.name == "LJJJJZI" })
         }
     }
 
@@ -177,15 +174,15 @@ class DmTranslationAnchorsTest {
     @Test fun `native Send still owns message construction and the ordinary text watcher only updates input state`() {
         Fixtures.forEachDeclared { apk ->
             val owners = owners(apk)
-            val send = owners.getValue(DM_COMPOSER).methods.single { it.name == "ea3" }
-            assertTrue(calls(send).any { it.definingClass == DM_ABILITY && it.name == "I72" })
-            assertTrue(calls(send).any { it.definingClass == "LX/0MLv;" && it.name == "Dy1" })
+            val send = owners.getValue(DM_COMPOSER).methods.single { it.name == "ha3" }
+            assertTrue(calls(send).any { it.definingClass == DM_ABILITY && it.name == "Y72" })
+            assertTrue(calls(send).any { it.definingClass == "LX/0MLv;" && it.name == "Yy1" })
             // 48.0.2 gives this composer's text watcher a class of its own.
             val watcher = owners.getValue("LX/0g72;").methods.single { it.name == "afterTextChanged" }
-            assertTrue(calls(watcher).any { it.definingClass == DM_ASSEM && it.name == "fr" })
-            assertFalse(calls(watcher).any { it.name in setOf("ea3", "Dy1", "rr", "ba3") })
-            // The assembly's send is rr on 48.0.2 (Pq on 47.9.3, Lq on 47.9.2, Cq on 47.9.1); the CharSequence parameter is what pins it.
-            val assemblySend = owners.getValue("Lcom/ss/android/ugc/aweme/im/sdk/chat/ui/base/assems/input/sendmsg/SendMessageAssem;").methods.single { it.name == "rr" && it.parameterTypes.map(CharSequence::toString) == listOf("Ljava/lang/CharSequence;") }
+            assertTrue(calls(watcher).any { it.definingClass == DM_ASSEM && it.name == "br" })
+            assertFalse(calls(watcher).any { it.name in setOf("ha3", "Yy1", "PZ2", "Jn1") })
+            // The assembly's send is nr on 48.0.2 (rr on 47.9.3, Pq on 47.9.2, Cq on 47.9.1); the CharSequence parameter is what pins it.
+            val assemblySend = owners.getValue("Lcom/ss/android/ugc/aweme/im/sdk/chat/ui/base/assems/input/sendmsg/SendMessageAssem;").methods.single { it.name == "nr" && it.parameterTypes.map(CharSequence::toString) == listOf("Ljava/lang/CharSequence;") }
             assertTrue(calls(assemblySend).any { it.name == "ba3" })
             assertFalse(listOf(findDmPreviewTargets(owners::get).viewCreated, findDmPreviewTargets(owners::get).constructor).contains(send))
         }
@@ -205,10 +202,10 @@ class DmTranslationAnchorsTest {
             val wrongConstructor = MutableMethod(original.constructor)
             val sessionStore = wrongConstructor.implementation!!.instructions.indexOfFirst {
                 it.getReference<FieldReference>()?.let { field -> field.definingClass == DM_COMPOSER &&
-                    field.name == "LLJJJ" && field.type == DM_SESSION } == true
+                    field.name == "LLJLLIL" && field.type == DM_SESSION } == true
             }
             assertTrue(sessionStore >= 0)
-            wrongConstructor.replaceInstruction(sessionStore, "iput-object p4, p0, $DM_COMPOSER->LLJJJ:$DM_SESSION")
+            wrongConstructor.replaceInstruction(sessionStore, "iput-object p4, p0, $DM_COMPOSER->LLJLLIL:$DM_SESSION")
             val changedComposer = copy(composer, methods = composer.methods.filterNot { it == original.constructor } + wrongConstructor)
             assertEquals(1, changedComposer.methods.count { it.name == "<init>" })
             val changedStore = changedComposer.methods.single { it.name == "<init>" }.implementation!!.instructions.elementAt(sessionStore)
@@ -222,8 +219,15 @@ class DmTranslationAnchorsTest {
     private fun assertIntact(method: MutableMethod, change: MutableMethod.() -> Unit) {
         val registers = method.implementation!!.registerCount
         val tries = method.implementation!!.tryBlocks.size
+        // Inserting the capture calls can push a short goto past its 8-bit offset, so the
+        // assembler widens it to goto/16. The branch target is unchanged, so the family
+        // compares as one opcode.
+        fun opcode(instruction: Instruction) = when (instruction.opcode) {
+            Opcode.GOTO, Opcode.GOTO_16, Opcode.GOTO_32 -> Opcode.GOTO
+            else -> instruction.opcode
+        }
         fun signature(method: Method) = method.implementation!!.instructions.filterNot { it.getReference<MethodReference>()?.definingClass == DM_PREVIEW }
-            .map { it.opcode to (it.getReference<MethodReference>()?.toString() ?: it.getReference<FieldReference>()?.toString() ?: it.getReference<StringReference>()?.string) }
+            .map { opcode(it) to (it.getReference<MethodReference>()?.toString() ?: it.getReference<FieldReference>()?.toString() ?: it.getReference<StringReference>()?.string) }
         val before = signature(method)
         method.change()
         assertEquals(registers, method.implementation!!.registerCount)

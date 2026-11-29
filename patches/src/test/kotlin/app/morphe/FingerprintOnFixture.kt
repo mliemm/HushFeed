@@ -8,6 +8,7 @@ import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
+import java.util.IdentityHashMap
 
 /**
  * Whether the patcher would take [method] of [classDef] for this fingerprint, judged from the
@@ -29,7 +30,7 @@ import com.android.tools.smali.dexlib2.iface.reference.StringReference
  */
 internal fun Fingerprint.takes(method: Method, classDef: ClassDef): Boolean {
     classFingerprint?.let { cf ->
-        if (classDef.methods.none { cf.takes(it, classDef) }) return false
+        if (!classVerdict(classDef, cf)) return false
     }
     val ordered = filters.orEmpty().also { all ->
         require(all.all { it.location is InstructionLocation.MatchAfterAnywhere }) {
@@ -76,6 +77,24 @@ internal fun Fingerprint.takes(method: Method, classDef: ClassDef): Boolean {
     }
     custom?.let { if (!it(method, classDef)) return false }
     return true
+}
+
+/**
+ * Whether [classDef] holds a method [cf] takes, remembered per class and fingerprint. A test that
+ * asks about every method of a class would otherwise judge the class once per method: 48.0.2 has
+ * 496,097 classes and 2,121,418 methods, its biggest class 3,346 methods, so the grid sort test's
+ * two fingerprints re-read 209,518,240 method pairs and ran for half an hour. Classes of eight
+ * methods or fewer are judged again rather than remembered: they hold 2.2% of that work and 92%
+ * of the classes. Keyed by identity, since a test may hand in a class it has just changed.
+ */
+private val classVerdicts: ThreadLocal<IdentityHashMap<ClassDef, MutableMap<Fingerprint, Boolean>>> =
+    ThreadLocal.withInitial { IdentityHashMap() }
+
+private fun classVerdict(classDef: ClassDef, cf: Fingerprint): Boolean {
+    val methods = classDef.methods
+    if (methods.count() <= 8) return methods.any { cf.takes(it, classDef) }
+    return classVerdicts.get().getOrPut(classDef) { IdentityHashMap() }
+        .getOrPut(cf) { methods.any { cf.takes(it, classDef) } }
 }
 
 /*

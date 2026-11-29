@@ -657,11 +657,24 @@ internal object FriendsOnTopFingerprint : Fingerprint(
     },
 )
 
-/** The experiment's place for Friends in the top row, -1 when it isn't there. Its only `()I`. */
+/**
+ * The experiment's place for Friends in the top row, -1 when it isn't there. 48.0.2 keeps two
+ * `()I` methods here: the getter every caller asks, and the computation it hands the slow path to.
+ * The getter is the one that calls the other, and hooking it covers the fast path it answers
+ * itself as well.
+ */
 internal object FriendsTopIndexFingerprint : Fingerprint(
     definingClass = FRIENDS_TOP_EXPERIMENT,
     returnType = "I",
     parameters = listOf(),
+    custom = { method, classDef ->
+        method.implementation?.instructions?.any { instruction ->
+            instruction.getReference<MethodReference>()?.let {
+                it.definingClass == classDef.type && it.name != method.name &&
+                    it.returnType == "I" && it.parameterTypes.isEmpty()
+            } == true
+        } == true
+    },
 )
 
 /** Whether the Friends tab offers itself to the bottom bar. */

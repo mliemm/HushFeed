@@ -51,13 +51,19 @@ class CommentSheetGatesAnchorsTest {
         val holder = holderOf(classes, "comment_panel_full_page", version)
 
         val builders = classes.getValue(CONTAINER).methods.filter { method ->
-            method.code().any { it.storesIcon() } && method.code().any { it.reads(holder) }
+            method.code().any { it.storesIcon() } && method.code().any { it.reads(holder) } &&
+                // 48.0.2 builds the expand button's icon in two places: xY finds the view and
+                // stores it into the container's own TuxIconView field, and AY restyles that
+                // field. Both wait on the key, so every builder is held to it.
+                method.code().any { it.opcode == Opcode.IGET_OBJECT && it.getReference<FieldReference>()?.type == TUX_ICON }
         }
-        assertEquals("$version: the container method that builds the expand button", 1, builders.size)
-        val code = builders.single().code()
-        val atOne = comparisons(code, holder).filter { (_, literal) -> literal == 1 }.map { it.first }
-        val store = code.indexOfFirst { it.storesIcon() }
-        assertTrue("$version: the expand button no longer waits on comment_panel_full_page == 1", atOne.any { it < store })
+        assertTrue("$version: the container methods that build the expand button", builders.isNotEmpty())
+        for (builder in builders) {
+            val code = builder.code()
+            val atOne = comparisons(code, holder).filter { (_, literal) -> literal == 1 }.map { it.first }
+            val store = code.indexOfFirst { it.storesIcon() }
+            assertTrue("$version: ${builder.name} no longer waits on comment_panel_full_page == 1", atOne.any { it < store })
+        }
     }
 
     @Test
@@ -127,14 +133,17 @@ class CommentSheetGatesAnchorsTest {
     /**
      * Each value read of [holder] with the branch after it and the literal that branch compares
      * with. A read is the lazy's `getValue()` on a register the holder's field was last loaded
-     * into, since a method that checks the value twice loads the field once (`wZ` on 47.9.3).
+     * into, since a method that checks the value twice loads the field once (`wZ` on 47.9.3), or
+     * on 48.0.2 the move-result of the holder's own getter.
      */
     private fun comparisons(code: List<Instruction>, holder: FieldReference): List<Pair<Int, Int?>> =
-        code.withIndex().filter { (index, instruction) ->
-            val call = instruction as? FiveRegisterInstruction ?: return@filter false
-            instruction.getReference<MethodReference>()?.name == "getValue" && call.registerCount == 1 &&
-                lastWrite(code, index, call.registerC)?.reads(holder) == true
-        }.mapNotNull { (index, _) ->
+        code.indices.filter { index ->
+            val instruction = code[index]
+            val call = instruction as? FiveRegisterInstruction
+            if (call != null && instruction.getReference<MethodReference>()?.name == "getValue" && call.registerCount == 1 &&
+                lastWrite(code, index, call.registerC)?.reads(holder) == true) return@filter true
+            instruction.opcode == Opcode.MOVE_RESULT && code.getOrNull(index - 1)?.reads(holder) == true
+        }.mapNotNull { index ->
             val branch = (index + 1 until minOf(code.size, index + 12))
                 .firstOrNull { code[it].opcode in TWO_REGISTER_BRANCHES || code[it].opcode in ZERO_BRANCHES }
                 ?: return@mapNotNull null
@@ -160,10 +169,21 @@ class CommentSheetGatesAnchorsTest {
         return null
     }
 
-    private fun Instruction.reads(holder: FieldReference) = opcode == Opcode.SGET_OBJECT &&
-        getReference<FieldReference>()?.let { it.definingClass == holder.definingClass && it.name == holder.name } == true
+    /**
+     * A read of [holder]: the lazy field itself, or, on 48.0.2, the holder's own `()I` getter,
+     * which is the only place that loads the field.
+     */
+    private fun Instruction.reads(holder: FieldReference) =
+        (opcode == Opcode.SGET_OBJECT &&
+            getReference<FieldReference>()?.let { it.definingClass == holder.definingClass && it.name == holder.name } == true) ||
+            (opcode == Opcode.INVOKE_STATIC && getReference<MethodReference>()?.let {
+                it.definingClass == holder.definingClass && it.returnType == "I" && it.parameterTypes.isEmpty()
+            } == true)
 
-    private fun Instruction.storesIcon() = opcode == Opcode.IPUT_OBJECT && getReference<FieldReference>()?.type == TUX_ICON
+    /** The expand button's icon: a TuxIconView stored into a field, or, on 48.0.2, one given its icon. */
+    private fun Instruction.storesIcon() =
+        (opcode == Opcode.IPUT_OBJECT && getReference<FieldReference>()?.type == TUX_ICON) ||
+            (getReference<MethodReference>()?.let { it.definingClass == TUX_ICON && it.name == "setTuxIcon" } == true)
 
     private fun Method.code() = implementation?.instructions?.toList() ?: emptyList()
 

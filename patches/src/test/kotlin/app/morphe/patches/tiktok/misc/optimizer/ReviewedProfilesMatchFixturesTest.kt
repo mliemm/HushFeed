@@ -77,8 +77,9 @@ class ReviewedProfilesMatchFixturesTest {
     @Test
     fun `creation tools empty the effect plugins and leave the face model and effect editor whole`() {
         // Emptied, the face model left face effects and Beauty unable to find a face, and an empty
-        // effect creator library closed TikTok on All effects (#285). The universal APK carries the
-        // effect plugins, and the 47.9.2 split bundle has none left to empty.
+        // effect creator library closed TikTok on All effects (#285). The APKMirror universal APK
+        // carries the effect plugins; the Play build ships neither them nor the effect creator
+        // library, so there it has nothing to empty and only the face model to keep whole.
         val apks = fixtures()
         assertTrue("no 48.0.2 universal APK and split bundle to compare", apks.map { it.extension }.toSet() == setOf("apk", "apkm"))
         for (apk in apks) {
@@ -87,16 +88,25 @@ class ReviewedProfilesMatchFixturesTest {
             extract(apk, root) { it in studioNativeFiles || kept(it) }
             val whole = digestsUnder(root, "").filterKeys(kept)
             assertTrue("${apk.name} ships no face model", whole.keys.any { it.startsWith(FACE_MODEL) })
-            assertTrue("${apk.name} ships no arm64 effect editor", "lib/arm64-v8a/$EFFECT_EDITOR" in whole)
+            // df_ship's library, the one All effects loads. The Play build names it in its dex and
+            // ships none of it, so only a build that carries it can be checked for keeping it.
+            if (whole.keys.any { it.endsWith(EFFECT_EDITOR) }) {
+                assertTrue("${apk.name} ships no arm64 effect editor", "lib/arm64-v8a/$EFFECT_EDITOR" in whole)
+            }
 
             val result = stripVerifiedResources(
                 root, "creation tools", emptyList(), studioNativeFiles, studioAssetProfiles,
                 versionName = Fixtures.versionOf(apk),
             )
 
-            if (apk.extension == "apk") assertTrue("${apk.name}: nothing was emptied", result.files > 0 && !result.alreadyStripped)
-            assertEquals("${apk.name}: the face model or effect editor changed", whole, digestsUnder(root, "").filterKeys(kept))
             val libraries = studioNativeFiles.map(root::resolve).filter(File::exists)
+            if (libraries.isEmpty()) {
+                // Nothing to empty: the strip has to say so rather than report work it didn't do.
+                assertTrue("${apk.name}: nothing to empty but the strip reported work", result.alreadyStripped)
+            } else if (apk.extension == "apk") {
+                assertTrue("${apk.name}: nothing was emptied", result.files > 0 && !result.alreadyStripped)
+            }
+            assertEquals("${apk.name}: the face model or effect editor changed", whole, digestsUnder(root, "").filterKeys(kept))
             assertEquals(apk.name, result.files, libraries.size)
             libraries.forEach { assertEquals("${apk.name}: ${it.name}", 0L, it.length()) }
         }
@@ -167,7 +177,13 @@ class ReviewedProfilesMatchFixturesTest {
         Fixtures.forEachDeclared { apk ->
             val root = temporary.newFolder("languages-${Fixtures.versionOf(apk)}")
             val original = digests(apk) { it.startsWith(LANGUAGE_PREFIX) }
-            assertTrue("native Turkish is missing from ${apk.name}", original.keys.any { it.startsWith("${LANGUAGE_PREFIX}tr/") })
+            val shipped = original.keys
+                .map { it.removePrefix(LANGUAGE_PREFIX).substringBefore('/').lowercase() }
+                .toSortedSet()
+            // The Play build ships the English fallback split alone, so it has no native language
+            // to trim. A build that ships more than English has to carry Turkish, the language
+            // #67 was reported in.
+            if (shipped.size > 1) assertTrue("native Turkish is missing from ${apk.name}", "tr" in shipped)
             ZipFile(apk).use { zip ->
                 zip.entries().asSequence().filter { !it.isDirectory && it.name.startsWith(LANGUAGE_PREFIX) }
                     .forEach { entry ->
@@ -185,11 +201,21 @@ class ReviewedProfilesMatchFixturesTest {
                 assertEquals("${apk.name}: $selection changed a native language", original, retained)
             }
 
-            assertTrue(stripVerifiedLanguagePacks(root, "en,tr", languageInventories).files > 0)
+            // Trim to English plus one language this build actually ships, so the list is explicit
+            // and everything else has to go. A build that ships English alone has nothing to trim.
+            val kept = mutableSetOf("en")
+            shipped.firstOrNull { it != "en" && it !in setOf("he", "iw", "id", "in") }?.let(kept::add)
+            val selection = kept.joinToString(",")
+            val trimmed = stripVerifiedLanguagePacks(root, selection, languageInventories)
+            if (shipped.size == kept.size) {
+                assertEquals("${apk.name}: $selection emptied a language it was told to keep", 0, trimmed.files)
+            } else {
+                assertTrue("${apk.name}: $selection emptied nothing", trimmed.files > 0)
+            }
             for ((path, digest) in original) {
                 val file = root.resolve(path)
                 val language = path.removePrefix(LANGUAGE_PREFIX).substringBefore('/')
-                if (language == "en" || language == "tr") {
+                if (language in kept) {
                     assertEquals("${apk.name}: $path changed", digest, file.inputStream().use(::sha256))
                 } else {
                     assertEquals("${apk.name}: $path wasn't removed", 0L, file.length())

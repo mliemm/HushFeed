@@ -117,16 +117,15 @@ class DmTranslationAccountHooksTest {
 
     @Test fun `successful account switch broadcasts before its UI continuation while failure preserves false`() = withClasses { classes ->
         val callers = listOf(
-            classes.getValue("LX/1JM9;").methods.single { it.name == "then" } to true,
-            classes.getValue("LX/0oZb;").methods.single { it.name == "run" } to false,
-            // 47.9.3's LY/ARunnableS98S0100000_33_I1 run$34 (AccountAfterSwitchAccountHook), now a class of its own.
-            classes.getValue("LX/0oZa;").methods.single { it.name == "run" } to true,
-            classes.getValue("LY/ARunnableS71S0200000_36_I1;").methods.single { it.name == "LIZ\$9" } to true,
+            classes.getValue("LX/1GdY;").methods.single { it.name == "then" } to true,
+            classes.getValue("LX/0gQ4;").methods.single { it.name == "run" } to false,
+            classes.getValue("LX/0gQ3;").methods.single { it.name == "run" } to true,
+            classes.getValue("LY/ARunnableS62S0200000_35_I1;").methods.single { it.name == "LIZ\$11" } to true,
         )
         for ((method, success) in callers) {
             val code = method.implementation!!.instructions.toList()
             val index = code.indexOfFirst { it.getReference<MethodReference>()?.let { call ->
-                call.definingClass == DM_ACCOUNT_BROADCASTER && call.name == "LJIIJ"
+                call.definingClass == DM_ACCOUNT_BROADCASTER && call.name == "LJIIIZ"
             } == true }
             assertTrue(index >= 3)
             val call = code[index] as FiveRegisterInstruction
@@ -144,7 +143,7 @@ class DmTranslationAccountHooksTest {
                 }
                 assertEquals(mapOf(call.registerC to 0, call.registerD to 0), loads)
             }
-            if (method.definingClass == "LX/1JM9;") assertTrue(index < code.indexOfFirst {
+            if (method.definingClass == "LX/1GdY;") assertTrue(index < code.indexOfFirst {
                 it.getReference<MethodReference>()?.let { continuation -> continuation.definingClass == "LX/1Gen;" && continuation.name == "LIZIZ" } == true
             })
         }

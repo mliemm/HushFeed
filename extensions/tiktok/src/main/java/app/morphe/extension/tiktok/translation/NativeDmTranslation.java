@@ -15,6 +15,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
@@ -65,7 +66,7 @@ final class NativeDmTranslation implements DmTranslationPreview.Transport {
                 Class<?> language = type(loader, "X.00sO");
                 Object languages = language.getField("LIZIZ").get(null);
                 String target = (String) language.getMethod("LJJLIIIJJIZ").invoke(languages);
-                String[] excluded = (String[]) language.getMethod("LJJJJZ").invoke(languages);
+                String[] excluded = (String[]) language.getMethod("LJJJJZI").invoke(languages);
                 if (target == null || target.isEmpty() || !allowed()) { finish(null); return; }
                 String original;
                 synchronized (this) { original = source; }
@@ -73,8 +74,11 @@ final class NativeDmTranslation implements DmTranslationPreview.Transport {
                 // Gson's native content object omits a null source_lang and empty rich-text data.
                 String payload = new JSONArray().put(new JSONObject().put("original_text", original)).toString();
                 String dnt = new JSONArray(excluded == null ? new String[0] : excluded).toString();
-                Class<?> api = type(loader, "X.0FfR");
-                Object nativeApi = type(loader, "X.0FfI").getMethod("LIZ").invoke(null);
+                Class<?> api = type(loader, "X.0DWS");
+                Object holder = type(loader, "X.1Lq6").getField("LIZ").get(null);
+                Method build = type(loader, "X.0DWI").getDeclaredMethod("LIZ");
+                build.setAccessible(true);
+                Object nativeApi = build.invoke(holder);
                 Object observable = api.getMethod("LIZLLL", String.class, String.class, String.class)
                         .invoke(nativeApi, payload, target, dnt);
                 if (observable == null || !allowed()) { finish(null); return; }
@@ -92,7 +96,7 @@ final class NativeDmTranslation implements DmTranslationPreview.Transport {
                     }
                 });
                 if (!allowed()) { finish(null); return; }
-                type(loader, "X.08Dy").getMethod("LIZJ", observerType).invoke(observable, observer);
+                type(loader, "X.08Dt").getMethod("LIZIZ", observerType).invoke(observable, observer);
             } catch (InterruptedException interrupted) {
                 Thread.currentThread().interrupt();
                 finish(null);

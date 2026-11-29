@@ -54,21 +54,21 @@ class FeedTextFixturesTest {
             assertEquals(listOf(2, 10), native.sizeInputs.map { it.builderRegister })
             assertEquals(sizeInputIndexes.getValue(version), native.sizeInputs.map { it.index })
             assertEquals(30, native.layoutFactory.implementation!!.registerCount)
-            assertEquals("LIZ", native.builderPaint.name)
-            assertEquals("LJIIIIZZ", native.builderSize.name)
-            assertEquals("LIZLLL", native.builderCache.name)
+            assertEquals("LIZLLL", native.builderPaint.name)
+            assertEquals("LJIIJJI", native.builderSize.name)
+            assertEquals("LJI", native.builderCache.name)
             assertEquals(6, native.layoutCaches.size)
-            assertEquals("LJLJJLL", native.refreshOriginal.name)
-            assertEquals("LJLJLJ", native.refreshTranslated.name)
+            assertEquals("LJLLJ", native.refreshOriginal.name)
+            assertEquals("LJLLLL", native.refreshTranslated.name)
             // The author binder's name moves between builds (47.7.3: lr, 47.8.3: vr, 47.9.1: Dr, 47.9.2: Jr,
-            // 47.9.3: Sr).
-            assertEquals("Gs", native.authorBind.name)
-            assertEquals("LLJLILLLLZIIL", native.authorView.name)
+            // 47.9.3: Sr, 48.0.2: Is).
+            assertEquals("Is", native.authorBind.name)
+            assertEquals("LLLL", native.authorView.name)
             assertTrue(native.authorLoader.implementation!!.instructions.any {
                 it is NarrowLiteralInstruction && it.narrowLiteral == ids.second
             })
             // The post date beside the name: the same owner loads it, as the same kind of text view.
-            assertEquals("LLJLL", native.dateView.name)
+            assertEquals("LLLLII", native.dateView.name)
             assertEquals(AUTHOR, native.dateView.definingClass)
             assertEquals(native.authorView.type, native.dateView.type)
             val loaderCode = native.authorLoader.implementation!!.instructions.toList()

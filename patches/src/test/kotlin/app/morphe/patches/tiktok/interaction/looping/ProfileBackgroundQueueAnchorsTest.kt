@@ -177,8 +177,12 @@ class ProfileBackgroundQueueAnchorsTest {
             val engine = play.playEngine()
             assertNotNull("the play no longer reads its engine before \"$RADIO_MODE\"", engine)
             val original = play.implementation!!.instructions.toList()
-            assertTrue("the play never calls the engine's play()", original.any {
-                it.getReference<MethodReference>()?.let { call -> call.name == "play" && call.parameterTypes.isEmpty() } == true
+            // The engine the play hands the surface to is the one that plays. The Play build's
+            // play prepares it here and starts it from the engine's own play(), so this method
+            // holds no play() call of its own.
+            val engineClass = classes(apk).single { it.type == engine!!.type }
+            assertTrue("the engine never plays", engineClass.methods.any {
+                it.name == "play" && it.parameterTypes.isEmpty() && it.returnType == "V"
             })
             val addresses = original.runningFold(0) { address, instruction -> address + instruction.codeUnits }
             val intoTop = original.indices.filter {

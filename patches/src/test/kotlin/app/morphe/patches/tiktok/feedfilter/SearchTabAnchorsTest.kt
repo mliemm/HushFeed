@@ -8,6 +8,7 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -125,10 +126,14 @@ class SearchTabAnchorsTest {
             val instructions = code.instructions.toList()
             assertTrue("${apk.name}: the constructor returns somewhere the hook can sit", instructions.any { it.opcode == Opcode.RETURN_VOID })
             // p0, then one register for each of the six object parameters: the view is p1 and the
-            // protocol p4, which the hook hands over with a plain invoke.
+            // protocol p4. The hook hands both over with a plain invoke, which reaches v15, so a
+            // frame that keeps either higher gets it copied into a local first, and needs one free
+            // local per argument above v15 to do it.
             val view = code.registerCount - 6
             val protocol = code.registerCount - 3
-            assertTrue("${apk.name}: the protocol sits in v$protocol, past a plain invoke", protocol <= 15)
+            val locals = code.registerCount - 7
+            val above = listOf(view, protocol).count { it > 15 }
+            assertTrue("${apk.name}: $locals locals can't stage $above arguments above v15", locals >= above)
             assertTrue("${apk.name}: the constructor writes over its view or protocol",
                 instructions.none { it.writes(view) || it.writes(protocol) })
             // The view is the holder's item view: the one the super constructor is handed.
@@ -151,17 +156,20 @@ class SearchTabAnchorsTest {
             // keeps it in a final field every bind goes through. A holder made for an AI answer only
             // ever shows AI answers, so its row can stay collapsed through rebinds.
             assertTrue("${apk.name}: the protocol no longer builds the holder's UI",
-                instructions.any { instruction ->
+                instructions.withIndex().any { (index, instruction) ->
                     instruction.opcode == Opcode.INVOKE_INTERFACE &&
-                        (instruction as FiveRegisterInstruction).registerC == protocol &&
+                        origin(instructions, index, (instruction as FiveRegisterInstruction).registerC) == protocol &&
                         ((instruction as ReferenceInstruction).reference as MethodReference).let {
                             it.definingClass == SEARCH_CARD_PROTOCOL_CLASS_DESCRIPTOR && it.parameterTypes.isEmpty() &&
                                 it.returnType == "Lcom/bytedance/assem/arch/reused/ReusedUIAssem;"
                         }
                 })
-            val kept = instructions
-                .filter { it.opcode == Opcode.IPUT_OBJECT && (it as TwoRegisterInstruction).registerA == protocol }
-                .map { (it as ReferenceInstruction).reference as FieldReference }
+            val kept = instructions.withIndex()
+                .filter { (index, instruction) ->
+                    instruction.opcode == Opcode.IPUT_OBJECT &&
+                        origin(instructions, index, (instruction as TwoRegisterInstruction).registerA) == protocol
+                }
+                .map { (_, instruction) -> (instruction as ReferenceInstruction).reference as FieldReference }
             assertTrue("${apk.name}: the holder doesn't keep its protocol in a final field of its own",
                 kept.any { field ->
                     field.definingClass == holder.type && holder.fields.any {
@@ -184,6 +192,23 @@ class SearchTabAnchorsTest {
                 // The hook reads and writes back the source list, the second argument.
                 assertEquals("${apk.name}: a fill takes two lists", 2, (fill as FiveRegisterInstruction).registerCount)
             }
+        }
+    }
+
+    /**
+     * The register [register] holds at [index], followed back through the moves that wrote it: the
+     * parameter it came from, or the register itself when nothing wrote it. A frame that keeps a
+     * parameter above v15 reads it through a copy, so the use names the copy and not the parameter.
+     */
+    private fun origin(instructions: List<Instruction>, index: Int, register: Int): Int {
+        var current = register
+        var at = index
+        while (true) {
+            val writer = (at - 1 downTo 0).firstOrNull { instructions[it].writes(current) } ?: return current
+            val instruction = instructions[writer]
+            if (instruction.opcode != Opcode.MOVE_OBJECT && instruction.opcode != Opcode.MOVE_OBJECT_FROM16) return current
+            current = (instruction as TwoRegisterInstruction).registerB
+            at = writer
         }
     }
 

@@ -28,9 +28,9 @@ import org.junit.Test
 
 /**
  * What keeps See translation on videos (#143), held to each declared build: TikTok reads
- * `feed_translation_reverse` once, handing the App AB int getter the key as its third argument,
- * and that answer goes through the extension before TikTok keeps it. The key's other places in
- * the app (the list of every AB value, a debug map) aren't reads and stay as they are.
+ * `feed_translation_reverse` through one lazy, handing the App AB int getter the key as its third
+ * argument, and that answer goes through the extension before TikTok keeps it. The key's other
+ * places in the app (the list of every AB value, a debug map) aren't reads and stay as they are.
  */
 class FeedTranslationsAnchorsTest {
     @Test
@@ -44,8 +44,12 @@ class FeedTranslationsAnchorsTest {
                     readers += classDef.methods.filter { it.feedTranslationReverseRead() != null }
                 }
             }
-            assertEquals("$version: methods that read $FEED_TRANSLATION_REVERSE", 1, readers.size)
-            val reader = readers.single()
+            // 48.0.2 reads the key in two places: the lazy that keeps it for the process, and the
+            // plain getter LX/04dA.LIZ that asks the App AB again behind its own cache. Only the
+            // lazy is the read the patch hooks, so the count is held to the lazy shape.
+            val lazies = readers.filter { it.returnType == "Ljava/lang/Object;" && it.parameterTypes.isEmpty() }
+            assertEquals("$version: methods that read $FEED_TRANSLATION_REVERSE", 1, lazies.size)
+            val reader = lazies.single()
             assertEquals("$version: the read is a lazy's invoke", "Ljava/lang/Object;", reader.returnType)
             assertEquals("$version: the read is a lazy's invoke", 0, reader.parameterTypes.size)
 

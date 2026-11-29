@@ -432,9 +432,9 @@ public final class DmTranslationPreview {
                 || !assem.getClass().getName().equals("com.ss.android.ugc.aweme.im.chatroom.input.components.inputfield.InputFieldAssem")
                 || !session.getClass().getName().equals("X.0Lwz")) return null;
         ClassLoader loader = vm.getClass().getClassLoader();
-        if (NativeDmTranslation.field(vm.getClass(), "LL", NativeDmTranslation.type(loader,
+        if (NativeDmTranslation.field(vm.getClass(), "LLJL", NativeDmTranslation.type(loader,
                 "com.ss.android.ugc.aweme.im.chatroom.input.components.inputfield.IInputFieldAbility")).get(vm) != input
-                || NativeDmTranslation.field(vm.getClass(), "LLJJJ", NativeDmTranslation.type(loader,
+                || NativeDmTranslation.field(vm.getClass(), "LLJLLIL", NativeDmTranslation.type(loader,
                 "com.ss.android.ugc.aweme.im.chatroom.api.model.SessionInfo")).get(vm) != session
                 || NativeDmTranslation.field(input.getClass(), "LLJJIJIIJIL", EditText.class).get(input) != editor
                 || NativeDmTranslation.field(assem.getClass(), "LLJJIJIL", NativeDmTranslation.type(loader, "X.0Bbc")).get(assem) != editor

@@ -81,10 +81,9 @@ internal fun findDmAccountTargets(classOf: (String) -> ClassDef?): DmAccountTarg
             throw PatchException("$ACCOUNT: changed synchronous $name dispatch or account arguments")
         return method
     }
-    // 48.0.2's names; 47.9.3's were LJI, LJII and LJIIIZ.
-    val login = broadcast("LJII", listOf(USER), 5, listOf(2, 0, 0, 1, 4), listOf(1 to 0, 0 to 1))
-    val logout = broadcast("LJIIIIZZ", emptyList(), 6, listOf(4, 1, 0, 3, 2), listOf(3 to 0, 2 to 0, 1 to 4, 0 to 1))
-    val switch = broadcast("LJIIJ", listOf(USER, "Z"), 7, listOf(2, 1, 6, 0, 5), listOf(0 to 71776, 1 to 2, 0 to 0), switch = true)
+    val login = broadcast("LJI", listOf(USER), 5, listOf(2, 0, 0, 1, 4), listOf(1 to 0, 0 to 1))
+    val logout = broadcast("LJII", emptyList(), 6, listOf(4, 1, 0, 3, 2), listOf(3 to 0, 2 to 0, 1 to 4, 0 to 1))
+    val switch = broadcast("LJIIIZ", listOf(USER, "Z"), 7, listOf(2, 1, 6, 0, 5), listOf(0 to 71776, 1 to 2, 0 to 0), switch = true)
     return DmAccountTargets(login, logout, switch)
 }
 

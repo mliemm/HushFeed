@@ -156,15 +156,23 @@ class SpeechEngineGuardTest {
             }
 
             // Nothing else loads the libraries or makes a bridge, and the log tracker, whose class
-            // initializer loads them too, is never used. The voice callers sit in dynamic feature
-            // modules (lib/<abi>/libdex_<module>.so, a zip holding its dex), so those count too.
+            // initializer loads them too, is never used. The voice callers count too, wherever they
+            // sit: the main dexes on the Play build, a dynamic feature module's dex
+            // (lib/<abi>/libdex_<module>.so, a zip holding its dex) on the musically one.
             val owners = setOf(engineType, SPEECH_GENERATOR_CLASS_DESCRIPTOR, SPEECH_LOADER_CLASS_DESCRIPTOR, SPEECH_LOG_TRACKER)
             val modules = featureModuleClasses(apk)
-            assertTrue("no feature module asks the generator for the engine, so the voice callers went unread",
-                modules.any { classDef ->
-                    classDef.methods.any { method ->
+            // The Play build keeps the voice callers in the main dexes: seven methods ask the
+            // generator for the engine (LX/1Hbp and LX/1Hbq in classes37, LX/1NtG, LX/1NtL,
+            // LX/1NtM and Lkotlin/jvm/internal/AwS606S0100000_39_I1 in classes40, LX/0CZd in
+            // classes8), and none of its seven feature modules (im_enterchat, kakao, line,
+            // livesdk_module, location, oppo_hyperboost, pns_biz) names a speech class at all.
+            // The modules are still read, so a build that puts the callers back in one is covered.
+            assertTrue("nothing outside the generator asks it for the engine, so the voice callers went unread",
+                (classes.values + modules).any { classDef ->
+                    classDef.type != SPEECH_GENERATOR_CLASS_DESCRIPTOR && classDef.methods.any { method ->
                         method.implementation?.instructions?.any {
-                            ((it as? ReferenceInstruction)?.reference as? MethodReference)?.definingClass == SPEECH_GENERATOR_CLASS_DESCRIPTOR
+                            ((it as? ReferenceInstruction)?.reference as? MethodReference)?.definingClass ==
+                                SPEECH_GENERATOR_CLASS_DESCRIPTOR
                         } == true
                     }
                 })
