@@ -116,6 +116,7 @@ internal data class NoticeAppearanceSite(val index: Int, val visibility: Int, va
 internal data class NavbarAppearanceSite(val branch: Int, val target: Int, val render: Int,
     val capture: Int, val addNameCapture: Int, val cached: Int)
 
+
 /** Whether some path leads from the instruction at [from] on to the one at [to]. */
 private fun ControlFlow.reaches(from: Int, to: Int): Boolean {
     val seen = BooleanArray(instructions.size)
@@ -361,32 +362,53 @@ internal fun Method.navbarAddNameRepaintSite(): Boolean {
     } == 1
 }
 
-/** All native plus/tag/dropdown spans are complete at this join, before publication or caching. */
+/** The navbar's action ability, which the Add name method reads before it hands the text over. */
+private const val ACTION_ABILITY =
+    "Lcom/ss/android/ugc/profile/platform/business/navbar/base/INavBarActionAbility;"
+
+/**
+ * All native plus/tag/dropdown spans are complete at this join, before publication or caching.
+ *
+ * <p>The action ability is read from its lazy field on the global build and from a getter on
+ * 48.0.2's Play build (`LJLZ`), so both shapes are taken; the three span calls ahead of it are
+ * the same either way.
+ */
 internal fun Method.navbarAddNameSite(): Int? {
     if (definingClass != NAVBAR_NICKNAME_OWNER || !isInstance(NAVBAR_ADD_NAME, "V", listOf("I", STRING, STRING), 21)) return null
     val code = implementation!!.instructions.toList()
     if (code.none { it.opcode == Opcode.MOVE_OBJECT_FROM16 && it.namedRegisters() == listOf(3, 17) }) return null
-    // The navbar's action ability, read from its lazy field on 48.0.2 (a getter on 47.x: 47.4.3 `LJLJLLL`, 47.5.3 `LJLJL`).
-    val at = code.indices.singleOrNull { index -> index >= 3 && index + 3 < code.size &&
-        code[index].opcode == Opcode.IGET_OBJECT && code[index].namedRegisters().getOrNull(1) == 3 &&
-        code[index].getReference<FieldReference>()?.definingClass == NAVBAR_NICKNAME_OWNER &&
-        code[index + 1].getReference<MethodReference>()?.let { it.name == "getValue" && it.returnType == OBJECT } == true &&
-        code[index + 2].opcode == Opcode.MOVE_RESULT_OBJECT && code[index + 3].opcode == Opcode.CHECK_CAST &&
-        code[index + 3].getReference<TypeReference>()?.type == "Lcom/ss/android/ugc/profile/platform/business/navbar/base/INavBarActionAbility;" &&
+    val at = code.indices.singleOrNull { index -> index >= 3 && index + 1 < code.size &&
+        readsActionAbility(code, index) &&
         (index - 3 until index).all { before -> code[before].setsSpan() && code[before].registers()?.first() == 4 }
     } ?: return null
     val publication = code.indices.filter { code[it].getReference<FieldReference>()?.toString() in listOf(
         "LX/0N0T;->LIZJ:$SPANNABLE", "$NAVBAR_NICKNAME_OWNER->LLLILZJ:$SPANNABLE", "LX/0D5h;->LIZJ:Ljava/lang/CharSequence;") }
     if (publication.isEmpty() || publication.any { it <= at } ||
         code.indices.count { before -> before < at && code[before].opcode == Opcode.NEW_INSTANCE &&
-            code[before].getReference<com.android.tools.smali.dexlib2.iface.reference.TypeReference>()?.type == SPANNABLE &&
+            code[before].getReference<TypeReference>()?.type == SPANNABLE &&
             code[before].namedRegisters() == listOf(4) } != 1) return null
     return at
 }
 
+/** Whether the action ability is read at [index]: a lazy field on the global build, a getter on the Play one. */
+private fun readsActionAbility(code: List<Instruction>, index: Int): Boolean {
+    val read = code[index]
+    if (read.opcode == Opcode.INVOKE_VIRTUAL) {
+        val getter = read.getReference<MethodReference>() ?: return false
+        return getter.definingClass == NAVBAR_NICKNAME_OWNER && getter.parameterTypes.isEmpty() &&
+            getter.returnType == ACTION_ABILITY && code.getOrNull(index + 1)?.opcode == Opcode.MOVE_RESULT_OBJECT
+    }
+    return index + 3 < code.size &&
+        read.opcode == Opcode.IGET_OBJECT && read.namedRegisters().getOrNull(1) == 3 &&
+        read.getReference<FieldReference>()?.definingClass == NAVBAR_NICKNAME_OWNER &&
+        code[index + 1].getReference<MethodReference>()?.let { it.name == "getValue" && it.returnType == OBJECT } == true &&
+        code[index + 2].opcode == Opcode.MOVE_RESULT_OBJECT && code[index + 3].opcode == Opcode.CHECK_CAST &&
+        code[index + 3].getReference<TypeReference>()?.type == ACTION_ABILITY
+}
+
 /**
  * A span applied to the builder: the direct setSpan call, or the static try/catch wrapper R8 outlines
- * it into on 47.7.2 but not 47.7.3 (`LX/00kA;->t2(SpannableStringBuilder, Object, III)V`), builder
+ * it into (`LX/002r;->w2(SpannableStringBuilder, Object, III)V` on 48.0.2's Play build), builder
  * first either way.
  */
 private fun Instruction.setsSpan(): Boolean {
