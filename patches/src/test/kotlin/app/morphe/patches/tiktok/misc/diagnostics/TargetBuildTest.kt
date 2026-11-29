@@ -30,6 +30,15 @@ class TargetBuildTest {
         assertEquals(TARGET_BUILD_ANCHORS, missingTargetAnchors(lookup))
         val refusal = assertThrows(PatchException::class.java) { checkTargetBuild("48.0.2", lookup) }
         assertTrue(refusal.message!!, refusal.message!!.startsWith("This TikTok 48.0.2 file is a different build"))
+        assertTrue(refusal.message!!, "TikTok publishes more than one build per release." in refusal.message!!)
+        assertTrue(refusal.message!!, TARGET_BUILD_FILES in refusal.message!!)
+    }
+
+    @Test fun `an older version is refused with the version Hushfeed reads`() {
+        val lookup: (String) -> ClassDef? = { null }
+        val refusal = assertThrows(PatchException::class.java) { checkTargetBuild("47.9.3", lookup) }
+        assertTrue(refusal.message!!, refusal.message!!.startsWith("This TikTok 47.9.3 file is a different build"))
+        assertTrue(refusal.message!!, "Hushfeed reads TikTok 48.0.2" in refusal.message!!)
         assertTrue(refusal.message!!, TARGET_BUILD_FILES in refusal.message!!)
     }
 

@@ -54,10 +54,16 @@ internal fun checkTargetBuild(version: String?, lookup: (String) -> ClassDef?) =
 internal fun checkTargetBuild(version: String?, anchors: List<String>, lookup: (String) -> ClassDef?) {
     if (missingTargetAnchors(anchors, lookup).isEmpty()) return
     val release = version?.let { " $it" }.orEmpty()
+    val declared = AppCompatibilities.tiktok().firstNotNullOfOrNull { it.targets.firstOrNull()?.version }
+    // A different version and a second compile of the same version both land here, and the reader
+    // needs to know which one they have.
+    val why = when {
+        declared == null || version == declared -> "TikTok publishes more than one build per release."
+        else -> "Hushfeed reads TikTok $declared, the build Google Play serves."
+    }
     throw PatchException(
         "This TikTok$release file is a different build from the one Hushfeed was made for, and its patches " +
-            "would land in the wrong places. TikTok publishes more than one build per release. " +
-            "Patch $TARGET_BUILD_FILES instead."
+            "would land in the wrong places. $why Patch $TARGET_BUILD_FILES instead."
     )
 }
 
