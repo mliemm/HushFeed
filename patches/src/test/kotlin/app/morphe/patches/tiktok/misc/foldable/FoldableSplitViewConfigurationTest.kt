@@ -100,7 +100,7 @@ class FoldableSplitViewConfigurationTest {
                 container.getEntry(entry)!!.dexFile.classes.forEach { classes[it.type] = it }
             }
             val found = mutableListOf<Method>()
-            classes.values.forEach { classDef -> classDef.methods.filterTo(found) { it.matchesFeedSplitContainer() } }
+            classes.values.forEach { classDef -> classDef.methods.filterTo(found) { it.matchesFeedSplitContainer(classes) } }
             assertEquals("methods that look like the feed's split container builder", 1, found.size)
 
             val mutable = MutableMethod(found.single())
@@ -165,14 +165,26 @@ class FoldableSplitViewConfigurationTest {
             source.indexOf(".registerSplitContainerOnWideWindows(", execute) > execute)
     }
 
-    /** What FeedSplitContainerFingerprint matches on, read straight off the dex. */
-    private fun Method.matchesFeedSplitContainer(): Boolean =
+    /**
+     * What FeedSplitContainerFingerprint matches on, read straight off the dex. The registration is
+     * the manager itself or a facade whose body hands the call to it, as 48.0.2's Play build does.
+     */
+    private fun Method.matchesFeedSplitContainer(classes: Map<String, ClassDef>): Boolean =
         returnType == "Landroid/view/View;" &&
             parameterTypes.map(CharSequence::toString) ==
             listOf("Lcom/bytedance/ies/uikit/base/AbsFragment;", "Landroid/view/LayoutInflater;") &&
             implementation?.instructions?.any { it.getReference<StringReference>()?.string == "HOME_" } == true &&
-            implementation?.instructions?.any {
-                it.getReference<MethodReference>()?.definingClass == SPLIT_CONTAINER_MANAGER
+            implementation?.instructions?.any { instruction ->
+                val call = instruction.getReference<MethodReference>() ?: return@any false
+                call.definingClass == SPLIT_CONTAINER_MANAGER ||
+                    classes[call.definingClass]?.methods?.any { method ->
+                        method.name == call.name &&
+                            method.parameterTypes.map(CharSequence::toString) ==
+                            call.parameterTypes.map(CharSequence::toString) &&
+                            method.implementation?.instructions?.any {
+                                it.getReference<MethodReference>()?.definingClass == SPLIT_CONTAINER_MANAGER
+                            } == true
+                    } == true
             } == true
 
     private fun read(register: Int) = listOf(ImmutableInstruction21c(Opcode.SGET_WIDE, register,
