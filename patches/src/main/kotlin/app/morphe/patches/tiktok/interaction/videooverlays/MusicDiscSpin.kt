@@ -268,7 +268,8 @@ internal fun degradeCheckType(method: Method): String? {
     val code = method.implementation?.instructions?.toList() ?: return null
     val key = code.indexOfFirst { it.getReference<StringReference>()?.string == MUSIC_COVER_DEGRADE_KEY }
     if (key < 0) return null
-    return code.subList(0, key).lastOrNull { it.opcode == Opcode.NEW_INSTANCE }?.getReference<TypeReference>()?.type
+    return code.getOrNull(key + 1)?.takeIf { it.opcode == Opcode.NEW_INSTANCE }?.getReference<TypeReference>()?.type
+        ?: code.subList(0, key).lastOrNull { it.opcode == Opcode.NEW_INSTANCE }?.getReference<TypeReference>()?.type
 }
 
 /** The check's own answer, which the animator starts on when it is true. */

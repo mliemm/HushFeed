@@ -53,7 +53,7 @@ internal data class SearchRewardsGetter(val placeholder: String, val loadedResul
  * where the first answer lands, or null for any other method.
  */
 internal fun searchRewardsGetter(method: Method): SearchRewardsGetter? {
-    if (method.returnType != "Ljava/lang/Object;") return null
+    if (!method.returnType.startsWith("L")) return null
     val instructions = method.implementation?.instructions?.toList() ?: return null
     val placeholder = instructions.mapNotNull { instruction ->
         instruction.takeIf { it.opcode == Opcode.NEW_INSTANCE }?.getReference<TypeReference>()?.type

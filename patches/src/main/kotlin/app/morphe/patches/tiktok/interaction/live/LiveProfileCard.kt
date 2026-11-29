@@ -29,7 +29,7 @@ private const val VIEW = "Landroid/view/View;"
 
 /**
  * The card modules Hide rows on LIVE profile cards offers (#487), by TikTok's names for them:
- * constants of the card's module enum (X.10Zf on 48.0.2), whose names TikTok keeps since its
+ * constants of the card's module enum (X.0zyD on 48.0.2), whose names TikTok keeps since its
  * containers log them ("is_" + name + "_show"). Each one has to be a constant of that enum on a
  * declared build, or the patch fails and says which.
  */
@@ -39,7 +39,7 @@ internal val LIVE_CARD_ROWS = listOf(
 )
 
 /**
- * A container of the LIVE profile card (X.1A3S and its three subclasses X.1A3P, X.1A3Q and X.1A3R
+ * A container of the LIVE profile card (X.14Ce and its three subclasses X.1Kr5, X.1A3Q and X.1A3R
  * on 47.9.3): its bind takes the user, the cells' data by cell and the server's layout config,
  * asks each cell to bind, and lays out only the cells that answer yes.
  */

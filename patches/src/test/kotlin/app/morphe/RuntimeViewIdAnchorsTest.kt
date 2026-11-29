@@ -1036,7 +1036,7 @@ class RuntimeViewIdAnchorsTest {
         val METHOD_NAME = Regex("""[A-Za-z_$][A-Za-z0-9_$]*""")
         /** A type in a tell: a dotted class name, or a bare framework tag such as LinearLayout. */
         val TYPE_NAME = Regex("""[A-Za-z_$][A-Za-z0-9_$]*(\.[A-Za-z_$][A-Za-z0-9_$]*)*""")
-        /** R8's names, new on every build: `X.06nl`. A tell that carries one is a tell that dies with the build. */
+        /** R8's names, new on every build: `X.04Bj`. A tell that carries one is a tell that dies with the build. */
         val OBFUSCATED = Regex("""(?:.*\.)?X\.[0-9A-Za-z_$]{3,6}""")
 
         /** An owner written `layout:<class>`: the class loads a layout that sets the id. */

@@ -45,7 +45,7 @@ internal const val STORE_PACKAGE = "com.zhiliaoapp.musically"
 internal const val ASIA_PACKAGE = "com.ss.android.ugc.trill"
 
 /** The authority of TikTok's live wallpaper data provider, written into its URIs outright. */
-internal const val WALLPAPER_AUTHORITY = "com.zhiliaoapp.musically.wallpapercaller"
+internal const val WALLPAPER_AUTHORITY = "com.ss.android.ugc.trill.wallpapercaller"
 
 /** How many checks for TikTok's own package a declared build has: a media path resolver and two activity rules. */
 internal const val OWN_PACKAGE_CHECKS = 3

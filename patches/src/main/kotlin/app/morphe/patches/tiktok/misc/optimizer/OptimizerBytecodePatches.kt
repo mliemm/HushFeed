@@ -99,7 +99,7 @@ internal fun installSplashAdSwitch() {
         "SplashSettingServiceImpl",
     ) + reviewedBooleanMethods(
         REALTIME_SPLASH_DESCRIPTOR,
-        setOf(listOf(3)),
+        setOf(listOf(3), listOf(4)),
         "RealTimeSplashManagerImpl",
     )
     val splashService = mutableClassDefBy(SPLASH_SERVICE_DESCRIPTOR)

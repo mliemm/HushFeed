@@ -35,8 +35,8 @@ import org.junit.Test
 
 private const val MANAGER = "Lcom/ss/android/ugc/aweme/framework/services/ServiceManager;"
 private const val FACTORY = "Lcom/bytedance/ies/ugc/aweme/network/IRetrofitFactory;"
-private const val CLIENT = "LX/06AY;"
-private const val SERVICE = "LX/1R2l;"
+private const val CLIENT = "LX/03ar;"
+private const val SERVICE = "LX/1Lhl;"
 
 /**
  * What Account cleanup (#332) bridges to, held to each declared build: one liked videos list
@@ -100,7 +100,7 @@ class AccountCleanupServicesTest {
         assertEquals(SERVICE, service)
         assertEquals("$FACTORY->LIZ", recipe.factory.definingClass + "->" + recipe.factory.name)
         assertEquals(Opcode.INVOKE_INTERFACE, recipe.factoryCall)
-        assertEquals("LX/04BM;->LIZJ", recipe.host.definingClass + "->" + recipe.host.name)
+        assertEquals("LX/01PG;->LIZJ", recipe.host.definingClass + "->" + recipe.host.name)
         assertEquals("$CLIENT->create", recipe.create.definingClass + "->" + recipe.create.name)
         assertEquals(Opcode.INVOKE_INTERFACE, recipe.createCall)
         checkBridge("hand-built", service, recipe)
@@ -109,7 +109,7 @@ class AccountCleanupServicesTest {
     @Test
     fun `a maker missing a step is not taken`() {
         assertEquals("the host isn't a String", emptyList<Any>(),
-            serviceRecipes(maker(host = ImmutableFieldReference("LX/04BM;", "LIZJ", "LX/04BM;"))))
+            serviceRecipes(maker(host = ImmutableFieldReference("LX/01PG;", "LIZJ", "LX/01PG;"))))
         assertEquals("the factory isn't from ServiceManager", emptyList<Any>(), serviceRecipes(maker(fromManager = false)))
         assertEquals("the class handed to create isn't the one loaded", emptyList<Any>(),
             serviceRecipes(maker(createRegisters = 1 to 1)))
@@ -133,7 +133,7 @@ class AccountCleanupServicesTest {
         NETWORK_API, flags, "Ljava/lang/Object;", null, null, null, null,
         methods.map { (name, parameters) ->
             ImmutableMethod(NETWORK_API, name, parameters.map { ImmutableMethodParameter(it, null, null) },
-                "LX/06Q7;", AccessFlags.PUBLIC.value or AccessFlags.ABSTRACT.value, null, null, null)
+                "LX/03sF;", AccessFlags.PUBLIC.value or AccessFlags.ABSTRACT.value, null, null, null)
         },
     )
 
@@ -185,7 +185,7 @@ class AccountCleanupServicesTest {
 
     /** The liked list service's maker as 47.6.3 has it, cut down to the steps that make it. */
     private fun maker(
-        host: ImmutableFieldReference = ImmutableFieldReference("LX/04BM;", "LIZJ", "Ljava/lang/String;"),
+        host: ImmutableFieldReference = ImmutableFieldReference("LX/01PG;", "LIZJ", "Ljava/lang/String;"),
         fromManager: Boolean = true,
         createRegisters: Pair<Int, Int> = 1 to 0,
     ): Method {
@@ -211,7 +211,7 @@ class AccountCleanupServicesTest {
             ImmutableInstruction11x(Opcode.RETURN_OBJECT, 0),
         )
         return ImmutableMethod(
-            "LX/1R2k;", "make", listOf(), "Ljava/lang/Object;",
+            "LX/1Lhk;", "make", listOf(), "Ljava/lang/Object;",
             AccessFlags.PUBLIC.value or AccessFlags.STATIC.value, null, null,
             ImmutableMethodImplementation(2, instructions, null, null),
         )

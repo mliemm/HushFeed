@@ -44,7 +44,7 @@ class RootSignalAnchorsTest {
         Fixtures.forEachDeclared { apk ->
             val found = find(apk)
             val expected = mapOf(
-                RootSignal.STATUS to "classes4.dex:LX/05jz;->LJIL()Z",
+                RootSignal.STATUS to "classes4.dex:LX/035Q;->LJIL()Z",
                 RootSignal.PACKAGES to "classes20.dex:LX/0eoc;->LJ(Landroid/content/Context;)$MAP",
                 RootSignal.PATHS to "classes20.dex:LX/0eoc;->LJFF()$MAP",
                 RootSignal.WHICH_SU to "classes20.dex:LX/0eoc;->LJIILIIL()$MAP",
@@ -144,7 +144,7 @@ class RootSignalAnchorsTest {
         Fixtures.forEachDeclared { apk ->
             val found = find(apk)
             val code = found.collector.implementation!!.instructions.toList()
-            assertEquals("LX/0FW7;->LIZ(${STRING}LX/136q;)LX/0oHo;", signature(found.collector))
+            assertEquals("LX/0FW7;->LIZ(${STRING}LX/0wIl;)LX/0opy;", signature(found.collector))
             for ((key, signal) in mapOf("root_packages" to RootSignal.PACKAGES, "root_paths" to RootSignal.PATHS,
                 "which_su" to RootSignal.WHICH_SU, "su_command" to RootSignal.SU_COMMAND, "is_root" to RootSignal.STATUS)) {
                 assertTrue(strings(found.collector).contains(key))

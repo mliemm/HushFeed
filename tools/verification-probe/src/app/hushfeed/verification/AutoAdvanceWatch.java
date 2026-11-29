@@ -23,7 +23,7 @@ import java.util.List;
 
 /** Passive 47.9.3 feed observation. It never creates a native player, seeks or dispatches input. */
 final class AutoAdvanceWatch implements Application.ActivityLifecycleCallbacks {
-    private static final String PACKAGE="com.zhiliaoapp.musically";
+    private static final String PACKAGE="com.ss.android.ugc.trill";
     private static final String MAIN="com.ss.android.ugc.aweme.main.MainActivity";
     private static final String PAGER="com.ss.android.ugc.aweme.common.widget.VerticalViewPager";
     private static final int HOLDER_TAG=0x7f0a2d04,MAX_NODES=6000;
@@ -178,7 +178,7 @@ final class AutoAdvanceWatch implements Application.ActivityLifecycleCallbacks {
     }
     private static final class Bindings{
         final Class<?> cell,adapter,ability,panel,controller,fragment;
-        Bindings(ClassLoader loader)throws Exception{cell=loader.loadClass("com.ss.android.ugc.aweme.feed.adapter.VideoViewCell");adapter=loader.loadClass("X.06em");ability=loader.loadClass("com.ss.android.ugc.feed.platform.panel.player.PlayerComponentTemp");panel=loader.loadClass("com.ss.android.ugc.aweme.feed.panel.BaseListFragmentPanel");controller=loader.loadClass("com.ss.android.ugc.aweme.feed.controller.PlayerController");fragment=loader.loadClass("com.ss.android.ugc.aweme.feed.ui.FeedRecommendFragment");}
+        Bindings(ClassLoader loader)throws Exception{cell=loader.loadClass("com.ss.android.ugc.aweme.feed.adapter.VideoViewCell");adapter=loader.loadClass("X.042a");ability=loader.loadClass("com.ss.android.ugc.feed.platform.panel.player.PlayerComponentTemp");panel=loader.loadClass("com.ss.android.ugc.aweme.feed.panel.BaseListFragmentPanel");controller=loader.loadClass("com.ss.android.ugc.aweme.feed.controller.PlayerController");fragment=loader.loadClass("com.ss.android.ugc.aweme.feed.ui.FeedRecommendFragment");}
     }
     private static final class Missing extends Exception{final String reason;Missing(String reason){this.reason=reason;}}
     private static boolean bool(Object value){return Boolean.TRUE.equals(value);}

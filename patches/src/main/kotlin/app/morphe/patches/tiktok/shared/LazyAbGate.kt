@@ -51,6 +51,21 @@ private const val TARGET_LOOKAHEAD = 4
 private val INTEGER_MOVES = setOf(Opcode.MOVE, Opcode.MOVE_FROM16, Opcode.MOVE_16)
 
 /**
+ * The classes `intValue()` is called on to unwrap a lazily read AB value. R8 devirtualises the
+ * call to the box it can prove the value is, so 48.0.2 calls `Integer.intValue()` where 46.x
+ * called `Number.intValue()`; both are the same unwrap of the same number.
+ */
+internal val INT_UNWRAP_OWNERS = setOf(
+    "Ljava/lang/Number;",
+    "Ljava/lang/Integer;",
+    "Ljava/lang/Long;",
+    "Ljava/lang/Short;",
+    "Ljava/lang/Byte;",
+    "Ljava/lang/Float;",
+    "Ljava/lang/Double;",
+)
+
+/**
  * The one class that reads the setting [key] behind a lazy value, and the method on it of the
  * shape [gate] accepts.
  *
@@ -319,12 +334,18 @@ internal fun Method.dispatchTarget(group: ClassDef, number: Int): Method? {
 }
 
 /**
- * Whether the method reads the lazy value itself, or through one static no-argument helper on
- * its own class that does. 46.9.3 splits the comment sort gate that way: `LIZ(Aweme)Z` asks
- * `LIZIZ()Z` on the same class and the read moved there with it, while the getter the patch
- * hooks kept its shape. One level, on the owner only: a helper elsewhere is some other gate.
+ * Whether the method reads the lazy value itself, or through a chain of static no-argument
+ * helpers on its own class that ends in one. 46.9.3 splits the comment sort gate that way:
+ * `LIZ(Aweme)Z` asks `LIZIZ()Z` on the same class and the read moved there with it, while the
+ * getter the patch hooks kept its shape. 48.0.2 splits it once more, `LIZIZ()Z` asking
+ * `LIZLLL()I`, so the chain is followed to its end rather than one hop. On the owner only: a
+ * helper elsewhere is some other gate. [seen] stops a cycle being followed forever.
  */
-internal fun Method.readsLazyAb(owner: ClassDef): Boolean {
+internal fun Method.readsLazyAb(owner: ClassDef): Boolean =
+    readsLazyAb(owner, mutableSetOf())
+
+private fun Method.readsLazyAb(owner: ClassDef, seen: MutableSet<String>): Boolean {
+    if (!seen.add(name + parameterTypes.joinToString("") + returnType)) return false
     if (isLazyAbRead()) return true
     val helpers = implementation?.instructions
         ?.mapNotNull { it.getReference<MethodReference>() }
@@ -334,7 +355,7 @@ internal fun Method.readsLazyAb(owner: ClassDef): Boolean {
         owner.methods.any {
             it.name == helper.name && it.parameterTypes.none() &&
                 it.returnType == helper.returnType && AccessFlags.STATIC.isSet(it.accessFlags) &&
-                it.isLazyAbRead()
+                it.readsLazyAb(owner, seen)
         }
     }
 }
@@ -356,7 +377,7 @@ internal fun Method.isLazyAbRead(): Boolean {
         it.name == "getValue" && it.returnType == "Ljava/lang/Object;" && it.parameterTypes.none()
     }
     val unwrapsNumber = calls.any {
-        it.definingClass == "Ljava/lang/Number;" && it.name == "intValue" && it.returnType == "I"
+        it.definingClass in INT_UNWRAP_OWNERS && it.name == "intValue" && it.returnType == "I"
     }
     return readsValue && unwrapsNumber
 }

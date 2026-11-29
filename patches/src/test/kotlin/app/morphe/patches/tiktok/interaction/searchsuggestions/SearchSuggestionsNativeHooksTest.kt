@@ -23,8 +23,8 @@ import org.junit.Test
 class SearchSuggestionsNativeHooksTest {
     @Test
     fun `both native first-screen branches pass their actual result through the hook`() {
-        val method = method("LX/0q71;", "LIZ", emptyList(), "Z", 3, true, """
-            sget v2, LX/0q71;->LIZIZ:I
+        val method = method("LX/1Cxr;", "LIZ", emptyList(), "Z", 3, true, """
+            sget v2, LX/1Cxr;->LIZIZ:I
             const/4 v1, 0x1
             if-eq v2, v1, :result
             const/4 v0, 0x2
@@ -50,7 +50,7 @@ class SearchSuggestionsNativeHooksTest {
 
     @Test
     fun `initial parameter hook receives the original key and object without losing native work`() {
-        val method = method("LX/0Eag;", "LIZ", listOf("Ljava/lang/String;"), "Ljava/lang/Object;", 3, true, """
+        val method = method("LX/0COl;", "LIZ", listOf("Ljava/lang/String;"), "Ljava/lang/Object;", 3, true, """
             invoke-static {}, LX/09TM;->LJ()LX/09TM;
             move-result-object v1
             const/4 v0, 0x0

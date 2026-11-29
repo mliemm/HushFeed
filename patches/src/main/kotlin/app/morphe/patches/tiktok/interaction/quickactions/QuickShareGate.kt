@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.util.getReference
 import app.morphe.util.readOnly
+import app.morphe.patches.tiktok.shared.INT_UNWRAP_OWNERS
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -92,7 +93,7 @@ internal fun resolveLongPressQuickShareGate(): MutableMethod {
         it.name == "getValue" && it.returnType == "Ljava/lang/Object;" && it.parameterTypes.isEmpty()
     }
     val unwrapsInt = references.any {
-        it.definingClass == "Ljava/lang/Number;" && it.name == "intValue" && it.returnType == "I"
+        it.definingClass in INT_UNWRAP_OWNERS && it.name == "intValue" && it.returnType == "I"
     }
     if (!readsLazyValue || !unwrapsInt) {
         throw PatchException(

@@ -19,18 +19,39 @@ import org.junit.Test
 /** Where the positions live is read off the host's own put, whatever the build calls it. */
 class ProgressStoreTest {
     /** The names on one build: the holder, its Lazy and its record type. */
-    private class Build(val holder: String, val lazy: String, val record: String)
+    private class Build(
+        val holder: String,
+        val lazy: String,
+        val record: String,
+        val aid: String = "LJFF",
+    ) {
+        /** The lines that leave the cache in [register], as this build writes them. */
+        fun cacheLoad(register: String, type: String = "Landroid/util/LruCache;") =
+            if (lazy.isEmpty()) {
+                "invoke-static {}, $holder->LJFF()Landroid/util/LruCache;\n" +
+                    "move-result-object $register"
+            } else {
+                "sget-object $register, $holder->LIZLLL:$lazy\n" +
+                    "invoke-interface {$register}, $lazy->getValue()Ljava/lang/Object;\n" +
+                    "move-result-object $register\n" +
+                    "check-cast $register, $type"
+            }
+    }
 
-    private val v4623 = Build("LX/195L;", "LX/01v9;", "LX/0NqM;")
-    private val v4683 = Build("LX/0OQ4;", "LX/015u;", "LX/0OSC;")
+    private val v4623 = Build("LX/195L;", "LX/0BZg;", "LX/0Lrv;")
+    private val v4683 = Build("LX/0MRr;", "LX/0fgG;", "LX/0MTz;")
 
     @Test
     fun `the store is read off the put that ends the progress callback`() {
         val store = storeOf(v4623)
-        assertEquals("LX/195L;->LIZLLL:LX/01v9;", store.cache.smali())
-        assertEquals("LX/01v9;->getValue()Ljava/lang/Object;", store.cacheValue.smali())
-        assertEquals("invoke-interface", store.cacheValueInvoke)
-        assertEquals("LX/195L;->LJ:LX/0NqM;", store.lastRecord.smali())
+        assertEquals(
+            "sget-object v0, LX/195L;->LIZLLL:LX/0BZg;\n" +
+                "invoke-interface {v0}, LX/0BZg;->getValue()Ljava/lang/Object;\n" +
+                "move-result-object v0\n" +
+                "check-cast v0, Landroid/util/LruCache;",
+            store.cacheLoad,
+        )
+        assertEquals("LX/195L;->LJ:LX/0Lrv;", store.lastRecord.smali())
         assertEquals("LX/195L;->LJFF:Ljava/lang/String;", store.lastAid.smali())
     }
 
@@ -39,10 +60,28 @@ class ProgressStoreTest {
         // 46.8.3, where every one of the three classes has another name and LX/0Lze; is a
         // class with no fields at all.
         val store = storeOf(v4683)
-        assertEquals("LX/0OQ4;->LIZLLL:LX/015u;", store.cache.smali())
-        assertEquals("LX/015u;->getValue()Ljava/lang/Object;", store.cacheValue.smali())
-        assertEquals("LX/0OQ4;->LJ:LX/0OSC;", store.lastRecord.smali())
-        assertEquals("LX/0OQ4;->LJFF:Ljava/lang/String;", store.lastAid.smali())
+        assertEquals(
+            "sget-object v0, LX/0MRr;->LIZLLL:LX/0fgG;\n" +
+                "invoke-interface {v0}, LX/0fgG;->getValue()Ljava/lang/Object;\n" +
+                "move-result-object v0\n" +
+                "check-cast v0, Landroid/util/LruCache;",
+            store.cacheLoad,
+        )
+        assertEquals("LX/0MRr;->LJ:LX/0MTz;", store.lastRecord.smali())
+        assertEquals("LX/0MRr;->LJFF:Ljava/lang/String;", store.lastAid.smali())
+    }
+
+    @Test
+    fun `a cache behind a static getter is read the same way`() {
+        // 48.0.2's Play build: no Lazy, a static getter on the holder answering the LruCache.
+        val build = Build("LX/05KP;", "", "LX/0QLg;", aid = "LJII")
+        val store = storeOf(build)
+        assertEquals(
+            "invoke-static {}, LX/05KP;->LJFF()Landroid/util/LruCache;\nmove-result-object v0",
+            store.cacheLoad,
+        )
+        assertEquals("LX/05KP;->LJ:LX/0QLg;", store.lastRecord.smali())
+        assertEquals("LX/05KP;->LJII:Ljava/lang/String;", store.lastAid.smali())
     }
 
     @Test
@@ -102,10 +141,7 @@ class ProgressStoreTest {
                 const-wide/16 v5, 0x0
                 invoke-direct {v14, v0, v1, v5, v6}, ${build.record}-><init>(JJ)V
                 sput-object v14, ${build.holder}->LJ:${build.record}
-                sget-object v5, ${build.holder}->LIZLLL:${build.lazy}
-                invoke-interface {v5}, ${build.lazy}->getValue()Ljava/lang/Object;
-                move-result-object v14
-                check-cast v14, $cacheType
+                ${build.cacheLoad("v14", cacheType)}
                 invoke-virtual {v3}, Lcom/ss/android/ugc/aweme/feed/model/Aweme;->getAid()Ljava/lang/String;
                 move-result-object v6
                 sget-object v5, $recordSource
@@ -130,15 +166,12 @@ class ProgressStoreTest {
     ).apply {
         addInstructions(
             """
-                sget-object v0, ${build.holder}->LIZLLL:${build.lazy}
-                invoke-interface {v0}, ${build.lazy}->getValue()Ljava/lang/Object;
-                move-result-object v0
-                check-cast v0, Landroid/util/LruCache;
+                ${build.cacheLoad("v0")}
                 invoke-virtual {v0, v1}, Landroid/util/LruCache;->get(Ljava/lang/Object;)Ljava/lang/Object;
                 move-result-object v0
                 check-cast v0, ${build.record}
                 sput-object v0, ${build.holder}->LJ:${build.record}
-                sput-object v1, ${build.holder}->LJFF:Ljava/lang/String;
+                sput-object v1, ${build.holder}->${build.aid}:Ljava/lang/String;
                 $extra
                 return-object v0
             """,

@@ -78,7 +78,7 @@ internal fun textSizeSites(
     confirm: Method,
     classBy: (String) -> ClassDef,
 ): TextSizeSites {
-    // X.03Wq on 48.0.2: LIZ()F and LIZJ()F both open with `sget v1, LIZ:I` and answer 1.0 for
+    // X.00jx on 48.0.2: LIZ()F and LIZJ()F both open with `sget v1, LIZ:I` and answer 1.0 for
     // mode 0. Nothing else in the class is a static ()F that reads an int of its own.
     val factors = manager.methods.filter { it.isModeFactor(manager.type) }
     if (factors.size != 2) missing("${manager.type} has ${factors.size} text size factor methods, not 2")

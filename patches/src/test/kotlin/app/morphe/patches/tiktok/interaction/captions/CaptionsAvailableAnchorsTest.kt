@@ -137,9 +137,9 @@ class CaptionsAvailableAnchorsTest {
 
     @Test
     fun `the controls question reads the stored group and nothing else is taken`() {
-        val group = ImmutableFieldReference("LX/09p9;", "LIZIZ", "I")
+        val group = ImmutableFieldReference("LX/07JD;", "LIZIZ", "I")
         assertTrue(question(group).asksCaptionControlsGroup(group))
-        assertFalse("another field", question(ImmutableFieldReference("LX/09p9;", "LJ", "I")).asksCaptionControlsGroup(group))
+        assertFalse("another field", question(ImmutableFieldReference("LX/07JD;", "LJ", "I")).asksCaptionControlsGroup(group))
         assertFalse("takes a parameter", question(group, parameters = listOf("I")).asksCaptionControlsGroup(group))
         assertFalse("not static", question(group, static = false).asksCaptionControlsGroup(group))
     }
@@ -155,7 +155,7 @@ class CaptionsAvailableAnchorsTest {
         val key = if (loadsKey) {
             ImmutableInstruction21c(Opcode.CONST_STRING, 3, ImmutableStringReference(CAPTIONS_ROW_KEY))
         } else {
-            ImmutableInstruction21c(Opcode.CONST_CLASS, 3, ImmutableTypeReference("LX/0Lri;"))
+            ImmutableInstruction21c(Opcode.CONST_CLASS, 3, ImmutableTypeReference("LX/0JqU;"))
         }
         val instructions = listOf(
             ImmutableInstruction35c(Opcode.INVOKE_STATIC, 0, 0, 0, 0, 0, 0,
@@ -182,7 +182,7 @@ class CaptionsAvailableAnchorsTest {
         parameters: List<String> = listOf(),
         static: Boolean = true,
     ): Method = ImmutableMethod(
-        "LX/09p9;", "LIZ", parameters.map { ImmutableMethodParameter(it, null, null) }, "Z",
+        "LX/07JD;", "LIZ", parameters.map { ImmutableMethodParameter(it, null, null) }, "Z",
         AccessFlags.PUBLIC.value or (if (static) AccessFlags.STATIC.value else 0), null, null,
         ImmutableMethodImplementation(
             1 + parameters.size + (if (static) 0 else 1),

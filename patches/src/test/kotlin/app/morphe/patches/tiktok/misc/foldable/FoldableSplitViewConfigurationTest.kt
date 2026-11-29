@@ -95,16 +95,16 @@ class FoldableSplitViewConfigurationTest {
     fun `each declared build's feed hands its server value to the split view before registering its container`() {
         Fixtures.forEachDeclared { apk ->
             val container = Fixtures.dexContainer(apk, Opcodes.getDefault())
-            val found = mutableListOf<Method>()
+            val classes = HashMap<String, ClassDef>()
             container.dexEntryNames.forEach { entry ->
-                container.getEntry(entry)!!.dexFile.classes.forEach { classDef ->
-                    classDef.methods.filterTo(found) { it.matchesFeedSplitContainer() }
-                }
+                container.getEntry(entry)!!.dexFile.classes.forEach { classes[it.type] = it }
             }
+            val found = mutableListOf<Method>()
+            classes.values.forEach { classDef -> classDef.methods.filterTo(found) { it.matchesFeedSplitContainer() } }
             assertEquals("methods that look like the feed's split container builder", 1, found.size)
 
             val mutable = MutableMethod(found.single())
-            val read = mutable.splitContainerInitRead()
+            val read = mutable.splitContainerInitRead { classes[it] }
             val value = mutable.implementation!!.instructions.elementAt(read).let { (it as OneRegisterInstruction).registerA }
             val body = mutable.implementation!!.instructions.map { it.opcode }
             mutable.registerSplitContainerOnWideWindows(read)
@@ -129,7 +129,7 @@ class FoldableSplitViewConfigurationTest {
     @Test
     fun `anything but one read of the server value ahead of the registration fails the patch`() {
         val good = feedBuilder(read(6) + minusOne(1) + compare(6, 1) + registration())
-        assertEquals(0, good.splitContainerInitRead())
+        assertEquals(0, good.splitContainerInitRead { null })
 
         val shapes = mapOf(
             "no read" to feedBuilder(registration()),
@@ -140,7 +140,7 @@ class FoldableSplitViewConfigurationTest {
         )
         shapes.forEach { (shape, method) ->
             try {
-                method.splitContainerInitRead()
+                method.splitContainerInitRead { null }
                 fail("$shape was taken for the server value's read")
             } catch (expected: PatchException) {
             }
@@ -159,7 +159,7 @@ class FoldableSplitViewConfigurationTest {
             source.indexOf("configurationChangeOf(FEED_ACTIVITY)", execute) in execute until
                 source.indexOf(".addInstructions(", execute))
         assertTrue("the feed's server value is no longer found before anything is written",
-            source.indexOf(".splitContainerInitRead()", execute) in execute until
+            source.indexOf(".splitContainerInitRead {", execute) in execute until
                 source.indexOf(".addInstructions(", execute))
         assertTrue("the patch no longer hands the feed's server value over",
             source.indexOf(".registerSplitContainerOnWideWindows(", execute) > execute)
@@ -171,7 +171,9 @@ class FoldableSplitViewConfigurationTest {
             parameterTypes.map(CharSequence::toString) ==
             listOf("Lcom/bytedance/ies/uikit/base/AbsFragment;", "Landroid/view/LayoutInflater;") &&
             implementation?.instructions?.any { it.getReference<StringReference>()?.string == "HOME_" } == true &&
-            registersSplitContainer()
+            implementation?.instructions?.any {
+                it.getReference<MethodReference>()?.definingClass == SPLIT_CONTAINER_MANAGER
+            } == true
 
     private fun read(register: Int) = listOf(ImmutableInstruction21c(Opcode.SGET_WIDE, register,
         ImmutableFieldReference("LX/Server;", "LIZ", "J")))

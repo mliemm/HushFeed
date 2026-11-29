@@ -207,8 +207,23 @@ internal fun Method.holderCountSites(): HolderCountSites {
             reference.parameterTypes.map(CharSequence::toString) == NUMBER_FORMATTER_PARAMETERS
     }.map { format ->
         val number = (instructions[format] as FiveRegisterInstruction).registerD
-        val boxed = instructions.getOrNull(format - 1)
-        val boxing = instructions.getOrNull(format - 2)
+        // The boxed count's move-result-object sits above the formatter, but not always right
+        // above it: a build that loads the formatter's third argument after boxing puts a
+        // const-string in between (48.0.2 trill). Walk back over anything that leaves the boxed
+        // register alone, and stop at the first instruction that writes it.
+        var boxedAt = -1
+        for (index in format - 1 downTo maxOf(0, format - 4)) {
+            val instruction = instructions[index]
+            if (instruction.opcode == Opcode.MOVE_RESULT_OBJECT &&
+                (instruction as OneRegisterInstruction).registerA == number
+            ) {
+                boxedAt = index
+                break
+            }
+            if (instruction.writes(number)) break
+        }
+        val boxed = instructions.getOrNull(boxedAt)
+        val boxing = instructions.getOrNull(boxedAt - 1)
         val cast = instructions.getOrNull(format + 2)
         if (boxed?.opcode != Opcode.MOVE_RESULT_OBJECT || (boxed as OneRegisterInstruction).registerA != number ||
             boxing?.calls("Ljava/lang/Long;", "valueOf") != true ||
@@ -228,7 +243,7 @@ internal fun Method.holderCountSites(): HolderCountSites {
         }
         // Paths may join at the boxing call (the missing-statistics zero does), but nothing may
         // enter between it and the hook, where the value it boxed would be skipped.
-        val boxingAt = format - 2
+        val boxingAt = boxedAt - 1
         instructions.indices.forEach { from ->
             (flow.normal[from] + flow.exceptional[from]).forEach { to ->
                 if (to in boxingAt + 1..insertAt && from != to - 1) {

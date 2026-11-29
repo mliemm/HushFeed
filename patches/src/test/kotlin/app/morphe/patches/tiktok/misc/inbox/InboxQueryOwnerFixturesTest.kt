@@ -92,35 +92,35 @@ class InboxQueryOwnerFixturesTest {
         Fixtures.forEachDeclared { apk ->
             val dex = Fixtures.dexContainer(apk, Opcodes.getDefault())
             // 47.5.3 renamed the PowerList classes (47.4.3 LX/09Mx; LX/09MC; LX/09LW; LX/09Nj;
-            // LX/09V7; LX/1Vh1; and BX for the recycler getter). The member names come from the
+            // LX/06z7; LX/1SvJ; and BX for the recycler getter). The member names come from the
             // extension itself: the 47.4.3 retarget left them on 47.1.4 and search went quiet.
             val names = extensionNames()
             val stub = dex.classOf(STUB)
-            assertEquals("LX/08gv;", stub.method(names.getValue("STUB_STATE")).returnType)
-            assertEquals("LX/08gd;", stub.fields.single { it.name == names.getValue("STUB_ADAPTER") }.type)
+            assertEquals("LX/069p;", stub.method(names.getValue("STUB_STATE")).returnType)
+            assertEquals("LX/069W;", stub.fields.single { it.name == names.getValue("STUB_ADAPTER") }.type)
             val adapter = dex.classOf(ADAPTER)
             assertEquals(STUB, adapter.methods.single { it.name == names.getValue("ADAPTER_PRIMARY_STUB") && it.parameterTypes.isEmpty() }.returnType)
-            assertEquals("LX/08gY;", adapter.fields.single { it.name == names.getValue("ADAPTER_DIFF") }.type)
+            assertEquals("LX/069P;", adapter.fields.single { it.name == names.getValue("ADAPTER_DIFF") }.type)
             assertEquals("Lcom/bytedance/ies/powerlist/page/PowerPageLoader;",
                 adapter.fields.single { it.name == names.getValue("ADAPTER_PAGER") }.type)
-            val recycler = dex.classOf("LX/090U;")
-            assertEquals("LX/08gv;", recycler.method("getState").returnType)
-            val state = dex.classOf("LX/08gv;")
+            val recycler = dex.classOf("LX/06U7;")
+            assertEquals("LX/069p;", recycler.method("getState").returnType)
+            val state = dex.classOf("LX/069p;")
             assertEquals("Lcom/bytedance/ies/powerlist/ListState;", state.superclass)
             assertEquals("Ljava/util/List;", state.fields.single { it.name == "LJ" }.type)
             assertEquals("Ljava/util/concurrent/locks/ReentrantLock;", state.fields.single { it.name == "LJFF" }.type)
             val fragment = dex.classOf(FRAGMENT)
             assertEquals(recycler.type, fragment.method(names.getValue("FRAGMENT_LIST")).returnType)
-            val spring = dex.classOf("LX/08sI;")
+            val spring = dex.classOf("LX/06LI;")
             assertEquals(spring.type, fragment.method(names.getValue("FRAGMENT_SPRING")).returnType)
-            assertEquals("LX/08qE;", spring.superclass)
+            assertEquals("LX/06JF;", spring.superclass)
             val constrainedParent = dex.classOf(spring.superclass!!)
             assertEquals("Landroid/widget/FrameLayout;", constrainedParent.superclass)
             assertTrue(constrainedParent.method("getNestedChild").references<MethodReference>()
                 .any { it.name == "getChildCount" })
             assertTrue(constrainedParent.method("getNestedChild").references<MethodReference>()
                 .any { it.definingClass == "Ljava/lang/IllegalArgumentException;" && it.name == "<init>" })
-            assertEquals("LX/0MBg;", fragment.method("ZY").returnType)
+            assertEquals("LX/0KB4;", fragment.method("ZY").returnType)
             assertEquals("Lcom/ss/android/ugc/aweme/inbox/widget/v2/InboxWidgetContainer;",
                 fragment.fields.single { it.name == names.getValue("FRAGMENT_CONTAINER") }.type)
         }

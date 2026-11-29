@@ -21,8 +21,8 @@ import com.android.tools.smali.dexlib2.iface.ClassDef
  */
 internal val TARGET_BUILD_ANCHORS = listOf(
     TOKEN_RESULT,
-    "LX/04iv;->LJIIIIZZ(IILjava/lang/String;Ljava/lang/String;)V",
-    "LX/04Do;->LIZJ()Lcom/ss/android/ugc/aweme/ILoginService;",
+    "LX/01zQ;->LJIIIIZZ(IILjava/lang/String;Ljava/lang/String;)V",
+    "LX/01S0;->LIZJ()Lcom/ss/android/ugc/aweme/ILoginService;",
 )
 
 /** The APKMirror files that carry the supported compile, as the refusal names them. */

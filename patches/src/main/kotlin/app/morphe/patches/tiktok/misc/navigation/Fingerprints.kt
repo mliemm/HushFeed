@@ -576,7 +576,6 @@ internal object FeedButtonsGateFingerprint : Fingerprint(
     definingClass = A11Y_FEED_TOOL,
     returnType = "Z",
     parameters = listOf(),
-    strings = listOf("settings_switch_on"),
     custom = { method, _ ->
         method.implementation?.instructions?.any {
             it.getReference<MethodReference>()?.name == "isTouchExplorationEnabled"
