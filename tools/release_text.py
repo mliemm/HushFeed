@@ -30,7 +30,7 @@ NOTES = ROOT / "extensions/tiktok/src/main/l10n/notes"
 LANGUAGES = ("ar", "az", "bg", "de", "es", "in", "it", "pt-rBR", "ru", "th", "tr", "vi", "zh-Hans")
 VERSION = re.compile(r"^\d+\.\d+\.\d+$")
 GUIDE = "concepts/patch-development.md"
-TIKTOK = "com.zhiliaoapp.musically"
+TIKTOK = "com.ss.android.ugc.trill"
 # The README's Supported target lines, and the line naming the build the next release patches.
 SUPPORTED_VERSION = re.compile(
     r"^- Version: \[(?P<version>\d+\.\d+\.\d+)\]\((?P<url>[^)\s]+)\), on APKMirror since (?P<date>\d{4}-\d{2}-\d{2})\.$",
@@ -471,7 +471,7 @@ def index(args) -> None:
     apks = "the supported APK" if len(targets) == 1 else f"all {counted(len(targets))} supported APKs"
     readme_summary = undash(readme_summary)
     description = undash(
-        f"Hushfeed v{args.version} has {count} patches for global TikTok {spoken(targets)} (com.zhiliaoapp.musically).\n\n"
+        f"Hushfeed v{args.version} has {count} patches for global TikTok {spoken(targets)} (com.ss.android.ugc.trill).\n\n"
         + bundle_summary + "\n\n"
         + f"All {count} patches applied to {apks}."
         + (f" {args.device_line.strip()}" if args.device_line else "") + "\n\n"

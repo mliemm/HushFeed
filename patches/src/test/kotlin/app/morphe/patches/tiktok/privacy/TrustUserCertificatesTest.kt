@@ -151,7 +151,7 @@ class TrustUserCertificatesTest {
     fun `the manifest's reference is read, and a manifest naming no config is refused`() {
         val manifest = parse(
             """
-            <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.zhiliaoapp.musically">
+            <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.ss.android.ugc.trill">
                 <application android:icon="@mipmap/c" android:networkSecurityConfig="@xml/u" />
             </manifest>
             """.trimIndent(),
@@ -160,7 +160,7 @@ class TrustUserCertificatesTest {
 
         val none = parse(
             """
-            <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.zhiliaoapp.musically">
+            <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.ss.android.ugc.trill">
                 <application android:icon="@mipmap/c" />
             </manifest>
             """.trimIndent(),

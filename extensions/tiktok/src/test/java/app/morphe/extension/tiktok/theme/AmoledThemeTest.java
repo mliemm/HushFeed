@@ -255,13 +255,13 @@ public class AmoledThemeTest {
         Resources resources = new Resources(base.getAssets(), base.getDisplayMetrics(), base.getConfiguration()) {
             @Override
             public int getIdentifier(String name, String defType, String defPackage) {
-                assertEquals("com.zhiliaoapp.musically", defPackage);
+                assertEquals("com.ss.android.ugc.trill", defPackage);
                 Integer id = named.get(defType + "/" + name);
                 return id == null ? 0 : id;
             }
         };
 
-        AmoledTheme.Ids ids = AmoledTheme.lookUp(resources, "com.zhiliaoapp.musically");
+        AmoledTheme.Ids ids = AmoledTheme.lookUp(resources, "com.ss.android.ugc.trill");
 
         assertArrayEquals(new int[]{0x7f010001, 0x7f010002}, ids.stockAttributes);
         assertArrayEquals(new int[]{0x7f100001, 0x7f100002}, ids.restoreStyles);

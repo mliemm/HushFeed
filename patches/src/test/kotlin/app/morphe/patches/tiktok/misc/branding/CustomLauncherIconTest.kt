@@ -154,7 +154,7 @@ class CustomLauncherIconTest {
     fun `the launcher's icons are the application's and its launcher entries'`() {
         val manifest = parse(
             """
-            <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.zhiliaoapp.musically">
+            <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.ss.android.ugc.trill">
                 <application android:icon="@mipmap/c" android:roundIcon="@mipmap/c" android:label="@string/app_name">
                     <activity-alias android:name="com.ss.android.ugc.aweme.splash.SplashActivity"
                             android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
@@ -187,7 +187,7 @@ class CustomLauncherIconTest {
         write(res, "drawable/c27.xml", FOREGROUND)
         write(res, "drawable-night/unrelated.xml", BACKGROUND)
 
-        assertEquals("mipmap" to "c", appResource("@com.zhiliaoapp.musically:mipmap/c"))
+        assertEquals("mipmap" to "c", appResource("@com.ss.android.ugc.trill:mipmap/c"))
         assertNull(appResource("@android:color/black"))
         assertNull(appResource("#ff000000"))
         val adaptive = adaptiveIconFiles(res, "@mipmap/c")

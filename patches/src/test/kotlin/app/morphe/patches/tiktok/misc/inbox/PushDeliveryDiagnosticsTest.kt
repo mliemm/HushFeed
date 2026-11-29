@@ -48,11 +48,11 @@ class PushDeliveryDiagnosticsTest {
     }
 
     @Test fun onlyTheExactGlobalProfileUsesNativeAnchors() {
-        assertTrue(supportsNativePushProfile("com.zhiliaoapp.musically", "48.0.2"))
+        assertTrue(supportsNativePushProfile("com.ss.android.ugc.trill", "48.0.2"))
         assertFalse(supportsNativePushProfile("com.ss.android.ugc.trill", "48.0.2"))
-        assertFalse(supportsNativePushProfile("com.zhiliaoapp.musically", "47.4.3"))
+        assertFalse(supportsNativePushProfile("com.ss.android.ugc.trill", "47.4.3"))
         assertFalse(supportsNativePushProfile(null, "48.0.2"))
-        assertFalse(supportsNativePushProfile("com.zhiliaoapp.musically", null))
+        assertFalse(supportsNativePushProfile("com.ss.android.ugc.trill", null))
     }
 
     @Test fun fixturePlansPreserveEveryNativeArgumentBranchAndHandler() {

@@ -10,7 +10,7 @@ The source review covers Hushfeed 0.70.0. Its controls explain possible mechanis
 |---|---|
 | Phone | Samsung Galaxy S25 Ultra, SM-S938B |
 | Android | Android 16, API 36, build S938BXXUACZF1 |
-| Package | `com.zhiliaoapp.musically`, Android user 0 |
+| Package | `com.ss.android.ugc.trill`, Android user 0 |
 | TikTok version | 47.1.4, target SDK 36 |
 | Installed version code | 2147483647, the applied update-offer override |
 | Original target code recorded in build metadata | 2024701040 |

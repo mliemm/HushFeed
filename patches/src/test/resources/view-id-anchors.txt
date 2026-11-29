@@ -8,7 +8,7 @@
 #          name and resolves on it alone (BuildNames in the shared extension); one with no build
 #          in front is the same on every declared build. Each declared build is held to the
 #          names that apply on it, its owner and its tell
-# package  app for com.zhiliaoapp.musically, otherwise the dynamic feature module the id lives in
+# package  app for com.ss.android.ugc.trill, otherwise the dynamic feature module the id lives in
 # owner    a class of the declared TikTok target whose code loads the id of the first name the
 #          target defines; layout:<class>, a class whose code loads a layout that sets that id;
 #          method-string:<text>, one method that loads both the id and a semantic string;

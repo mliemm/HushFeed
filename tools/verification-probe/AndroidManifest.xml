@@ -14,12 +14,12 @@
 
     <instrumentation
         android:name="app.hushfeed.verification.Probe"
-        android:targetPackage="com.zhiliaoapp.musically"
+        android:targetPackage="com.ss.android.ugc.trill"
         android:label="Hushfeed verification probe" />
 
     <instrumentation
         android:name="app.hushfeed.verification.StorageProbe"
-        android:targetPackage="com.zhiliaoapp.musically"
+        android:targetPackage="com.ss.android.ugc.trill"
         android:label="Hushfeed aggregate storage probe" />
 
     <application android:hasCode="true" android:label="Hushfeed verification probe">

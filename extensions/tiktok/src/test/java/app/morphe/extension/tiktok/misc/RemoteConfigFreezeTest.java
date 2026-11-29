@@ -49,7 +49,7 @@ public class RemoteConfigFreezeTest {
     @Rule public final SettingsContextRule settingsContext = new SettingsContextRule();
 
     /** TikTok 48.0.2's version code. */
-    private static final String VERSION = "2024800020";
+    private static final String VERSION = "480002";
     /** 47.6.3's, the build before it. */
     private static final String OLDER_VERSION = "2024706030";
 

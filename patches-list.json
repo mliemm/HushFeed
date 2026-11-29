@@ -1,7 +1,7 @@
 {
   "version": "v0.85.0",
   "appNames": {
-    "com.zhiliaoapp.musically": "TikTok",
+    "com.ss.android.ugc.trill": "TikTok",
     "com.zhiliaoapp.musically.go": "TikTok Lite"
   },
   "patches": [
@@ -14,14 +14,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -84,14 +84,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -182,14 +182,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -232,14 +232,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -659,14 +659,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -717,14 +717,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -766,7 +766,7 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -776,7 +776,7 @@
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -1037,14 +1037,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -1086,14 +1086,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -1144,14 +1144,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -1219,14 +1219,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -1258,14 +1258,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -1550,7 +1550,7 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -1560,7 +1560,7 @@
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -1623,7 +1623,7 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -1633,7 +1633,7 @@
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -1696,14 +1696,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -1763,14 +1763,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -1812,14 +1812,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -1861,7 +1861,7 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -1871,7 +1871,7 @@
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -1933,7 +1933,7 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -1943,7 +1943,7 @@
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -2005,14 +2005,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -2044,14 +2044,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -2083,14 +2083,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -2133,14 +2133,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -2480,14 +2480,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -2565,14 +2565,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -2641,14 +2641,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -2689,14 +2689,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -2728,14 +2728,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -2822,14 +2822,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -2898,14 +2898,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -2974,7 +2974,7 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -2984,7 +2984,7 @@
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -3091,14 +3091,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -3129,7 +3129,7 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -3139,7 +3139,7 @@
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -3192,14 +3192,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -3241,14 +3241,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -3290,14 +3290,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -3340,14 +3340,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -3434,14 +3434,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -3591,14 +3591,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -3640,14 +3640,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -3689,14 +3689,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -3737,14 +3737,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -3776,14 +3776,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -3815,7 +3815,7 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -3825,7 +3825,7 @@
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -4428,14 +4428,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -4747,14 +4747,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -4823,14 +4823,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -4925,14 +4925,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -4963,14 +4963,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -5002,14 +5002,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -5041,14 +5041,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -5098,14 +5098,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -5137,14 +5137,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -5186,7 +5186,7 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -5196,7 +5196,7 @@
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -5313,14 +5313,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -5362,14 +5362,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -5410,14 +5410,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -5450,14 +5450,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -5544,14 +5544,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -5593,14 +5593,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -5642,14 +5642,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -5709,14 +5709,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -5758,14 +5758,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -5807,14 +5807,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -5856,14 +5856,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -5914,14 +5914,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -6206,14 +6206,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -6255,14 +6255,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -6376,14 +6376,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -6425,14 +6425,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -6492,14 +6492,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -6541,14 +6541,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -6599,14 +6599,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -6648,14 +6648,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -6687,14 +6687,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -7348,14 +7348,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -7397,7 +7397,7 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -7407,7 +7407,7 @@
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -7470,14 +7470,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -7564,14 +7564,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -7631,14 +7631,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -7679,14 +7679,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -7718,14 +7718,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -7776,14 +7776,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -7825,14 +7825,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -7874,14 +7874,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -7923,14 +7923,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -7972,14 +7972,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -8030,14 +8030,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -8457,14 +8457,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -8524,14 +8524,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -8573,14 +8573,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -8630,14 +8630,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -8669,14 +8669,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -8720,14 +8720,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -8859,14 +8859,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -8918,14 +8918,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -9012,14 +9012,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -9105,7 +9105,7 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -9115,7 +9115,7 @@
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -9169,14 +9169,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -9254,14 +9254,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -9330,14 +9330,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -9379,14 +9379,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -9428,14 +9428,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -9477,14 +9477,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -9526,14 +9526,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -9575,14 +9575,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -9642,14 +9642,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -9790,14 +9790,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -9839,14 +9839,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -9889,14 +9889,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -10019,14 +10019,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -10112,14 +10112,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -10151,14 +10151,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -10244,14 +10244,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -10282,14 +10282,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -10320,14 +10320,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -10368,14 +10368,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -10407,14 +10407,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -10465,14 +10465,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -10514,14 +10514,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -10553,14 +10553,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -10611,14 +10611,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -10659,14 +10659,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -10698,7 +10698,7 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -10708,7 +10708,7 @@
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -10807,14 +10807,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -10873,7 +10873,7 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -10883,7 +10883,7 @@
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -11122,14 +11122,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -11251,14 +11251,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -11300,7 +11300,7 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -11310,7 +11310,7 @@
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -11427,14 +11427,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -11503,14 +11503,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -11552,14 +11552,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -11601,14 +11601,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -11713,14 +11713,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -11815,14 +11815,14 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -11864,14 +11864,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -11931,14 +11931,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -11980,14 +11980,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -12029,14 +12029,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -12078,14 +12078,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -12127,14 +12127,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -12185,14 +12185,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -12234,14 +12234,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -12283,14 +12283,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -12332,14 +12332,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -12381,14 +12381,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -12430,14 +12430,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -12479,14 +12479,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -12528,14 +12528,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -12588,14 +12588,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -12747,14 +12747,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -12796,14 +12796,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -12907,7 +12907,7 @@
         "Patch"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -12917,7 +12917,7 @@
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -12970,14 +12970,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -13019,14 +13019,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -13068,14 +13068,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -13107,14 +13107,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -13156,14 +13156,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [
@@ -13205,14 +13205,14 @@
         "Settings"
       ],
       "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
+        "com.ss.android.ugc.trill": [
           "48.0.2"
         ]
       },
       "compatibility": [
         {
           "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
+          "packageName": "com.ss.android.ugc.trill",
           "description": null,
           "appIconColor": 16657493,
           "signatures": [

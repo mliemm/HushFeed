@@ -75,7 +75,7 @@ class ChangeAppNameTest {
 
     private fun manifest(entries: String): Document {
         val xml = """
-            <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.zhiliaoapp.musically">
+            <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.ss.android.ugc.trill">
                 <application android:label="@string/app_name">
                     $entries
                 </application>

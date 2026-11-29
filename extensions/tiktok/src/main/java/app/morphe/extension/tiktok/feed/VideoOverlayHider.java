@@ -107,7 +107,7 @@ import java.util.WeakHashMap;
 public final class VideoOverlayHider {
     // TikTok's own ids are looked up under the running package, which a cloned build renames
     // along with its resource table (#59). Feature modules keep their original names there.
-    private static final String SEARCH_MODULE_PACKAGE = "com.zhiliaoapp.musically.df_search_biz";
+    private static final String SEARCH_MODULE_PACKAGE = "com.ss.android.ugc.trill.df_search_biz";
     private static final String[] VISUAL_SEARCH_LAYER_IDS = {"48.0.2:i7"};
     private static final String[] VISUAL_SEARCH_PILL_IDS = {"48.0.2:fd"};
     private static final String[] LIVE_ENTRANCE_IDS = {"48.0.2:kga"};

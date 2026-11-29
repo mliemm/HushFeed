@@ -20,7 +20,7 @@ import org.robolectric.annotation.Config;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28)
 public class BuildNamesTest {
-    private static final String PACKAGE = "com.zhiliaoapp.musically";
+    private static final String PACKAGE = "com.ss.android.ugc.trill";
 
     @After
     public void tearDown() {

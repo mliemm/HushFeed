@@ -208,7 +208,7 @@ public final class BuildDetails {
         String name = facts.get("target_package"), version = facts.get("target_version"), code = facts.get("target_version_code");
         if (name.equals("unknown")) return version.equals("unknown") && code.equals("unknown");
         return oneOf(name + "/" + version + "=" + code,
-                "com.zhiliaoapp.musically/48.0.2=2024800020", "com.zhiliaoapp.musically.go/47.8.2=470802");
+                "com.ss.android.ugc.trill/48.0.2=480002", "com.zhiliaoapp.musically.go/47.8.2=470802");
     }
 
     private static boolean matches(String value, String pattern, int max) {

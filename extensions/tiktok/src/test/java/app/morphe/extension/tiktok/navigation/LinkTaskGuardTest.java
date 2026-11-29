@@ -138,11 +138,11 @@ public class LinkTaskGuardTest {
 
     @Test public void unknownTaskFallsBackToTheReferrer() {
         assertTrue(LinkTaskGuard.shouldRelaunch(false, Intent.ACTION_VIEW, "https", "www.tiktok.com",
-                0, false, null, "org.telegram.messenger", "com.zhiliaoapp.musically"));
+                0, false, null, "org.telegram.messenger", "com.ss.android.ugc.trill"));
         assertFalse(LinkTaskGuard.shouldRelaunch(false, Intent.ACTION_VIEW, "https", "www.tiktok.com",
-                0, false, null, "com.zhiliaoapp.musically", "com.zhiliaoapp.musically"));
+                0, false, null, "com.ss.android.ugc.trill", "com.ss.android.ugc.trill"));
         assertFalse(LinkTaskGuard.shouldRelaunch(false, Intent.ACTION_VIEW, "https", "www.tiktok.com",
-                0, false, null, null, "com.zhiliaoapp.musically"));
+                0, false, null, null, "com.ss.android.ugc.trill"));
     }
 
     @Test public void hostMatchingCoversSubdomainsOnly() {

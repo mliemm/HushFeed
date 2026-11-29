@@ -1,6 +1,6 @@
 # Measuring TikTok network and power use
 
-This protocol measures the installed `com.zhiliaoapp.musically` build. A patched installation with patch behavior paused remains a modified, differently signed build. Label it as a paused patched baseline. An official-stock comparison requires an independently identified official build under matched conditions.
+This protocol measures the installed `com.ss.android.ugc.trill` build. A patched installation with patch behavior paused remains a modified, differently signed build. Label it as a paused patched baseline. An official-stock comparison requires an independently identified official build under matched conditions.
 
 The [October 9 physical-device results](runtime-results-2026-10-09.md) apply this method to TikTok 47.1.4 with Hushfeed 0.68.0 paused. Keep those observations separate from the 0.70.0 source review below.
 
@@ -16,8 +16,8 @@ Use one verified ADB transport for the physical device. USB and wireless entries
 
 ```text
 rtk proxy adb -s <TRANSPORT> shell getprop ro.build.fingerprint
-rtk proxy adb -s <TRANSPORT> shell cmd package list packages -U com.zhiliaoapp.musically
-rtk proxy adb -s <TRANSPORT> shell dumpsys package com.zhiliaoapp.musically
+rtk proxy adb -s <TRANSPORT> shell cmd package list packages -U com.ss.android.ugc.trill
+rtk proxy adb -s <TRANSPORT> shell dumpsys package com.ss.android.ugc.trill
 rtk proxy adb -s <TRANSPORT> shell perfetto --query
 ```
 
@@ -91,8 +91,8 @@ Compare matched snapshots of scheduler state, alarms, services and battery stati
 rtk proxy adb -s <TRANSPORT> shell dumpsys jobscheduler
 rtk proxy adb -s <TRANSPORT> shell dumpsys alarm
 rtk proxy adb -s <TRANSPORT> shell dumpsys power
-rtk proxy adb -s <TRANSPORT> shell dumpsys activity services com.zhiliaoapp.musically
-rtk proxy adb -s <TRANSPORT> shell dumpsys batterystats --charged com.zhiliaoapp.musically
+rtk proxy adb -s <TRANSPORT> shell dumpsys activity services com.ss.android.ugc.trill
+rtk proxy adb -s <TRANSPORT> shell dumpsys batterystats --charged com.ss.android.ugc.trill
 ```
 
 Report measured CPU time, job execution, wakeup-alarm delivery and partial-wakelock duration separately. `dumpsys power` is a snapshot of currently held locks and can miss brief acquisitions. Batterystats contains accumulated observations. Subtract only matching counters from the same accounting epoch. Many counters depend on the device really running on battery. [Android diagnostics](https://developer.android.com/tools/dumpsys)

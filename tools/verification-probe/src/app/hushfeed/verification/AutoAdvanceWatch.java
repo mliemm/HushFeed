@@ -39,7 +39,7 @@ final class AutoAdvanceWatch implements Application.ActivityLifecycleCallbacks {
         if(instance!=null)return;
         boolean supported=false;
         try{PackageInfo info=app.getPackageManager().getPackageInfo(PACKAGE,0);supported=PACKAGE.equals(app.getPackageName()) && "48.0.2".equals(info.versionName)
-                && (info.versionCode==2024800020 || info.versionCode==Integer.MAX_VALUE);}catch(Exception ignored){}
+                && (info.versionCode==480002 || info.versionCode==Integer.MAX_VALUE);}catch(Exception ignored){}
         instance=new AutoAdvanceWatch(loader,supported);
         // Registered before TikTok replaces the Instrumentation. No extension Activity helper is needed.
         app.registerActivityLifecycleCallbacks(instance);

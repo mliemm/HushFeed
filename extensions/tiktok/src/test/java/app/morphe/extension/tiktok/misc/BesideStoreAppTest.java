@@ -47,8 +47,8 @@ import java.util.Set;
 @Config(manifest = Config.NONE, sdk = 28)
 public class BesideStoreAppTest {
     private static final String MULTIPROCESS_AUTHORITY = "com.ss.android.common.multiprocess.SHARE_PROVIDER_AUTHORITY1233";
-    private static final String WALLPAPER_AUTHORITY = "com.zhiliaoapp.musically.wallpapercaller";
-    private static final String WALLPAPER_PERMISSION = "com.zhiliaoapp.musically.permission.wallpaper";
+    private static final String WALLPAPER_AUTHORITY = "com.ss.android.ugc.trill.wallpapercaller";
+    private static final String WALLPAPER_PERMISSION = "com.ss.android.ugc.trill.permission.wallpaper";
 
     private Context context;
     private String ownPackage;
@@ -139,8 +139,8 @@ public class BesideStoreAppTest {
     /** Where TikTok checks for its own package, a renamed copy's own name stands in for the store one. */
     @Test public void aRenamedCopyIsItsOwnPackageWhereTikTokNamesTheStoreOne() {
         assertEquals(ownPackage, BesideStoreApp.ownPackage(BesideStoreApp.STORE_PACKAGE));
-        // Only the store package is swapped: TikTok Asia's and any other name stay as loaded.
-        assertEquals("com.ss.android.ugc.trill", BesideStoreApp.ownPackage("com.ss.android.ugc.trill"));
+        // Only the store package is swapped: the global package and any other name stay as loaded.
+        assertEquals("com.zhiliaoapp.musically", BesideStoreApp.ownPackage("com.zhiliaoapp.musically"));
         assertNull(BesideStoreApp.ownPackage(null));
     }
 
@@ -161,8 +161,8 @@ public class BesideStoreAppTest {
                 BesideStoreApp.holdsOwnPackage("PACKAGE:" + ownPackage.toUpperCase(java.util.Locale.ROOT), store, true));
         assertFalse("case kept as TikTok asked",
                 BesideStoreApp.holdsOwnPackage("PACKAGE:" + ownPackage.toUpperCase(java.util.Locale.ROOT), store, false));
-        // TikTok Asia's check rides the same call: only a copy's own name is added to it.
-        assertFalse(BesideStoreApp.holdsOwnPackage("package:" + ownPackage, "com.ss.android.ugc.trill", false));
+        // The global package's check rides the same call: only a copy's own name is added to it.
+        assertFalse(BesideStoreApp.holdsOwnPackage("package:" + ownPackage, "com.zhiliaoapp.musically", false));
         assertThrows(NullPointerException.class, () -> BesideStoreApp.holdsOwnPackage(null, store, false));
     }
 
@@ -209,7 +209,7 @@ public class BesideStoreAppTest {
         assertEquals("a permission Clone app renamed in place",
                 ownPackage + ".permission.wallpaper", BesideStoreApp.declared(WALLPAPER_PERMISSION, ownPackage, names));
         assertEquals("a name the manifest doesn't hold either way",
-                "com.zhiliaoapp.musically.fileprovider", BesideStoreApp.declared("com.zhiliaoapp.musically.fileprovider", ownPackage, names));
+                "com.ss.android.ugc.trill.fileprovider", BesideStoreApp.declared("com.ss.android.ugc.trill.fileprovider", ownPackage, names));
         assertEquals("the store package itself isn't an authority",
                 BesideStoreApp.STORE_PACKAGE, BesideStoreApp.declared(BesideStoreApp.STORE_PACKAGE, ownPackage, names));
     }
@@ -227,8 +227,8 @@ public class BesideStoreAppTest {
         assertEquals(ownPackage + "_" + MULTIPROCESS_AUTHORITY, BesideStoreApp.declared(MULTIPROCESS_AUTHORITY));
         assertEquals(ownPackage + ".wallpapercaller", BesideStoreApp.declared(WALLPAPER_AUTHORITY));
         assertEquals(ownPackage + ".permission.wallpaper", BesideStoreApp.declared(WALLPAPER_PERMISSION));
-        assertEquals("a name the manifest doesn't declare", "com.zhiliaoapp.musically.fileprovider",
-                BesideStoreApp.declared("com.zhiliaoapp.musically.fileprovider"));
+        assertEquals("a name the manifest doesn't declare", "com.ss.android.ugc.trill.fileprovider",
+                BesideStoreApp.declared("com.ss.android.ugc.trill.fileprovider"));
         assertNull(BesideStoreApp.declared(null));
 
         // Read once: a manifest that changes under a running process isn't a thing, and the

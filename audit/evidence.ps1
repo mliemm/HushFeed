@@ -302,7 +302,7 @@ function Get-DeviceNativeBuildProblem($Build, [string]$ApkHash, $App) {
 # The audit profile: the catalog and results name, the probe build (tools/verification-probe/profile.ps1)
 # that loads inside TikTok and the routes the runner drives. Any other package can't be audited.
 function Get-AuditPackageProfile([string]$Package) {
-    if ($Package -cne 'com.zhiliaoapp.musically') { return $null }
+    if ($Package -cne 'com.ss.android.ugc.trill') { return $null }
     return [pscustomobject]@{
         Package = $Package; Label = 'TikTok'; Catalog = 'audit/catalog.json'; ResultsPrefix = 'tiktok'
         Scheme = 'snssdk1233'; Tabs = @{ feed = '^Home'; friends = '^Friends'; inbox = '^Inbox'; profile = '^Profile' }

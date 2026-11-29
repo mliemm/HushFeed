@@ -526,7 +526,7 @@ class PictureInPictureAnchorsTest {
         return found
     }
 
-    private fun manifest(entries: String, packageName: String = "com.zhiliaoapp.musically"): Document {
+    private fun manifest(entries: String, packageName: String = "com.ss.android.ugc.trill"): Document {
         val xml = """
             <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="$packageName">
                 <application>

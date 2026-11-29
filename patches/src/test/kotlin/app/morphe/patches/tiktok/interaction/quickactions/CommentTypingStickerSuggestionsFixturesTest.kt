@@ -31,7 +31,7 @@ class CommentTypingStickerSuggestionsFixturesTest {
 
             // The view keeps its real name, typing_sticker_recommend_view, on every build; its
             // number moves (0x7f0a9680 on 47.0.3, 0x7f0a9780 on 47.1.3).
-            val viewId = ResourceIds.read(apk)["com.zhiliaoapp.musically"]?.get(TYPING_STICKER_RECOMMEND_VIEW)?.singleOrNull()
+            val viewId = ResourceIds.read(apk)["com.ss.android.ugc.trill"]?.get(TYPING_STICKER_RECOMMEND_VIEW)?.singleOrNull()
                 ?: error("${apk.name} has no single id named $TYPING_STICKER_RECOMMEND_VIEW")
             val viewBindings = component.methods.sumOf { method ->
                 method.implementation?.instructions?.count { instruction ->

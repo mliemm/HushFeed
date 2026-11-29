@@ -79,7 +79,7 @@ param(
     [string]$Bundle,
     [switch]$Validate,
     # The package whose catalog -Validate checks. A run reads it from -Apk.
-    [ValidateSet('com.zhiliaoapp.musically')][string]$CatalogPackage = 'com.zhiliaoapp.musically'
+    [ValidateSet('com.ss.android.ugc.trill')][string]$CatalogPackage = 'com.ss.android.ugc.trill'
 )
 
 $ErrorActionPreference = 'Stop'

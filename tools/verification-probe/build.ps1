@@ -30,9 +30,9 @@
     $phone = $env:HUSHFEED_DEVICE_SERIAL
     adb -s $phone shell am instrument app.hushfeed.verification/.Probe
     adb -s $phone shell am broadcast -a app.hushfeed.verification.PROBE `
-        -p com.zhiliaoapp.musically -e action dump
+        -p com.ss.android.ugc.trill -e action dump
     adb -s $phone shell am broadcast -a app.hushfeed.verification.PROBE `
-        -p com.zhiliaoapp.musically -e action set -e key auto_advance -e value true
+        -p com.ss.android.ugc.trill -e action set -e key auto_advance -e value true
     adb -s $phone logcat -d | Select-String HushfeedProbe
 #>
 [CmdletBinding()]

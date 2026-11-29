@@ -39,7 +39,7 @@ internal const val GET_PACKAGE_NAME = "Landroid/content/Context;->getPackageName
 internal const val PACKAGE_KEY = "package"
 
 /** The package the store app installs as, named outright where TikTok's code means itself. */
-internal const val STORE_PACKAGE = "com.zhiliaoapp.musically"
+internal const val STORE_PACKAGE = "com.ss.android.ugc.trill"
 
 /** TikTok Asia's package, which every check for TikTok's own package names beside the store one. */
 internal const val ASIA_PACKAGE = "com.ss.android.ugc.trill"

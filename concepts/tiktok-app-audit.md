@@ -6,7 +6,7 @@ Reviewed on 2026-10-09 against Hushfeed 0.70.0 source. The supported target in t
 
 | Build | Verified identity |
 | --- | --- |
-| Clean factory app | Package com.zhiliaoapp.musically, version 38.3.3, code 2023803030, min SDK 21, target SDK 34, 429,047,484 bytes |
+| Clean factory app | Package com.ss.android.ugc.trill, version 38.3.3, code 2023803030, min SDK 21, target SDK 34, 429,047,484 bytes |
 | Factory APK digest | SHA-256 AB8D9394D87CA046BDA8F49031791CFAF75588A0830B5D54766E1BCF8CCDD6BC |
 | APK signer | SHA-256 9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba, matching the signer recorded for the supported target |
 | Supported Hushfeed target | Global TikTok 47.1.4, version code 2024701040 |
@@ -60,7 +60,7 @@ Content preferences exposed Filter keywords, Restricted Mode, STEM feed, Manage 
 
 ## Original 47.1.4 manifest and resource review
 
-This static pass covers the original declared-target TikTok 47.1.4 APK, package `com.zhiliaoapp.musically`, version code `2024701040`, min SDK 23 and target SDK 36. Its SHA-256 is `4226ed5d3031b68208c29f62d80ac421b281fc74201bc4163d98e442d0991a40`. Offline `apksigner` verification passed v1, v2 and v3 with one APK signer. The signer certificate SHA-256 is `9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba`, matching the declared target certificate. The source stamp is separate from the APK signer.
+This static pass covers the original declared-target TikTok 47.1.4 APK, package `com.ss.android.ugc.trill`, version code `2024701040`, min SDK 23 and target SDK 36. Its SHA-256 is `4226ed5d3031b68208c29f62d80ac421b281fc74201bc4163d98e442d0991a40`. Offline `apksigner` verification passed v1, v2 and v3 with one APK signer. The signer certificate SHA-256 is `9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba`, matching the declared target certificate. The source stamp is separate from the APK signer.
 
 The signer receipt contains 150 warning lines. There are 146 warnings about protection of `META-INF` JAR entries, including licenses, library version metadata and service descriptors. Four lines concern Java native access in the verification tool. Scheme verification succeeded despite those warnings. It doesn't establish that the artifact is warning-free or generally safe.
 

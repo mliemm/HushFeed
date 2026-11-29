@@ -46,7 +46,7 @@ class FeedTextFixturesTest {
             val (controller, builder, ids) = expected.getValue(version)
             assertEquals(controller, native.controller.type)
             assertEquals(builder, native.builder.type)
-            val resources = ResourceIds.read(apk).getValue("com.zhiliaoapp.musically")
+            val resources = ResourceIds.read(apk).getValue("com.ss.android.ugc.trill")
             assertEquals(listOf(ids.first), resources.getValue("desc"))
             assertEquals(listOf(ids.second), resources.getValue("title"))
             assertEquals(POST_TIME_IDS.toList(), resources.getValue("tv_post_time"))

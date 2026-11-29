@@ -51,7 +51,7 @@ import app.morphe.extension.shared.settings.Setting;
 @SuppressWarnings("unused")
 public final class BesideStoreApp {
     /** The package the store app installs as, the one TikTok's servers register devices under. */
-    static final String STORE_PACKAGE = "com.zhiliaoapp.musically";
+    static final String STORE_PACKAGE = "com.ss.android.ugc.trill";
     /** The header field TikTok's servers read the app's identity from. */
     static final String PACKAGE_KEY = "package";
 

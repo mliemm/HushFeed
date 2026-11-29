@@ -349,7 +349,7 @@ public class LogBufferManagerExportTest {
         // and the main thread is the one that held the app.
         StringBuilder dump = new StringBuilder()
                 .append("----- pid 12345 at 2026-11-19 10:20:30.123456789-0500 -----\n")
-                .append("Cmd line: com.zhiliaoapp.musically\n")
+                .append("Cmd line: com.ss.android.ugc.trill\n")
                 .append("ABI: 'arm64'\n")
                 .append("DALVIK THREADS (3):\n")
                 .append("\"Signal Catcher\" daemon prio=10 tid=7 Runnable\n")
@@ -415,7 +415,7 @@ public class LogBufferManagerExportTest {
         // When ART can't dump a frozen process, Android keeps debuggerd's backtrace instead. Its
         // headers say sysTid= and never tid=, so the main thread is the one with the exit's pid.
         java.io.ByteArrayOutputStream dump = new java.io.ByteArrayOutputStream();
-        writeAscii(dump, "----- pid 4321 at 2026-11-19 10:20:30 -----\nCmd line: com.zhiliaoapp.musically\n\n"
+        writeAscii(dump, "----- pid 4321 at 2026-11-19 10:20:30 -----\nCmd line: com.ss.android.ugc.trill\n\n"
                 + "\"Signal Catcher\" sysTid=4330\n"
                 + "    #00 pc 00000000000a1b2c  /apex/com.android.runtime/lib64/bionic/libc.so (__rt_sigtimedwait+8) (BuildId: 0f1e)\n"
                 + "    #01 pc 0000000000001234  /data/app/x/lib/arm64/libbroken.so (bad_");
@@ -425,7 +425,7 @@ public class LogBufferManagerExportTest {
         writeAscii(dump, ")\n\n\"zhiliaoapp.mus\" sysTid=4321\n"
                 + "    #00 pc 000000000009c5b8  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+8) (BuildId: 3e8a)\n"
                 + "    #01 pc 0000000000012345  /system/lib64/libutils.so (android::Looper::pollOnce(int, int*, int*, void**)+256) (BuildId: abcd)\n"
-                + "    #02 pc 0000000000054321  /data/app/~~a1==/com.zhiliaoapp.musically-b2==/lib/arm64/libtiktok.so (BuildId: 77)\n"
+                + "    #02 pc 0000000000054321  /data/app/~~a1==/com.ss.android.ugc.trill-b2==/lib/arm64/libtiktok.so (BuildId: 77)\n"
                 + "    #03 pc 00000000002a0000  /memfd:jit-cache (deleted) (offset 0x2000000) (art_jni_trampoline+112)\n");
         for (int frame = 4; frame < 45; frame++) {
             writeAscii(dump, "    #" + frame + " pc 00000000000000ff  /system/lib64/libart.so (art::Frame" + frame + "()+4)\n");

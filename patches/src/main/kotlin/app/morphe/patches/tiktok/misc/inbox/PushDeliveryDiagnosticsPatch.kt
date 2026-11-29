@@ -38,7 +38,7 @@ internal const val NATIVE_MESSAGE = "Lcom/ss/android/ugc/awemepushlib/di/ies/Mes
 internal val PUSH_NATIVE_METHODS = setOf(PUSH_SETUP_BODY, TOKEN_REQUEST, TOKEN_FORWARD, TOKEN_RESULT, TOKEN_UPLOAD, FCM_RECEIVE, NATIVE_MESSAGE)
 
 internal fun supportsNativePushProfile(packageName: String?, version: String?) =
-    packageName == "com.zhiliaoapp.musically" && version == "48.0.2"
+    packageName == "com.ss.android.ugc.trill" && version == "48.0.2"
 
 internal data class PushObservation(val index: Int, val event: String, val atLabel: Boolean = true)
 internal fun Method.pushDescriptor() = "$definingClass->$name(${parameterTypes.joinToString("")})$returnType"

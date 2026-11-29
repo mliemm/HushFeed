@@ -28,7 +28,7 @@ Most switches start off, so a freshly patched TikTok looks and works the way it 
 **[Add Hushfeed to Morphe](https://morphe.software/add-source?github=SysAdminDoc%2Fhushfeed)** | [Download the latest bundle](https://github.com/SysAdminDoc/hushfeed/releases/latest) | [Browse the 151 source patches](#patches)
 
 > [!IMPORTANT]
-> Hushfeed targets the global TikTok package, `com.zhiliaoapp.musically`, version [47.9.3](https://www.apkmirror.com/apk/tiktok-pte-ltd/tik-tok-including-musical-ly/tiktok-47-9-3-release/). Patch that exact build, as the bundle or the APK ([step 1](#install) says which). See [Supported target](#supported-target) for the build details.
+> Hushfeed targets the global TikTok package, `com.ss.android.ugc.trill`, version [47.9.3](https://www.apkmirror.com/apk/tiktok-pte-ltd/tik-tok-including-musical-ly/tiktok-47-9-3-release/). Patch that exact build, as the bundle or the APK ([step 1](#install) says which). See [Supported target](#supported-target) for the build details.
 
 Hushfeed v0.85.0 contains 156 patches for TikTok 47.9.3. New in this one: Deleted favorites keep their cover and creator, chats stop jumping to the bottom, and TikTok Lite gets SIM spoof and Ghost mode. It needs Morphe Manager 2.7.0 or newer. It needs Morphe Manager 2.7.0 or newer.
 
@@ -346,7 +346,7 @@ A few patches change TikTok with no switch in front of them, and Pause can't rea
 
 If TikTok crashes within a minute of starting three times in a row, Hushfeed pauses itself on the next start, and the top of Hushfeed settings offers **Turn Hushfeed back on**. TikTok may clear most of what it has saved after those crashes, so you might see its interest picker again, but your Hushfeed settings survive.
 
-If you can't reach the settings at all, create an empty file named `hushfeed-safe-mode` in `Android/data/com.zhiliaoapp.musically/files/`. From a computer with adb that's `adb shell touch /sdcard/Android/data/com.zhiliaoapp.musically/files/hushfeed-safe-mode`. Hushfeed stays paused while the file is there, and Turn Hushfeed back on deletes it.
+If you can't reach the settings at all, create an empty file named `hushfeed-safe-mode` in `Android/data/com.ss.android.ugc.trill/files/`. From a computer with adb that's `adb shell touch /sdcard/Android/data/com.ss.android.ugc.trill/files/hushfeed-safe-mode`. Hushfeed stays paused while the file is there, and Turn Hushfeed back on deletes it.
 
 ### A save didn't finish
 
@@ -380,7 +380,7 @@ Hushfeed includes the eight Kveld TikTok optimizers it didn't already have, and 
 
 ## Supported target
 
-- App: TikTok, the global package `com.zhiliaoapp.musically`
+- App: TikTok, the global package `com.ss.android.ugc.trill`
 - Version: [47.9.3](https://www.apkmirror.com/apk/tiktok-pte-ltd/tik-tok-including-musical-ly/tiktok-47-9-3-release/), on APKMirror since 2026-11-20.
 - Build: version code 2024709030, arm64-v8a and armeabi-v7a, nodpi, minSdk 23
 - SHA-256 of the APK every patch was verified against: `7321ae3537572004956e2308c7eb5b1d82e6eb536c2c2fac432f3d8a1801ff70` (47.9.3)

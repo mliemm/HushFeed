@@ -105,9 +105,9 @@ public class BuildDetailsTest {
         assertUnknown(record.replace("#121212", "#ff121212"));
         assertUnknown(record.replace("language_packs=stripped", "language_packs=not_selected"));
         assertUnknown(record.replace("source_end=A1234567890123456789B", "source_end=B1234567890123456789B"));
-        assertUnknown(record.replace("target_version_code=2024800020", "target_version_code=2147483647"));
-        assertUnknown(record.replace("target_package=com.zhiliaoapp.musically", "target_package=unknown"));
-        assertUnknown(record.replace("version_code_override=2147483647", "version_code_override=2024800020"));
+        assertUnknown(record.replace("target_version_code=480002", "target_version_code=2147483647"));
+        assertUnknown(record.replace("target_package=com.ss.android.ugc.trill", "target_package=unknown"));
+        assertUnknown(record.replace("version_code_override=2147483647", "version_code_override=480002"));
     }
 
     @Test public void unverifiedSelectionsAndUntickedChoicesRemainDifferent() throws Exception {
@@ -147,19 +147,19 @@ public class BuildDetailsTest {
         }
         for (String line : targets.split("\\R")) {
             String[] target = line.split("[/=]");
-            String report = BuildDetails.report(record.replace("com.zhiliaoapp.musically", target[0])
-                    .replace("48.0.2", target[1]).replace("2024800020", target[2]));
+            String report = BuildDetails.report(record.replace("com.ss.android.ugc.trill", target[0])
+                    .replace("48.0.2", target[1]).replace("480002", target[2]));
             assertTrue(report, report.contains("build_metadata: available\n"));
             assertTrue(report.contains("patch_time.native_locales_retained: " + locales + "\n"));
             assertTrue(report.contains("target_package: " + target[0] + "\n"));
             assertTrue(report.contains("target_version: " + target[1] + "\n"));
         }
         // A build the bundle no longer declares is no target of this one, for either app.
-        assertUnknown(record.replace("48.0.2", "47.4.3").replace("2024800020", "2024704030"));
-        assertUnknown(record.replace("48.0.2", "47.1.4").replace("2024800020", "2024701040"));
+        assertUnknown(record.replace("48.0.2", "47.4.3").replace("480002", "2024704030"));
+        assertUnknown(record.replace("48.0.2", "47.1.4").replace("480002", "2024701040"));
         // Another package with TikTok's version and code is not declared, TikTok Lite's included.
-        assertUnknown(record.replace("com.zhiliaoapp.musically", "com.example.other"));
-        assertUnknown(record.replace("com.zhiliaoapp.musically", "com.zhiliaoapp.musically.go"));
+        assertUnknown(record.replace("com.ss.android.ugc.trill", "com.example.other"));
+        assertUnknown(record.replace("com.ss.android.ugc.trill", "com.zhiliaoapp.musically.go"));
     }
 
     @Test public void registeredSwitchesStayUnknownUntilReportedAndKeepOnlyCleanSortedNames() throws Exception {

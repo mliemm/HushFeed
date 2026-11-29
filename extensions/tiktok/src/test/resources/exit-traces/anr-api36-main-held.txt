@@ -1,4 +1,4 @@
-Subject: Input dispatching timed out (19e1bdf com.zhiliaoapp.musically/com.ss.android.ugc.aweme.splash.SplashActivity is not responding. Waited 5014ms for MotionEvent(deviceId=-1, eventTime=777711000000, source=TOUCHSCREEN, displayId=0, action=DOWN, actionButton=0x00000000, flags=0x00000000, metaState=0x00000000, buttonState=0x00000000, classification=NONE, edgeFlags=0x00000000, xPrecision=1.0, yPrecision=1.0, xCursorPosition=nan, yCursorPosition=nan, pointers=[0: (360.0, 760.0)]), policyFlags=0x6b000000).
+Subject: Input dispatching timed out (19e1bdf com.ss.android.ugc.trill/com.ss.android.ugc.aweme.splash.SplashActivity is not responding. Waited 5014ms for MotionEvent(deviceId=-1, eventTime=777711000000, source=TOUCHSCREEN, displayId=0, action=DOWN, actionButton=0x00000000, flags=0x00000000, metaState=0x00000000, buttonState=0x00000000, classification=NONE, edgeFlags=0x00000000, xPrecision=1.0, yPrecision=1.0, xCursorPosition=nan, yCursorPosition=nan, pointers=[0: (360.0, 760.0)]), policyFlags=0x6b000000).
 RssHwmKb: 1358288
 RssKb: 1339296
 RssAnonKb: 537136
@@ -19,7 +19,7 @@ context hwbinder
   buffer 473070: 90 size 8:0:0 delivered
 
 ----- pid 10057 at 2026-11-19 23:48:20.529319891-0500 -----
-Cmd line: com.zhiliaoapp.musically
+Cmd line: com.ss.android.ugc.trill
 Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys'
 ABI: 'x86_64'
 Build type: optimized

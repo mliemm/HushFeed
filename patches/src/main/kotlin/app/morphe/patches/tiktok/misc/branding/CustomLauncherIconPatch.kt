@@ -576,7 +576,7 @@ internal fun launcherIconReferences(manifest: Document): Set<String> {
         .filterTo(linkedSetOf()) { it.isNotEmpty() }
 }
 
-/** `@drawable/c27` or `@com.zhiliaoapp.musically:mipmap/c` as type and name, or null for anything else. */
+/** `@drawable/c27` or `@com.ss.android.ugc.trill:mipmap/c` as type and name, or null for anything else. */
 internal fun appResource(reference: String): Pair<String, String>? {
     val match = Regex("""@(?:([\w.]+):)?(\w+)/([\w.]+)""").matchEntire(reference.trim()) ?: return null
     if (match.groupValues[1] == "android") return null

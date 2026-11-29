@@ -176,8 +176,8 @@ public class PlayerLayersTest {
     }
 
     @Test public void aLayerNameIsReadOnlyFromSurfaceControlsOwnShape() {
-        assertEquals("91fe2b6 SurfaceView[com.zhiliaoapp.musically/MainActivity]@0",
-                PlayerLayers.layerName("Surface(name=91fe2b6 SurfaceView[com.zhiliaoapp.musically/MainActivity]@0)/@0x5c1d3"));
+        assertEquals("91fe2b6 SurfaceView[com.ss.android.ugc.trill/MainActivity]@0",
+                PlayerLayers.layerName("Surface(name=91fe2b6 SurfaceView[com.ss.android.ugc.trill/MainActivity]@0)/@0x5c1d3"));
         assertNull(PlayerLayers.layerName("Surface(name=)/@0x1"));
         assertNull(PlayerLayers.layerName("something else"));
         assertNull(PlayerLayers.layerName(null));
