@@ -195,8 +195,8 @@ def github_notes(args) -> None:
                  "release too.")
     parts.append("How to update\n\n"
                  f"1. Update Morphe Manager to {manager_floor()} or newer, then refresh the Hushfeed source.\n"
-                 f"2. Patch TikTok {spoken(targets)} from APKMirror. Keep the manager's existing signing key so your "
-                 "login and settings carry over.")
+                 f"2. Patch TikTok {spoken(targets)}, the build Google Play serves. Keep the manager's existing "
+                 "signing key so your login and settings carry over.")
     parts.append("The `.mpp` download is a patch bundle, not a TikTok APK. "
                  "[Installation instructions](https://github.com/SysAdminDoc/hushfeed#install).")
     notes = undash("\n\n".join(parts) + "\n")
@@ -383,9 +383,10 @@ def fold_next_release(text: str, targets: list[str], builds: dict[str, dict[str,
     current = supported[0]
     upcoming = list(NEXT_RELEASE.finditer(text))
     if len(upcoming) != len(announced):
-        warn("README.md has a '- Next release:' line that doesn't read 'TikTok X.Y.Z, [on APKMirror](url) since "
-             "YYYY-MM-DD.', optionally with ' (version code ...), SHA-256 `...`' before the period")
-        return text
+        fail("README.md has a '- Next release:' line that doesn't read 'TikTok X.Y.Z, [on APKMirror](url) since "
+             "YYYY-MM-DD.', optionally with ' (version code ...), SHA-256 `...`' before the period, so the install "
+             "steps can't be moved onto the new build and the release would ship them on the old one. Write the "
+             "line in that form, or move the install steps by hand and drop the line.")
     if not upcoming:
         if [current["version"]] != targets:
             warn(f"README.md installs TikTok {current['version']} and has no '- Next release:' line for TikTok "
