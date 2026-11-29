@@ -272,7 +272,7 @@ internal fun renamedPathsRefusal(collisions: Int, patch: String = "AMOLED dark t
         "its resource files into new folders, and $collisions of their paths clash with the " +
         "names the resource rebuild gives other files. The rebuild would drop files and " +
         "TikTok would crash at launch. Nothing was changed. Patch the .apkm in Morphe Manager, " +
-        "which keeps TikTok's own paths, or patch the full APK from APKMirror."
+        "which keeps TikTok's own paths."
 
 /**
  * The decoded package directories: the one holding [packageRoot] and its siblings that have a

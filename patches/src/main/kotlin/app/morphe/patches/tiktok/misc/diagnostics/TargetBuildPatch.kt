@@ -25,8 +25,8 @@ internal val TARGET_BUILD_ANCHORS = listOf(
     "LX/01S0;->LIZJ()Lcom/ss/android/ugc/aweme/ILoginService;",
 )
 
-/** The APKMirror files that carry the supported compile, as the refusal names them. */
-internal const val TARGET_BUILD_FILES = "the bundle (.apkm) or the APK marked arm64-v8a + armeabi-v7a"
+/** The files that carry the supported compile, as the refusal names them. */
+internal const val TARGET_BUILD_FILES = "the bundle (.apkm) of the build Google Play serves"
 
 /**
  * The anchors for one app. TikTok Lite (#48) is compiled apart from TikTok, so TikTok's names
@@ -56,7 +56,7 @@ internal fun checkTargetBuild(version: String?, anchors: List<String>, lookup: (
     val release = version?.let { " $it" }.orEmpty()
     throw PatchException(
         "This TikTok$release file is a different build from the one Hushfeed was made for, and its patches " +
-            "would land in the wrong places. APKMirror can list more than one file per release. " +
+            "would land in the wrong places. TikTok publishes more than one build per release. " +
             "Patch $TARGET_BUILD_FILES instead."
     )
 }

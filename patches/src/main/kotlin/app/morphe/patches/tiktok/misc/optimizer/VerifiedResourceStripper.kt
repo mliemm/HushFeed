@@ -285,7 +285,7 @@ private fun keepsEveryLanguage(raw: String?) = requestedLanguages(raw).all { it 
 internal const val UNREVIEWED_BUILD_HINT =
     " Nothing was removed. This patch only empties files it has checked byte for byte against a " +
         "known TikTok APK, and this one carries a different set. A split bundle (an .apkm file) " +
-        "can do this. Untick the patch, or patch the full APK from APKMirror instead."
+        "can do this. Untick the patch, or patch the build's own APK instead."
 
 private fun File.resolveChecked(relativePath: String, patchName: String): File {
     val normalized = relativePath.replace('\\', '/')

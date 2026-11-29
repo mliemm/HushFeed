@@ -304,7 +304,7 @@ internal fun renamedIconPathsRefusal(collisions: Int) =
     "Custom launcher icon: this TikTok APK was merged from a split bundle in a way that moved " +
         "its resource files into new folders, and $collisions of their paths clash with the " +
         "names the resource rebuild gives other files. Nothing was changed. Patch the .apkm in " +
-        "Morphe Manager, which keeps TikTok's own paths, or patch the full APK from APKMirror."
+        "Morphe Manager, which keeps TikTok's own paths."
 
 /** The chosen style, or a refusal that names the ones there are. */
 internal fun iconStyle(raw: String?): IconStyle {
