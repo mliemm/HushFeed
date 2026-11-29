@@ -34,7 +34,7 @@ import org.robolectric.annotation.Config;
 
 /**
  * Stop on-device AI profiling's switch. Pitaya starts during launch, so the answer is read from
- * the saved file before the settings context exists; it starts off and a paused build answers off.
+ * the saved file before the settings context exists; it starts on and a paused build answers off.
  */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28)
@@ -68,10 +68,13 @@ public class AiProfilingTest {
                 .edit().putBoolean(key, value).commit();
     }
 
-    @Test public void theSwitchStartsOffAndOnlyItStopsTheEngine() {
-        assertEquals(Boolean.FALSE, Settings.STOP_AI_PROFILING.defaultValue);
+    @Test public void theSwitchStartsOnAndOnlyItStopsTheEngine() {
+        assertEquals(Boolean.TRUE, Settings.STOP_AI_PROFILING.defaultValue);
         assertEquals(AiProfiling.SWITCH_KEY, Settings.STOP_AI_PROFILING.key);
         assertTrue("Pitaya starts once at launch", Settings.STOP_AI_PROFILING.rebootApp);
+        assertTrue(AiProfiling.stopsEngine());
+
+        Settings.STOP_AI_PROFILING.save(false);
         assertFalse(AiProfiling.stopsEngine());
 
         Settings.STOP_AI_PROFILING.save(true);

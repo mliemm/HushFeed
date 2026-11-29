@@ -10,7 +10,7 @@ import org.junit.Test
  * Morphe Manager's simple mode picks every patch in the default selection, so that is where a
  * patch belongs unless there is a reason a reader should choose it on purpose.
  *
- * <p>A patch in the default selection has to leave TikTok as it ships until the reader turns a
+ * <p>A patch in the default selection usually leaves TikTok as it ships until the reader turns a
  * switch on, and including it can't break installing, updating, signing in or the region. The
  * switches that already started on when 0.69.0 recommended their patches (Remove feed ads, Show
  * the progress bar and a few more) keep doing so, and their README rows say "On by default". The

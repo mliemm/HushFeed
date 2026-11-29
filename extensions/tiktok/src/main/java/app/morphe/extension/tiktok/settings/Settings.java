@@ -125,7 +125,7 @@ public class Settings extends BaseSettings {
             "caption_clear_display_spot", "tiktok", false, Setting.parent(KEEP_CAPTIONS_CLEAR_DISPLAY));
     /** The Accessibility page's Captions switch and the caption controls, where TikTok leaves them off (CaptionsAvailable). */
     public static final BooleanSetting KEEP_CAPTIONS_AVAILABLE = new BooleanSetting("keep_captions_available", FALSE, true);
-    public static final BooleanSetting ALLOW_SCREEN_CAPTURE = new BooleanSetting("allow_screen_capture", FALSE, true);
+    public static final BooleanSetting ALLOW_SCREEN_CAPTURE = new BooleanSetting("allow_screen_capture", TRUE, true);
     /** Three stops below the smallest size on TikTok's own Text size slider (#476). */
     public static final BooleanSetting SMALLER_TEXT_SIZES = new BooleanSetting("smaller_text_sizes", FALSE, true);
     /**
@@ -1772,10 +1772,10 @@ public class Settings extends BaseSettings {
     // default, and read at each like, so no restart.
     public static final BooleanSetting GHOST_LOCAL_LIKES =
             new BooleanSetting("ghost_local_likes", FALSE, false, Setting.parent(GHOST_MODE));
-    public static final BooleanSetting DISABLE_ANALYTICS = new BooleanSetting("disable_analytics", FALSE);
-    // Stop on-device AI profiling, in the default selection with this off. TikTok starts the
-    // engine during launch, so a restart applies it.
-    public static final BooleanSetting STOP_AI_PROFILING = new BooleanSetting("stop_ai_profiling", FALSE, true);
+    public static final BooleanSetting DISABLE_ANALYTICS = new BooleanSetting("disable_analytics", TRUE);
+    // Stop on-device AI profiling, on by default. TikTok starts the engine during launch, so a
+    // restart applies it.
+    public static final BooleanSetting STOP_AI_PROFILING = new BooleanSetting("stop_ai_profiling", TRUE, true);
     // One switch per device-access patch, off by default: the patches are in the default selection,
     // so TikTok reads as it ships until the reader turns a block on. Each is read at the
     // intercepted call, so none needs a restart.
