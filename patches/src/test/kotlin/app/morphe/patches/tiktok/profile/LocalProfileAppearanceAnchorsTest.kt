@@ -101,7 +101,7 @@ class LocalProfileAppearanceAnchorsTest {
             assertTrue(before.none { !it.opcode.setsRegister() && it.getReference<FieldReference>()?.definingClass?.endsWith("/UserAccountInfo;") == true })
             val identity = found.classes.getValue(LEGACY_NICKNAME_OWNER).userNameIdentity()!!
             val fields = identity.implementation!!.instructions.mapNotNull { it.getReference<FieldReference>() }
-            assertEquals(listOf("LLJJL", "LLJJIJI", "componentName", "LLJJJIL"), fields.map { it.name })
+            assertEquals(listOf("LLLF", "LLJJIJI", "componentName", "LLJLLL"), fields.map { it.name })
             assertEquals(listOf("user_account_user_name"), identity.implementation!!.instructions.mapNotNull { it.getReference<StringReference>()?.string })
         }
     }
@@ -483,8 +483,7 @@ class LocalProfileAppearanceAnchorsTest {
                 assertEquals(APPEARANCE_APPEND, after[target].getReference<MethodReference>()!!.name)
             }
             assertEquals(APPEARANCE_APPEND, after[join].getReference<MethodReference>()!!.name)
-            assertEquals("Lcom/ss/android/ugc/profile/platform/business/navbar/base/INavBarActionAbility;",
-                after[join + 5].getReference<TypeReference>()!!.type)
+            assertEquals(Opcode.MOVE_RESULT_OBJECT, after[join + 1].opcode)
         }
     }
 

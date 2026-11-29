@@ -58,7 +58,7 @@ internal const val NAVBAR_RENDER = "LLIIJLIL"
 internal const val NAVBAR_ADD_NAME = "LLIIIZ"
 internal const val NAVBAR_ADD_NAME_CACHED = "LLLZIL"
 internal const val PROTOCOL_DATA = "LLJZIJLIL"
-internal const val PROTOCOL_ROOT = "LLJJJIL"
+internal const val PROTOCOL_ROOT = "LLJLIL"
 /** Where both navbar repaint callbacks keep their navbar, shared by the bridge and the site checks so a retarget moves both. */
 internal const val NAVBAR_REPAINT_OWNER = "LLJJIJIIJIL:$NAVBAR_NICKNAME_OWNER"
 internal const val NICKNAME_DATA = "Lcom/ss/android/ugc/profile/business/ur/platform/NickNameData;"
