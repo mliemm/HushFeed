@@ -146,10 +146,10 @@ class RenamedCopyAnchorsTest {
                     Opcode.MOVE_RESULT,
                     check.implementation!!.instructions.elementAt(sites.single() + 2).opcode,
                 )
-                // TikTok Asia's package is asked about the same way, so the swap leaves a pair.
+                // The global package is asked about the same way, so the swap leaves a pair.
                 assertTrue(
-                    "$version: ${check.definingClass}->${check.name} doesn't check TikTok Asia's package too",
-                    stringLoads(check, ASIA_PACKAGE).isNotEmpty(),
+                    "$version: ${check.definingClass}->${check.name} doesn't check the global package too",
+                    stringLoads(check, GLOBAL_PACKAGE).isNotEmpty(),
                 )
             }
         }
@@ -162,7 +162,7 @@ class RenamedCopyAnchorsTest {
         assertEquals("a jumbo load", listOf(1), storePackageChecks(check(
             load = ImmutableInstruction31c(Opcode.CONST_STRING_JUMBO, 0, ImmutableStringReference(STORE_PACKAGE)),
         )))
-        assertEquals("another package", emptyList<Int>(), storePackageChecks(check(string = ASIA_PACKAGE)))
+        assertEquals("another package", emptyList<Int>(), storePackageChecks(check(string = GLOBAL_PACKAGE)))
         assertEquals("the load as the text searched, not the text looked for", emptyList<Int>(), storePackageChecks(check(
             call = ImmutableInstruction35c(Opcode.INVOKE_STATIC, 3, 0, 1, 2, 0, 0, CONTAINS),
         )))

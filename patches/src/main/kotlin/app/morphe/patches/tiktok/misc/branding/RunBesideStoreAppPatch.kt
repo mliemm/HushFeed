@@ -41,8 +41,8 @@ internal const val PACKAGE_KEY = "package"
 /** The package the store app installs as, named outright where TikTok's code means itself. */
 internal const val STORE_PACKAGE = "com.ss.android.ugc.trill"
 
-/** TikTok Asia's package, which every check for TikTok's own package names beside the store one. */
-internal const val ASIA_PACKAGE = "com.ss.android.ugc.trill"
+/** The global package, which every check for TikTok's own package names beside the store one. */
+internal const val GLOBAL_PACKAGE = "com.zhiliaoapp.musically"
 
 /** The authority of TikTok's live wallpaper data provider, written into its URIs outright. */
 internal const val WALLPAPER_AUTHORITY = "com.ss.android.ugc.trill.wallpapercaller"
@@ -105,7 +105,7 @@ internal object WallpaperCallerUrisFingerprint : Fingerprint(
  * check load the same two strings and aren't counted ([storePackageChecks]).
  */
 internal object OwnPackageCheckFingerprint : Fingerprint(
-    strings = listOf(STORE_PACKAGE, ASIA_PACKAGE),
+    strings = listOf(STORE_PACKAGE, GLOBAL_PACKAGE),
     custom = { method, _ -> storePackageChecks(method).isNotEmpty() },
 )
 
