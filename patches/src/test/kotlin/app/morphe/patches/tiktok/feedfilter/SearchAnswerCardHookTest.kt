@@ -1,6 +1,7 @@
 package app.morphe.patches.tiktok.feedfilter
 
 import app.morphe.util.addInstructionsWithLabels
+import app.morphe.util.namedRegisters
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -19,8 +20,8 @@ import org.junit.Test
 /**
  * The hook in the search card holder's constructor, on a nine-register frame (two locals, then p0
  * as v2, the view p1 as v3 and the protocol p4 as v6), and the builds it refuses: one that writes
- * over either, one whose protocol sits past v15, and one with no return, loudly where the build is
- * declared and quietly otherwise.
+ * over either, one whose protocol sits past v15 (staged into a local), and one with no return,
+ * loudly where the build is declared and quietly otherwise.
  */
 class SearchAnswerCardHookTest {
     @Test
@@ -72,15 +73,23 @@ class SearchAnswerCardHookTest {
     }
 
     @Test
-    fun `a build whose protocol sits past v15 goes without the hook`() {
-        val body = """
-            return-void
-        """
-        val refused = assertThrows(PatchException::class.java) {
-            constructor(body, registers = 19).hideSearchAnswerCardAtReturns(required = true)
-        }
-        assertTrue(refused.message, refused.message!!.contains("keeps its parameters past v15"))
-        assertLeftAlone(constructor(body, registers = 19))
+    fun `a build whose protocol sits past v15 gets the hook through a local`() {
+        // 48.0.2's Play build keeps the view at v13 and the protocol at v16, past the four bits a
+        // plain invoke names; nothing is live at a return, so the protocol is copied into a local.
+        val method = constructor("return-void", registers = 19)
+        method.hideSearchAnswerCardAtReturns(required = true)
+
+        val code = method.implementation!!.instructions.toList()
+        val call = code.indices.single { code[it].opcode == Opcode.INVOKE_STATIC }
+        val registers = code[call] as FiveRegisterInstruction
+        assertEquals(2, registers.registerCount)
+        assertEquals("the view, v13", 13, registers.registerC)
+        assertTrue("the protocol is staged below v16", registers.registerD <= 15)
+        val staged = code[call - 1]
+        assertTrue("the protocol is staged with a move",
+            staged.opcode == Opcode.MOVE_OBJECT || staged.opcode == Opcode.MOVE_OBJECT_FROM16)
+        assertEquals("the protocol, p4", listOf(registers.registerD, 16), staged.namedRegisters())
+        assertEquals(Opcode.RETURN_VOID, code.last().opcode)
     }
 
     @Test

@@ -16,6 +16,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private val reviewedSplashGateInstructionCounts = setOf(
     listOf(4, 4, 30),
+    listOf(4, 4, 22),
     listOf(4, 4),
 )
 

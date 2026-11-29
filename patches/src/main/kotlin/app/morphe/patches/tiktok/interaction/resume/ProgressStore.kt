@@ -33,12 +33,8 @@ import com.android.tools.smali.dexlib2.iface.reference.TypeReference
  * completed video of any build but 46.2.3.
  */
 internal class ProgressStore(
-    /** The static Lazy the cache of positions is built behind. */
-    val cache: FieldReference,
-    /** `getValue()` on that Lazy. */
-    val cacheValue: MethodReference,
-    /** How the host calls it: `invoke-interface` for an interface, which Lazy is. */
-    val cacheValueInvoke: String,
+    /** The lines that leave the cache of positions in v0, the call and its move-result included. */
+    val cacheLoad: String,
     /** The record last stored or handed out. */
     val lastRecord: FieldReference,
     /** The aid that record belongs to. */
@@ -54,8 +50,9 @@ internal fun MethodReference.smali() =
  * The store, read off the host's `onPlayProgressChange` at the `LruCache.put` that ends it.
  *
  * <p>That put takes the cache out of the Lazy (a static of the holder, through `getValue()` and a
- * cast to `LruCache`) and stores the record it has just written into the holder's "last record"
- * static. The aid beside it is the one String static the holder's own reader writes next to the
+ * cast to `LruCache`), or out of a static getter on the holder that answers the `LruCache` itself
+ * (48.0.2's Play build has no Lazy), and stores the record it has just written into the holder's
+ * "last record" static. The aid beside it is the one String static the holder's own reader writes next to the
  * record: the reader is the holder's only static `(String)` method handing a record back, and it
  * answers from those two statics before it goes to the cache. Anything that does not line up
  * with that is refused by name.
@@ -67,7 +64,8 @@ internal fun progressStoreAt(method: Method, putIndex: Int, classOf: (String) ->
     val put = instructions.getOrNull(putIndex) as? FiveRegisterInstruction
         ?: fail("the progress cache put is not a plain invoke.")
 
-    // The cache: what the Lazy's getValue() hands back, cast to LruCache on the way.
+    // The cache: what the Lazy's getValue() hands back, cast to LruCache on the way, or what a
+    // static getter on the holder answers with.
     var at = instructions.writerOf(put.registerC, putIndex)
     val cast = instructions.getOrNull(at)
     if (cast?.opcode == Opcode.CHECK_CAST) {
@@ -81,19 +79,35 @@ internal fun progressStoreAt(method: Method, putIndex: Int, classOf: (String) ->
     val call = instructions[at - 1] as? FiveRegisterInstruction
         ?: fail("the progress cache does not come out of a plain call.")
     val cacheValue = call.getReference<MethodReference>()
-    if ((call.opcode != Opcode.INVOKE_INTERFACE && call.opcode != Opcode.INVOKE_VIRTUAL) ||
-        cacheValue == null || cacheValue.name != "getValue" ||
-        cacheValue.parameterTypes.isNotEmpty() || cacheValue.returnType != "Ljava/lang/Object;" ||
-        call.registerCount != 1
-    ) {
-        fail("the progress cache does not come out of a Lazy's getValue().")
+        ?: fail("the progress cache does not come out of a named call.")
+    val holder: String
+    val cacheLoad: String
+    if (call.opcode == Opcode.INVOKE_INTERFACE || call.opcode == Opcode.INVOKE_VIRTUAL) {
+        if (cacheValue.name != "getValue" || cacheValue.parameterTypes.isNotEmpty() ||
+            cacheValue.returnType != "Ljava/lang/Object;" || call.registerCount != 1
+        ) {
+            fail("the progress cache does not come out of a Lazy's getValue().")
+        }
+        val cache = instructions.getOrNull(instructions.writerOf(call.registerC, at - 1))
+            ?.takeIf { it.opcode == Opcode.SGET_OBJECT }
+            ?.getReference<FieldReference>()
+            ?.takeIf { it.type == cacheValue.definingClass }
+            ?: fail("the Lazy the progress cache comes out of is not read from a static.")
+        holder = cache.definingClass
+        val invoke = if (call.opcode == Opcode.INVOKE_INTERFACE) "invoke-interface" else "invoke-virtual"
+        cacheLoad = "sget-object v0, ${cache.smali()}\n" +
+            "$invoke {v0}, ${cacheValue.smali()}\n" +
+            "move-result-object v0\n" +
+            "check-cast v0, Landroid/util/LruCache;"
+    } else {
+        if (call.opcode != Opcode.INVOKE_STATIC || cacheValue.parameterTypes.isNotEmpty() ||
+            cacheValue.returnType != "Landroid/util/LruCache;" || call.registerCount != 0
+        ) {
+            fail("the progress cache does not come out of a Lazy's getValue() or a static getter.")
+        }
+        holder = cacheValue.definingClass
+        cacheLoad = "invoke-static {}, ${cacheValue.smali()}\nmove-result-object v0"
     }
-    val cache = instructions.getOrNull(instructions.writerOf(call.registerC, at - 1))
-        ?.takeIf { it.opcode == Opcode.SGET_OBJECT }
-        ?.getReference<FieldReference>()
-        ?.takeIf { it.type == cacheValue.definingClass }
-        ?: fail("the Lazy the progress cache comes out of is not read from a static.")
-    val holder = cache.definingClass
 
     // The record: what the put stores, read out of the holder's own static.
     val lastRecord = instructions.getOrNull(instructions.writerOf(put.registerE, putIndex))
@@ -124,8 +138,7 @@ internal fun progressStoreAt(method: Method, putIndex: Int, classOf: (String) ->
         fail("expected the reader on $holder to write one String static beside the record, found ${aids.size}.")
     }
 
-    val invoke = if (call.opcode == Opcode.INVOKE_INTERFACE) "invoke-interface" else "invoke-virtual"
-    return ProgressStore(cache, cacheValue, invoke, lastRecord, aids.single())
+    return ProgressStore(cacheLoad, lastRecord, aids.single())
 }
 
 /**

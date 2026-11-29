@@ -52,26 +52,30 @@ internal object FeedSplitContainerFingerprint : Fingerprint(
     returnType = "Landroid/view/View;",
     parameters = listOf("Lcom/bytedance/ies/uikit/base/AbsFragment;", "Landroid/view/LayoutInflater;"),
     strings = listOf("HOME_"),
-    filters = listOf(
-        methodCall(
-            opcode = Opcode.INVOKE_STATIC,
-            definingClass = SPLIT_CONTAINER_MANAGER,
-        ),
-    ),
 )
 
-internal fun Method.registersSplitContainer(): Boolean = implementation?.instructions?.any { instruction ->
-    instruction.opcode == Opcode.INVOKE_STATIC && instruction.getReference<MethodReference>()?.let {
-        it.definingClass == SPLIT_CONTAINER_MANAGER && it.parameterTypes.firstOrNull()?.toString() == "Ljava/lang/String;"
-    } == true
-} == true
+/**
+ * Whether [call] registers the feed's split container: the manager itself, or a facade on it whose
+ * body hands the call over (48.0.2's Play build goes through `LX/04EU;->LIZ`).
+ */
+private fun registersSplitContainer(call: MethodReference, classOf: (String) -> ClassDef?): Boolean {
+    if (call.definingClass == SPLIT_CONTAINER_MANAGER) return true
+    val owner = classOf(call.definingClass) ?: return false
+    return owner.methods.any { method ->
+        method.name == call.name &&
+            method.parameterTypes.map(CharSequence::toString) == call.parameterTypes.map(CharSequence::toString) &&
+            method.implementation?.instructions?.any { instruction ->
+                instruction.getReference<MethodReference>()?.definingClass == SPLIT_CONTAINER_MANAGER
+            } == true
+    }
+}
 
 /**
  * The read of the server value the feed compares with -1 before it registers its split
  * container: `sget-wide`, then `const-wide/16 -1`, then a `cmp-long` of the two. Anything other
  * than one such read, ahead of the registration, fails the patch.
  */
-internal fun Method.splitContainerInitRead(): Int {
+internal fun Method.splitContainerInitRead(classOf: (String) -> ClassDef?): Int {
     val instructions = implementation?.instructions?.toList()
         ?: throw PatchException("Split view: $definingClass->$name has no implementation.")
     val reads = instructions.indices.filter { i ->
@@ -89,8 +93,9 @@ internal fun Method.splitContainerInitRead(): Int {
     val read = reads.singleOrNull() ?: throw PatchException(
         "Split view: the feed compares ${reads.size} server values with -1 before its split container, not one.",
     )
-    val registration = instructions.indexOfFirst {
-        it.opcode == Opcode.INVOKE_STATIC && it.getReference<MethodReference>()?.definingClass == SPLIT_CONTAINER_MANAGER
+    val registration = instructions.indexOfFirst { instruction ->
+        instruction.opcode == Opcode.INVOKE_STATIC &&
+            instruction.getReference<MethodReference>()?.let { registersSplitContainer(it, classOf) } == true
     }
     if (registration < read) throw PatchException("Split view: the feed registers no split container after it reads the server value.")
     return read
@@ -157,7 +162,7 @@ val foldableSplitViewPatch = bytecodePatch(
         val configurationChange = configurationChangeOf(FEED_ACTIVITY) { classDefByOrNull(it) }
             ?: throw PatchException("Split view: nothing between the feed activity and Activity takes configuration changes.")
         val feedContainer = FeedSplitContainerFingerprint.method
-        val serverRead = feedContainer.splitContainerInitRead()
+        val serverRead = feedContainer.splitContainerInitRead { classDefByOrNull(it) }
         listOf(LiveCheck.method to true, ContainerCheck.method to false).forEach { (method, live) ->
             check(AccessFlags.STATIC.isSet(method.accessFlags)) {
                 "Split view: ${method.name} is not static, so p0 is not its first argument."

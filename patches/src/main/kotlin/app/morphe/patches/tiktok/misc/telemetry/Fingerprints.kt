@@ -89,8 +89,8 @@ internal object AppLogOnActivityPauseFingerprint : Fingerprint(
 )
 
 internal object InitAppsFlyerClassFingerprint : Fingerprint(
+    definingClass = "Lcom/ss/android/ugc/aweme/legoImp/task/InitAppsFlyer;",
     name = "<clinit>",
-    strings = listOf("XY8Lpakui8g4kBcposRgxA"),
 )
 
 internal object InitAppsFlyerRunFingerprint : Fingerprint(

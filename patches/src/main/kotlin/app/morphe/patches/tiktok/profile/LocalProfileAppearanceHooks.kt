@@ -40,10 +40,10 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 internal const val LOCAL_APPEARANCE = "Lapp/morphe/extension/tiktok/profile/LocalProfileAppearance;"
 internal const val LEGACY_NICKNAME_OWNER = "Lcom/ss/android/ugc/profile/platform/business/header/business/info/business/userinfo/base/AccountNameInfoComponent;"
 internal const val NICKNAME_OWNER = "Lcom/ss/android/ugc/profile/business/ur/nickname/ProfileInfoNicknameProtocol;"
-internal const val NICKNAME_REPAINT = "LX/0RVb;"
+internal const val NICKNAME_REPAINT = "LX/0UrZ;"
 internal const val NAVBAR_NICKNAME_OWNER = "Lcom/ss/android/ugc/profile/business/ur/ProfileNavbarNickNameProtocol;"
-internal const val NAVBAR_NICKNAME_REPAINT = "LX/0RVY;"
-internal const val NAVBAR_ADD_NAME_REPAINT = "LX/0RVZ;"
+internal const val NAVBAR_NICKNAME_REPAINT = "LX/0UrR;"
+internal const val NAVBAR_ADD_NAME_REPAINT = "LX/0UrU;"
 /**
  * The protocol's bind override, one name in every owner here (47.9.3 `LJJLI`), and the members R8 renames
  * with it: the nickname renderers (47.9.3 `LJZ`, the navbar's without 48.0.2's trailing Add name flag), the
@@ -51,11 +51,13 @@ internal const val NAVBAR_ADD_NAME_REPAINT = "LX/0RVZ;"
  * root view fields (47.9.3 `LLJLLIL`, `LLJJL`, names 48.0.2 gives to fields of other types).
  */
 internal const val PROTOCOL_BIND = "LJJLIIIJLLLLLLLZ"
-internal const val NICKNAME_RENDER = "LLFZ"
-internal const val NAVBAR_RENDER = "LLFZ"
-internal const val NAVBAR_ADD_NAME = "LLF"
-internal const val NAVBAR_ADD_NAME_CACHED = "LLLLJI"
-internal const val PROTOCOL_DATA = "LLJL"
+/** The protocol's Add name widget getter (47.9.3 `LJLJJL`). */
+internal const val NICKNAME_ADD_NAME_GETTER = "LJLJJLL"
+internal const val NICKNAME_RENDER = "LLIIIJ"
+internal const val NAVBAR_RENDER = "LLIIJLIL"
+internal const val NAVBAR_ADD_NAME = "LLIIIZ"
+internal const val NAVBAR_ADD_NAME_CACHED = "LLLZIL"
+internal const val PROTOCOL_DATA = "LLJZIJLIL"
 internal const val PROTOCOL_ROOT = "LLJJJIL"
 /** Where both navbar repaint callbacks keep their navbar, shared by the bridge and the site checks so a retarget moves both. */
 internal const val NAVBAR_REPAINT_OWNER = "LLJJIJIIJIL:$NAVBAR_NICKNAME_OWNER"
@@ -253,7 +255,7 @@ internal fun Method.nicknameAddNameSite(): Int? {
     val code = implementation!!.instructions.toList()
     return code.indices.singleOrNull { at -> at >= 3 &&
         code[at].calls("$ADD_NAME_VIEW->setAddNameText($STRING)V") && code[at].registers() == listOf(0, 5) &&
-        code[at - 3].calls("$NICKNAME_OWNER->LJLJJL()$ADD_NAME_VIEW") &&
+        code[at - 3].calls("$NICKNAME_OWNER->$NICKNAME_ADD_NAME_GETTER()$ADD_NAME_VIEW") &&
         code[at - 3].registers() == listOf(12) && code[at - 2].opcode == Opcode.MOVE_RESULT_OBJECT &&
         code[at - 2].namedRegisters() == listOf(0) && code[at - 1].opcode == Opcode.IF_EQZ &&
         code[at - 1].namedRegisters() == listOf(0) && target(code, at - 1) == at + 1

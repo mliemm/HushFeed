@@ -1660,10 +1660,13 @@ internal fun eventBox(method: Method): EventBox? {
         } == true
     } ?: return null
     val box = (code[read] as TwoRegisterInstruction).registerA
-    val check = code.getOrNull(read + 1) ?: return null
-    if (check.opcode != Opcode.IF_EQZ || (check as OneRegisterInstruction).registerA != box) return null
+    // 48.0.2 null-checks the box straight after the read; the Play build puts a const/4 between them.
+    val check = (read + 1..minOf(read + 3, code.lastIndex)).firstOrNull { at ->
+        code[at].opcode == Opcode.IF_EQZ && (code[at] as? OneRegisterInstruction)?.registerA == box
+    } ?: return null
+    if ((read + 1 until check).any { (code[it] as? OneRegisterInstruction)?.registerA == box }) return null
     val addresses = code.runningFold(0) { at, instruction -> at + instruction.codeUnits }
-    if (addresses[read + 1] in landings(method, code, addresses)) return null
+    if ((read + 1..check).any { addresses[it] in landings(method, code, addresses) }) return null
     return EventBox(read + 1, box)
 }
 

@@ -285,7 +285,7 @@ internal fun hookAmoledThemeSwitch(): AmoledThemeSwitchSites {
 internal fun amoledThemeSwitchPatch(active: () -> Boolean) = bytecodePatch {
     dependsOn(settingsPatch, sharedExtensionPatch)
     execute {
-        for ((owner, name) in listOf("LX/02ZT;" to "LJJJ", "LX/0FNL;" to "LJJJLL")) {
+        for ((owner, name) in listOf("LX/02ZT;" to "LJJJ", "LX/0DD0;" to "LJJJLL")) {
             val theme = mutableClassDefBy(owner).methods.singleOrNull { it.name == name }
                 ?: throw PatchException("AMOLED dark theme: TikTok's theme initializer was not found")
             val instructions = theme.implementation!!.instructions

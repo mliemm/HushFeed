@@ -1472,7 +1472,6 @@ internal fun MutableMethod.hideSearchAnswerCardAtReturns(required: Boolean) {
     // p0 is the holder, then one register for each of the six object parameters.
     val view = code.registerCount - 6
     val protocol = code.registerCount - 3
-    if (protocol > 15) return skip("keeps its parameters past v15")
     if (code.instructions.any { it.writes(view) || it.writes(protocol) }) {
         return skip("writes over its view or protocol parameter")
     }
@@ -1480,11 +1479,18 @@ internal fun MutableMethod.hideSearchAnswerCardAtReturns(required: Boolean) {
         .filter { it.value.opcode == Opcode.RETURN_VOID }
         .map { it.index }
     if (returnIndices.isEmpty()) return skip("has no return to hook")
+    // The two registers are named by a plain invoke, which reaches v15 and no further. A frame
+    // that keeps them higher (48.0.2 trill holds the view at v14 and the protocol at v17) gets
+    // them copied into a local first; nothing is live at a return, so that copy is safe.
+    val call = callThroughLocals(
+        "Feed filter",
+        "invoke-static",
+        "$TAKO_AI_FILTER_CLASS_DESCRIPTOR->hideSearchAnswerCard(Landroid/view/View;Ljava/lang/Object;)V",
+        objectIn("p1"),
+        objectIn("p4"),
+    )
     returnIndices.asReversed().forEach { returnIndex ->
-        addInstructionsAtControlFlowLabel(
-            returnIndex,
-            "invoke-static {p1, p4}, $TAKO_AI_FILTER_CLASS_DESCRIPTOR->hideSearchAnswerCard(Landroid/view/View;Ljava/lang/Object;)V",
-        )
+        addInstructionsAtControlFlowLabel(returnIndex, call)
     }
 }
 
