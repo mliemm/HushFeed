@@ -38,7 +38,7 @@ import java.util.Locale;
 public class StoreIdentityTest {
     /** The digest Morphe Manager holds a picked APK to, so a bad edit to the constant is caught. */
     private static final String TIKTOK_SIGNER_SHA256 =
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba";
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27";
 
     private Context context;
     private String ownPackage;

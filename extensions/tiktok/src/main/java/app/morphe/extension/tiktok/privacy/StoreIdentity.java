@@ -63,26 +63,26 @@ public final class StoreIdentity {
     }
 
     /**
-     * TikTok's own signing certificate (CN=musical.ly) as DER, the bytes
+     * The declared build's own signing certificate (CN=Micro Cao, OU=ByteDance) as DER, the bytes
      * {@link Signature#toByteArray()} gives on a store build. Its SHA-256 is the
-     * {@code 9041803e...ab5ba} digest Morphe Manager holds a picked APK to.
+     * {@code d7811ec4...32b27} digest Morphe Manager holds a picked APK to.
      */
     static final String CERTIFICATE =
-            "MIIDhzCCAm+gAwIBAgIEMsei9zANBgkqhkiG9w0BAQsFADB0MQswCQYDVQQGEwI4NjERMA8GA1UECBMIU2hh"
-            + "bmdoYWkxETAPBgNVBAcTCFNoYW5naGFpMRgwFgYDVQQKEw9tdXNpY2FsLmx5IEluYy4xEDAOBgNVBAsTB2Fu"
-            + "ZHJvaWQxEzARBgNVBAMTCm11c2ljYWwubHkwHhcNMTUwNDI4MDQyNzE3WhcNNDAwNDIxMDQyNzE3WjB0MQsw"
-            + "CQYDVQQGEwI4NjERMA8GA1UECBMIU2hhbmdoYWkxETAPBgNVBAcTCFNoYW5naGFpMRgwFgYDVQQKEw9tdXNp"
-            + "Y2FsLmx5IEluYy4xEDAOBgNVBAsTB2FuZHJvaWQxEzARBgNVBAMTCm11c2ljYWwubHkwggEiMA0GCSqGSIb3"
-            + "DQEBAQUAA4IBDwAwggEKAoIBAQCvEuNMCwMeQebJmsO2NtQlOqdYTrya5MWSRLApebgJaSefMubj3+AaDXy2"
-            + "7UAA6JI92Q1xcaM3hk9qZMWQ2yBLqrl/AT/ox97+PKtMFrJMtpWaPP+5kFcjwKERbQAqnP1yHB56Fjg9R+J+"
-            + "1Dh/jcy6bkTVdB2ly3opX4wytSdQw+1aVvSU/z1mfKPVnJw1c79oVmdyebhNRdgMU7OpQZEau+mxXOpjar+b"
-            + "pj6ZssntevpI+i8JaB/dVZ9Hkuz1omBAAY76971BGtsNUuKlrYQkp3b1Q1g6fpJsawM3yqSu+iP5r+UsmTOh"
-            + "/G5zvJPbjU4qtFDC3pBkjdGc19CcVlK/AgMBAAGjITAfMB0GA1UdDgQWBBQi6xoMVEjV/7KBd/FF3/fs9sH+"
-            + "ITANBgkqhkiG9w0BAQsFAAOCAQEALzQnY5WC+mmWAssIZZuq9yLMEc4uKXhBMPa0alogY36uTxkQaiQzqthD"
-            + "Ph8+JsKQSJVmb59PRhw283ApwlHHBg2cVUU605A3WjS7eFWQAjhZAEbXYY4CosyRvr+aH6250iC8ksGEcjw2"
-            + "a2y//pOLsK6AL5YPhwOdG3xhO6hCgoRbl/zsrXRo3s6j2Db3VFNpGT3wTXQGxqAtC/cN/zZHbT1LV4wikpa/"
-            + "ijVwSf5+V3mTcH0pQsSZiyM1wNqWiUr71jihfYY8l/f94qh4Rfh7dwIA3y6OtyCtP0+p/Oieop5s+i/Q08Tn"
-            + "6xDztKKaUNvqO9pv83jB0UvACa9m2woW0g==";
+            "MIIDVjCCAj6gAwIBAgIETv7JajANBgkqhkiG9w0BAQUFADBtMQswCQYDVQQGEwJDTjEQMA4GA1UECBMH"
+            + "QmVpamluZzEQMA4GA1UEBxMHQmVpamluZzESMBAGA1UEChMJQnl0ZURhbmNlMRIwEAYDVQQLEwlCeXRl"
+            + "RGFuY2UxEjAQBgNVBAMTCU1pY3JvIENhbzAeFw0xMTEyMzEwODM1NTRaFw0zOTA1MTgwODM1NTRaMG0x"
+            + "CzAJBgNVBAYTAkNOMRAwDgYDVQQIEwdCZWlqaW5nMRAwDgYDVQQHEwdCZWlqaW5nMRIwEAYDVQQKEwlC"
+            + "eXRlRGFuY2UxEjAQBgNVBAsTCUJ5dGVEYW5jZTESMBAGA1UEAxMJTWljcm8gQ2FvMIIBIjANBgkqhkiG"
+            + "9w0BAQEFAAOCAQ8AMIIBCgKCAQEApG0Qi+gnv/LBrHrZhsRjuM2p8OfdwhKVr1W9Fve/q7NvoztyqOdv"
+            + "Wlm0iynLbjTDjQZViWNt0SDzk0bDezdTgwQizAyEJD/fDijT5ZcNzWQccMni4+xmrBSv01GrtZ1ohTcO"
+            + "FrZLv7KPuyNN/+JfXPtmgMhBIXcM86F3vIoot4t8htMKYetnufv9kuDI/F64NGojjd/ghSLwkcYieJky"
+            + "2d6+aRC0uQPQLl9t7Wn1wTpdF0LawhBQ37tfTqYVAo16hkLkqT4HXPjw4zpKZUrxH0+aSQXZF/C7uE5j"
+            + "oaLpC4mX+Tblv1p16m0Z0dk9JneIblnpXAuzNQU2PAXhCjidCwIDAQABMA0GCSqGSIb3DQEBBQUAA4IB"
+            + "AQCHBOU3WJB9tnhb7GXF9RrwUIc8SwpeCPkBkbkBxZlpzlN5QtvJMH+PzCOxwoGmb+RhNokFZPifsWg5"
+            + "rGn4NqnqB06wPahXgzCrULGFvWkW8ZWmcDYGCgu/Ku0GmQ5yvE3t6JWuXmlTcapK0m781EtliRvanOAt"
+            + "nnFUhZLClR4sti7UQI7sfoKM5XP/ugRYNBrvJZV7KnZAPaCRMi64RbapkD/mrtFDQBLUg/HGaOJGjOEp"
+            + "gV4YKDuqXhxCCWkbNv+oZQb/akuD8k+qdEODt1loBGxpcD0sXfOLrWkg2RIssffHjov+KDhwNZwFMRXi"
+            + "ugp6A8llai9aLYH2pvrV2yzX";
 
     @Nullable
     private static volatile Signature[] original;
