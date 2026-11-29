@@ -18,18 +18,18 @@ Keep every Unreleased bullet under a `###` group. The release cutter preserves t
 
 | Property | Current patch target |
 | --- | --- |
-| App | Global TikTok |
+| App | TikTok, the Google Play build |
 | Package | com.ss.android.ugc.trill |
 | Supported version | 48.0.2 |
-| Version code | 2024800020 |
-| APK signer SHA-256 | 9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba |
+| Version code | 480002 |
+| APK signer SHA-256 | d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27 |
 | Extension minimum Android API | 23 |
 
-Global TikTok is the target. PineDrama has its own repo, [HushPine](https://github.com/SysAdminDoc/HushPine). TikTok Lite and regional package variants aren't patch targets.
+The Google Play build is the target. It is a separately compiled build of the same package, signed with the same key as TikTok Lite, and its R8 names collide with the global build's rather than matching, so a patch is read against it and not against the global build APKMirror carries. PineDrama has its own repo, [HushPine](https://github.com/SysAdminDoc/HushPine). TikTok Lite and regional package variants aren't patch targets.
 
 The target identity is centralized in [AppCompatibilities.kt](../patches/src/main/kotlin/app/morphe/patches/shared/compat/AppCompatibilities.kt). Patch definitions normally use that compatibility object instead of copying package names, signer hashes, or version codes into each patch. The README's [Supported target](../README.md#supported-target) section is the user-facing version record, and its install steps keep naming the build the published release patches, since that's what people install. When the target moves, update AppCompatibilities.kt from the reviewed APK and add one line under Supported target in the form ``- Next release: TikTok X.Y.Z, [on APKMirror](link) since YYYY-MM-DD (version code ...), SHA-256 `...`.`` The release's index step moves the install steps onto that build and drops the line.
 
-On 2026-10-09, a clean factory APK was downloaded from [TikTok's official Android download page](https://www.tiktok.com/download). It was TikTok 38.3.3, package com.ss.android.ugc.trill, version code 2023803030, minSdk 21, targetSdk 34, and 429,047,484 bytes. Its SHA-256 was AB8D9394D87CA046BDA8F49031791CFAF75588A0830B5D54766E1BCF8CCDD6BC. apksigner verified its official signer, which matches the certificate recorded for the supported target.
+On 2026-10-09, a clean factory APK was downloaded from [TikTok's official Android download page](https://www.tiktok.com/download). It was TikTok 38.3.3, package com.ss.android.ugc.trill, version code 2023803030, minSdk 21, targetSdk 34, and 429,047,484 bytes. Its SHA-256 was AB8D9394D87CA046BDA8F49031791CFAF75588A0830B5D54766E1BCF8CCDD6BC. apksigner verified its official signer, the global build's certificate, which is not the one the declared Play build carries.
 
 That factory APK is useful for observing TikTok's unpatched onboarding and selected signed-in surfaces. It is not a patch fixture. Its version is far older than the supported build, so bytecode matches, resource IDs, and patch success on it say nothing about the supported target.
 

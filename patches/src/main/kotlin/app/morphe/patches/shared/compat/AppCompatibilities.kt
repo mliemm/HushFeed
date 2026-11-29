@@ -16,10 +16,10 @@ internal object AppCompatibilities {
     private const val TIKTOK_COLOR = 0xFE2C55
 
     /**
-     * SHA-256 of TikTok's signing certificate (CN=musical.ly): the "certificate SHA-256 digest"
-     * that `apksigner verify --print-certs` prints for every retained vendor build. Morphe Manager
-     * holds an APK picked from storage to it and warns before patching one another key signed,
-     * which is the only check a user gets against a repackaged "TikTok mod".
+     * SHA-256 of the declared build's signing certificate (CN=Micro Cao, OU=ByteDance): the
+     * "certificate SHA-256 digest" that `apksigner verify --print-certs` prints for it. Morphe
+     * Manager holds an APK picked from storage to it and warns before patching one another key
+     * signed, which is the only check a user gets against a repackaged "TikTok mod".
      */
     const val TIKTOK_SIGNER_SHA256 = "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
 
