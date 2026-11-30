@@ -137,10 +137,13 @@ public final class LiveMicTest {
                 if (headset != null) {
                     record.setPreferredDevice(headset);
                 }
-                // The route can still move after the start, so the label follows it.
-                record.addOnRoutingChangedListener(
-                        (android.media.AudioRouting.OnRoutingChangedListener) routing -> showDevice(routing.getRoutedDevice()),
-                        new Handler(Looper.getMainLooper()));
+                // The route can still move after the start, so the label follows it. The listener
+                // and AudioRouting are API 24, so API 23 keeps the label the start gave it.
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                    record.addOnRoutingChangedListener(
+                            (android.media.AudioRouting.OnRoutingChangedListener) routing -> showDevice(routing.getRoutedDevice()),
+                            new Handler(Looper.getMainLooper()));
+                }
                 record.startRecording();
                 track.play();
                 showDevice(record.getRoutedDevice());

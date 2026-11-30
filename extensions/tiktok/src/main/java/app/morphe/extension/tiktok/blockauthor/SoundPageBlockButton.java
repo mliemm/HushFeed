@@ -432,9 +432,21 @@ public final class SoundPageBlockButton {
         }
         GradientDrawable pill = new GradientDrawable();
         pill.setCornerRadius(save.getHeight() / 2f);
-        boolean lightText = Color.luminance(textColor) > 0.5f;
+        boolean lightText = luminance(textColor) > 0.5f;
         pill.setColor(lightText ? 0x29FFFFFF : 0x14000000);
         return pill;
+    }
+
+    /** Color.luminance, which is API 24, so the pill keeps its contrast on API 23. */
+    private static float luminance(int color) {
+        return 0.2126f * linear(Color.red(color))
+                + 0.7152f * linear(Color.green(color))
+                + 0.0722f * linear(Color.blue(color));
+    }
+
+    private static float linear(int channel) {
+        float value = channel / 255f;
+        return value <= 0.03928f ? value / 12.92f : (float) Math.pow((value + 0.055f) / 1.055f, 2.4f);
     }
 
     private static void firstTexts(View view, String[] into) {
