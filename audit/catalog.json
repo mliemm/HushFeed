@@ -3842,7 +3842,7 @@
      },
      {
       "probe": "report",
-      "expect": "target_version: 47\\.7\\.3"
+      "expect": "target_version: 48\\.0\\.2"
      }
     ],
     "auto": true
@@ -5070,7 +5070,7 @@
       "extras": {
        "op": "stop"
       },
-      "expect": "\\\"target\\\": \\\"TikTok 47\\.7\\.3\\\"[\\s\\S]*\\\"gate_count\\\": [1-9]"
+      "expect": "\\\"target\\\": \\\"TikTok 48\\.0\\.2\\\"[\\s\\S]*\\\"gate_count\\\": [1-9]"
      }
     ],
     "auto": true
