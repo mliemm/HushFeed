@@ -991,7 +991,7 @@
       "field": "ALLOW_SCREEN_CAPTURE",
       "key": "allow_screen_capture",
       "type": "boolean",
-      "default": false
+      "default": true
     },
     "always_show_publish_date": {
       "field": "ALWAYS_SHOW_PUBLISH_DATE",
@@ -1669,7 +1669,7 @@
       "field": "DISABLE_ANALYTICS",
       "key": "disable_analytics",
       "type": "boolean",
-      "default": false
+      "default": true
     },
     "disable_feed_sidebar_swipe": {
       "field": "DISABLE_FEED_SIDEBAR_SWIPE",
@@ -4983,7 +4983,7 @@
       "field": "STOP_AI_PROFILING",
       "key": "stop_ai_profiling",
       "type": "boolean",
-      "default": false
+      "default": true
     },
     "stop_benchmark_runs": {
       "field": "STOP_BENCHMARK_RUNS",

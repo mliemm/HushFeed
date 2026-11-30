@@ -23,10 +23,10 @@ import app.morphe.extension.shared.Logger;
  * every setting is saved to, and reads the key. The names it uses are compile-time constants, so
  * naming them loads none of the classes they come from.
  *
- * <p>A switch never saved reads the default a patch option gave it, off when none did. It answers
- * off when there is no application yet, when the file can't be read, and whenever the start would
- * run paused (the marker file, safe mode or the Pause switch), which is the same answer the
- * setting gives once the context is up.
+ * <p>A switch never saved reads the default a patch option gave it, or the default its caller
+ * names, off when neither did. It answers off when there is no application yet, when the file
+ * can't be read, and whenever the start would run paused (the marker file, safe mode or the Pause
+ * switch), which is the same answer the setting gives once the context is up.
  */
 public final class EarlySwitch {
     /** {@link BaseSettings#PAUSED}'s key. */
@@ -50,7 +50,15 @@ public final class EarlySwitch {
      * context exists. Off when nothing can be read or the start runs paused.
      */
     public static boolean isOn(String key) {
-        return isOn(null, key);
+        return isOn(null, key, false);
+    }
+
+    /**
+     * {@link #isOn(String)} for a switch whose declared default is on. A switch never saved reads
+     * the patch option's value, or {@code stock} when the patch option left it alone.
+     */
+    public static boolean isOn(String key, boolean stock) {
+        return isOn(null, key, stock);
     }
 
     /**
@@ -59,6 +67,11 @@ public final class EarlySwitch {
      * out until that returns.
      */
     public static boolean isOn(@Nullable Context context, String key) {
+        return isOn(context, key, false);
+    }
+
+    /** {@link #isOn(String, boolean)}, read through {@code context} when there is one. */
+    public static boolean isOn(@Nullable Context context, String key, boolean stock) {
         Context application = context != null ? context : source.application();
         if (application == null) {
             Logger.printInfo(() -> "Early switch: no application yet, " + key + " answers off");
@@ -67,10 +80,11 @@ public final class EarlySwitch {
         try {
             SharedPreferences preferences =
                     application.getSharedPreferences(Setting.PREFERENCES_NAME, Context.MODE_PRIVATE);
-            // A switch never saved reads its patch-option default, as the setting will.
+            // A switch never saved reads its patch-option default, or the caller's stock, as the
+            // setting will.
             boolean on = preferences.contains(key)
                     ? preferences.getBoolean(key, false)
-                    : PatchDefaults.resolve(application, key, Boolean.FALSE);
+                    : PatchDefaults.resolve(application, key, stock);
             if (!on) return false;
             if (preferences.getBoolean(PAUSED_KEY, false) || preferences.getBoolean(SAFE_MODE_KEY, false)) {
                 return false;

@@ -71,8 +71,11 @@ public class AiProfilingTest {
     @Test public void theSwitchStartsOnAndOnlyItStopsTheEngine() {
         assertEquals(Boolean.TRUE, Settings.STOP_AI_PROFILING.defaultValue);
         assertEquals(AiProfiling.SWITCH_KEY, Settings.STOP_AI_PROFILING.key);
+        assertEquals("the early read repeats the setting's default",
+                Settings.STOP_AI_PROFILING.defaultValue, AiProfiling.SWITCH_DEFAULT);
         assertTrue("Pitaya starts once at launch", Settings.STOP_AI_PROFILING.rebootApp);
-        assertTrue(AiProfiling.stopsEngine());
+        Settings.STOP_AI_PROFILING.resetToDefault();
+        assertTrue("the default, whatever an earlier test saved", AiProfiling.stopsEngine());
 
         Settings.STOP_AI_PROFILING.save(false);
         assertFalse(AiProfiling.stopsEngine());
@@ -94,6 +97,20 @@ public class AiProfilingTest {
             assertTrue(AiProfiling.stopsEngine());
             EarlyApplication.set(null);
             assertFalse("no application yet answers off", AiProfiling.stopsEngine());
+        } finally {
+            Utils.setContext(application);
+        }
+    }
+
+    @Test public void beforeTheSettingsContextANeverSavedSwitchReadsTheDefault() {
+        Context application = RuntimeEnvironment.getApplication();
+        Settings.STOP_AI_PROFILING.resetToDefault();
+        application.getSharedPreferences(Setting.PREFERENCES_NAME, Context.MODE_PRIVATE)
+                .edit().remove(Settings.STOP_AI_PROFILING.key).commit();
+        EarlyApplication.set(application);
+        Utils.setContext(null);
+        try {
+            assertTrue("the declared default, not off", AiProfiling.stopsEngine());
         } finally {
             Utils.setContext(application);
         }

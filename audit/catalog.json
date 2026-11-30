@@ -763,7 +763,7 @@
   "settings": [
    {
     "key": "allow_screen_capture",
-    "default": false,
+    "default": true,
     "type": "bool",
     "row": "Allow screenshots and Circle to Search",
     "restart": true
@@ -4011,7 +4011,7 @@
   "settings": [
    {
     "key": "disable_analytics",
-    "default": false,
+    "default": true,
     "type": "bool",
     "row": "Stop analytics and tracking"
    }
@@ -16772,7 +16772,7 @@
   "settings": [
    {
     "key": "stop_ai_profiling",
-    "default": false,
+    "default": true,
     "type": "bool",
     "row": "Stop on-device AI profiling"
    }

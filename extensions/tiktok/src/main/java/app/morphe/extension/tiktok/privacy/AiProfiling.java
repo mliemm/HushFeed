@@ -22,10 +22,19 @@ public final class AiProfiling {
     /** {@link Settings#STOP_AI_PROFILING}'s key, for the read before the settings context. */
     static final String SWITCH_KEY = "stop_ai_profiling";
 
+    /**
+     * {@link Settings#STOP_AI_PROFILING}'s default, for the read before the settings context.
+     * {@code EarlySwitch} names no setting, so the default is repeated here and a test holds the
+     * two together.
+     */
+    static final boolean SWITCH_DEFAULT = true;
+
     private AiProfiling() {
     }
 
     public static boolean stopsEngine() {
-        return Utils.getContext() != null ? Settings.STOP_AI_PROFILING.get() : EarlySwitch.isOn(SWITCH_KEY);
+        return Utils.getContext() != null
+                ? Settings.STOP_AI_PROFILING.get()
+                : EarlySwitch.isOn(SWITCH_KEY, SWITCH_DEFAULT);
     }
 }

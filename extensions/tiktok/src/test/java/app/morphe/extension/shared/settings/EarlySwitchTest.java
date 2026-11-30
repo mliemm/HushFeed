@@ -86,6 +86,14 @@ public class EarlySwitchTest {
         }
     }
 
+    @Test public void aSwitchNeverSavedReadsTheStockItsCallerNames() {
+        assertTrue("a switch whose declared default is on", EarlySwitch.isOn(KEY, true));
+        saved.edit().putBoolean(KEY, false).commit();
+        assertFalse("a saved choice wins over the stock", EarlySwitch.isOn(KEY, true));
+        saved.edit().remove(KEY).commit();
+        assertFalse("the caller's stock is off here", EarlySwitch.isOn(KEY, false));
+    }
+
     @Test public void aStartThatRunsPausedReadsOff() throws IOException {
         saved.edit().putBoolean(KEY, true).commit();
 
