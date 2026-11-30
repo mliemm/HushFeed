@@ -437,16 +437,16 @@ public final class SoundPageBlockButton {
         return pill;
     }
 
-    /** Color.luminance, which is API 24, so the pill keeps its contrast on API 23. */
-    private static float luminance(int color) {
-        return 0.2126f * linear(Color.red(color))
-                + 0.7152f * linear(Color.green(color))
-                + 0.0722f * linear(Color.blue(color));
+    /** {@code Color.luminance(int)}, which is API 24, so the pill keeps its contrast on API 23. */
+    private static double luminance(int color) {
+        return 0.2126 * linear(Color.red(color))
+                + 0.7152 * linear(Color.green(color))
+                + 0.0722 * linear(Color.blue(color));
     }
 
-    private static float linear(int channel) {
-        float value = channel / 255f;
-        return value <= 0.03928f ? value / 12.92f : (float) Math.pow((value + 0.055f) / 1.055f, 2.4f);
+    private static double linear(int channel) {
+        double value = channel / 255.0;
+        return value <= 0.03928 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
     }
 
     private static void firstTexts(View view, String[] into) {
