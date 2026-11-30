@@ -131,8 +131,11 @@ class PushDeliveryDiagnosticsTest {
     }
 
     @Test fun missingAndDuplicateOwnersCannotQualify() {
-        assertThrows(PatchException::class.java) { planNativePushDiagnostics(classes.drop(1)) }
-        assertThrows(PatchException::class.java) { planNativePushDiagnostics(classes + classes.first()) }
+        // Read the fixture before the assertions. Without HUSHFEED_FIXTURE_DIR the skip has to
+        // leave this method, and assertThrows would report it as a failure instead.
+        val all = classes
+        assertThrows(PatchException::class.java) { planNativePushDiagnostics(all.drop(1)) }
+        assertThrows(PatchException::class.java) { planNativePushDiagnostics(all + all.first()) }
     }
 
     private fun addresses(instructions: List<Instruction>): List<Int> {
