@@ -476,12 +476,18 @@ public class PrivacySwitchesTest {
         assertEquals(Settings.BLOCK_ADVERTISING_ID.key, DevicePrivacyGuard.ADVERTISING_ID_KEY);
     }
 
-    /** The device-access blocks start off, so a read before Hushfeed has a context goes through too. */
+    /**
+     * The device-access blocks start off, so a read before Hushfeed has a context goes through too.
+     * The contact list block is the one that starts on, and the early read agrees with it.
+     */
     @Test public void beforeTheExtensionHasAContextNoDeviceReadIsBlockedWhileTheSwitchesAreOff() {
         for (var setting : deviceAccess()) {
-            assertEquals("the patch is in the default selection, so " + setting.key + " starts off",
-                    Boolean.FALSE, setting.defaultValue);
+            Boolean expected = setting == Settings.BLOCK_CONTACT_LIST ? Boolean.TRUE : Boolean.FALSE;
+            assertEquals(setting.key + " starts " + (expected ? "on" : "off"), expected, setting.defaultValue);
         }
+        assertTrue("the early read of the contact switch uses the same default",
+                ContactListBlocker.SWITCH_DEFAULT);
+        saveInTheFile(ContactListBlocker.SWITCH_KEY, false);
         assertEquals(Boolean.FALSE, Settings.CAMERA_MIC_INDICATOR.defaultValue);
         DeviceReads reads = new DeviceReads();
         EarlyApplication.set(context);

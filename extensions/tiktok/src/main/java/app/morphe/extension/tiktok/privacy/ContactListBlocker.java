@@ -31,10 +31,12 @@ import app.morphe.extension.tiktok.settings.Settings;
 public final class ContactListBlocker {
     /** {@link Settings#BLOCK_CONTACT_LIST}'s key, for the read before the settings context. */
     static final String SWITCH_KEY = "block_contact_list";
+    /** {@link Settings#BLOCK_CONTACT_LIST}'s default, repeated for the read before the context. */
+    static final boolean SWITCH_DEFAULT = true;
 
     private static boolean blocks(Uri uri) {
         if (uri == null || !ContactsContract.AUTHORITY.equals(uri.getAuthority())) return false;
-        boolean on = Utils.getContext() != null ? Settings.BLOCK_CONTACT_LIST.get() : EarlySwitch.isOn(SWITCH_KEY);
+        boolean on = Utils.getContext() != null ? Settings.BLOCK_CONTACT_LIST.get() : EarlySwitch.isOn(SWITCH_KEY, SWITCH_DEFAULT);
         if (!on) return false;
         Logger.printInfo(() -> "Contact list blocker: blocked a query to " + uri);
         return true;

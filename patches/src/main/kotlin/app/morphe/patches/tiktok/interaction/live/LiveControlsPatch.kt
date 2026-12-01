@@ -2768,7 +2768,7 @@ val liveControlsPatch = bytecodePatch(
         "clear screen in more LIVE rooms, hide the chat that scrolls over a LIVE, keep your quality pick " +
         "after TikTok restarts, and " +
         "line up the LIVEs you swipe to after one from the Following row in that row's order. " +
-        "Starts off. Turn it on in Hushfeed settings > Playback. " +
+        "Starts off, except the exact viewer count, which starts on. Turn it on in Hushfeed settings > Playback. " +
         "It also keeps a LIVE in the feed from showing the Service+ row of the LIVE before it " +
         "(or hides that row altogether), can hide the AI summary on LIVE previews, " +
         "and can add a Record button to a LIVE room that saves what you watch from when you tap it.",

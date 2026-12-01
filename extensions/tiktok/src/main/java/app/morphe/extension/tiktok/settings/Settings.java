@@ -884,7 +884,7 @@ public class Settings extends BaseSettings {
      * Shows a LIVE's exact viewer count in its room instead of TikTok's rounded one; the LIVE
      * controls patch. Read each time the count is drawn, so no restart.
      */
-    public static final BooleanSetting SHOW_EXACT_LIVE_VIEWERS = new BooleanSetting("show_exact_live_viewers", FALSE);
+    public static final BooleanSetting SHOW_EXACT_LIVE_VIEWERS = new BooleanSetting("show_exact_live_viewers", TRUE);
     /**
      * Shows a LIVE battle's scores whole past the server's high score cap ("1M+") in the battle
      * bar, the co-host windows and the high score notice (#495); the LIVE controls patch. Read
@@ -1778,10 +1778,10 @@ public class Settings extends BaseSettings {
     // Stop on-device AI profiling, on by default. TikTok starts the engine during launch, so a
     // restart applies it.
     public static final BooleanSetting STOP_AI_PROFILING = new BooleanSetting("stop_ai_profiling", TRUE, true);
-    // One switch per device-access patch, off by default: the patches are in the default selection,
-    // so TikTok reads as it ships until the reader turns a block on. Each is read at the
+    // One switch per device-access patch. The contact list block starts on; the rest are off by
+    // default, so TikTok reads as it ships until the reader turns a block on. Each is read at the
     // intercepted call, so none needs a restart.
-    public static final BooleanSetting BLOCK_CONTACT_LIST = new BooleanSetting("block_contact_list", FALSE);
+    public static final BooleanSetting BLOCK_CONTACT_LIST = new BooleanSetting("block_contact_list", TRUE);
     public static final BooleanSetting BLOCK_INSTALLED_APPS = new BooleanSetting("block_installed_apps", FALSE);
     public static final BooleanSetting BLOCK_LOCATION = new BooleanSetting("block_location", FALSE);
     public static final BooleanSetting BLOCK_CLIPBOARD_READS = new BooleanSetting("block_clipboard_reads", FALSE);

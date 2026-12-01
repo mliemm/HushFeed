@@ -481,8 +481,13 @@ public class LiveControlsTest {
         assertFalse(LiveControls.skipAutoEnter());
     }
 
-    @Test public void exactViewersOffByDefaultKeepsTikToksText() {
-        assertFalse(Settings.SHOW_EXACT_LIVE_VIEWERS.defaultValue);
+    @Test public void exactViewersOnByDefaultShowsTheGroupedCount() {
+        assertTrue(Settings.SHOW_EXACT_LIVE_VIEWERS.defaultValue);
+        assertEquals("1,234", shown(1234, "1.2K+"));
+    }
+
+    @Test public void exactViewersOffKeepsTikToksText() {
+        Settings.SHOW_EXACT_LIVE_VIEWERS.save(false);
         assertEquals("1.2K+", shown(1234, "1.2K+"));
     }
 

@@ -1167,7 +1167,7 @@
       "field": "BLOCK_CONTACT_LIST",
       "key": "block_contact_list",
       "type": "boolean",
-      "default": false
+      "default": true
     },
     "block_from_comment": {
       "field": "BLOCK_FROM_COMMENT",
@@ -4747,7 +4747,7 @@
       "field": "SHOW_EXACT_LIVE_VIEWERS",
       "key": "show_exact_live_viewers",
       "type": "boolean",
-      "default": false
+      "default": true
     },
     "show_feed_buttons": {
       "field": "SHOW_FEED_BUTTONS",

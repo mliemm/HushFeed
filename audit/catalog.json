@@ -1709,7 +1709,7 @@
   "settings": [
    {
     "key": "block_contact_list",
-    "default": false,
+    "default": true,
     "type": "bool",
     "row": "Block contact list access"
    }
@@ -11218,7 +11218,7 @@
    },
    {
     "key": "show_exact_live_viewers",
-    "default": false,
+    "default": true,
     "type": "bool",
     "row": "Show exact LIVE viewer counts"
    },
