@@ -7,8 +7,10 @@ package app.morphe.extension.tiktok.settings;
 import android.app.Activity;
 import android.app.PendingIntent;
 import android.content.ActivityNotFoundException;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.pm.PackageInstaller;
 import android.net.Uri;
 import android.os.Build;
@@ -31,12 +33,17 @@ import app.morphe.extension.shared.Utils;
  * storage and no content provider is needed. The digest the worker published is checked as the
  * bytes arrive, and a session that doesn't match is abandoned before it can be committed.
  *
+ * <p>Android answers a commit from an app that isn't the installer of record with "pending user
+ * action" and an intent for its own confirmation screen, and shows nothing until the app starts
+ * that intent. So a receiver listens for the answer while the install runs, starts the screen, and
+ * goes away on any other answer.
+ *
  * <p>Android asks the reader to allow installs from this app the first time, which needs
  * {@code REQUEST_INSTALL_PACKAGES} in the manifest (the Settings patch declares it). Without that
  * permission the session can't be created, so the reader is sent to the switch instead.
  */
 public final class UpdateInstaller {
-    /** The broadcast the installer answers on. Nothing listens; the system UI shows the result. */
+    /** The broadcast the installer answers on. A receiver is registered for the length of one install. */
     static final String ACTION_INSTALL_RESULT = "app.morphe.extension.tiktok.UPDATE_INSTALLED";
     static final int TIMEOUT_MS = 30_000;
 
@@ -56,6 +63,8 @@ public final class UpdateInstaller {
                 return;
             }
             PackageInstaller installer = context.getPackageManager().getPackageInstaller();
+            BroadcastReceiver listener = null;
+            boolean committed = false;
             PackageInstaller.SessionParams params =
                     new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
             if (size > 0) params.setSize(size);
@@ -71,18 +80,73 @@ public final class UpdateInstaller {
                     }
                     session.fsync(out);
                 }
+                listener = listen(context);
                 session.commit(result(context).getIntentSender());
+                committed = true;
+            } finally {
+                if (!committed && listener != null) stopListening(context, listener);
             }
         } catch (IOException | RuntimeException failure) {
             Logger.printException(() -> "Could not install the update", failure);
         }
     }
 
-    /** The installer's answer goes to this app and nowhere else. */
+    /**
+     * The installer's answer goes to this app and nowhere else. The intent is mutable because the
+     * system adds the status and the confirmation intent to it, which an immutable one can't take.
+     */
     private static PendingIntent result(Context context) {
         Intent intent = new Intent(ACTION_INSTALL_RESULT).setPackage(context.getPackageName());
-        return PendingIntent.getBroadcast(context, 0, intent,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        int flags = PendingIntent.FLAG_UPDATE_CURRENT
+                | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ? PendingIntent.FLAG_MUTABLE : 0);
+        return PendingIntent.getBroadcast(context, 0, intent, flags);
+    }
+
+    /** Listens for the installer's answer: starts its confirmation screen, and stops on any other answer. */
+    static BroadcastReceiver listen(Context context) {
+        BroadcastReceiver receiver = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context received, Intent answer) {
+                int status = answer.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
+                if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+                    Intent confirm = confirmation(answer);
+                    if (confirm == null) return;
+                    try {
+                        received.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                    } catch (ActivityNotFoundException | SecurityException failure) {
+                        Logger.printException(() -> "Could not open the install confirmation", failure);
+                    }
+                    return;
+                }
+                stopListening(context, this);
+                if (status != PackageInstaller.STATUS_SUCCESS) {
+                    Logger.printInfo(() -> "The update was not installed, status " + status);
+                }
+            }
+        };
+        IntentFilter filter = new IntentFilter(ACTION_INSTALL_RESULT);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED);
+        } else {
+            context.registerReceiver(receiver, filter);
+        }
+        return receiver;
+    }
+
+    static void stopListening(Context context, BroadcastReceiver receiver) {
+        try {
+            context.unregisterReceiver(receiver);
+        } catch (IllegalArgumentException alreadyGone) {
+            // The receiver was already removed by an earlier answer.
+        }
+    }
+
+    /** The screen the installer wants shown, or null when the answer carries none. */
+    @SuppressWarnings("deprecation")
+    static Intent confirmation(Intent answer) {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                ? answer.getParcelableExtra(Intent.EXTRA_INTENT, Intent.class)
+                : answer.getParcelableExtra(Intent.EXTRA_INTENT);
     }
 
     /** Sends the reader to the "install unknown apps" switch for this app. */
