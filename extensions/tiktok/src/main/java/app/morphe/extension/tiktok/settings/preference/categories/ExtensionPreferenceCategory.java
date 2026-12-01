@@ -651,6 +651,7 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
                         + "nothing about you.",
                 Settings.CHECK_SITE_UPDATES
         ));
+        addPreference(new app.morphe.extension.tiktok.settings.preference.CheckForUpdatePreference(context));
         if (SettingsStatus.firstLaunchSetupEnabled) {
             addPreference(new TogglePreference(
                     context,

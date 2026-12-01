@@ -301,4 +301,47 @@ public class SiteUpdateTest {
             assertTrue(asked.isEmpty());
         }
     }
+
+    /** What the Check now row does, then the worker's answer and the frames after it. */
+    private static boolean checkNow(Activity activity) throws Exception {
+        boolean started = SiteUpdate.checkNow(activity, INSTALLED, -1);
+        Utils.awaitBackgroundTasksForTests();
+        shadowOf(Looper.getMainLooper()).idle();
+        return started;
+    }
+
+    @Test public void checkNowAsksAtOnceWithTheSwitchOffAndTheDayNotUp() throws Exception {
+        Settings.CHECK_SITE_UPDATES.save(false);
+        Settings.UPDATE_CHECKED_AT.save(now);
+        try (ActivityController<Activity> controller = screen()) {
+            checkNow(controller.get());
+            assertEquals("asked once", 1, asked.size());
+            assertEquals(SiteUpdate.TOKEN, asked.get(0));
+            assertNotNull(ShadowAlertDialog.getLatestAlertDialog());
+        }
+    }
+
+    @Test public void checkNowShowsADismissedBuildAgain() throws Exception {
+        Settings.UPDATE_DISMISSED.save("builds/tiktok-48.0.4-hushfeed-abc.apk");
+        try (ActivityController<Activity> controller = screen()) {
+            checkNow(controller.get());
+            assertEquals("asked once", 1, asked.size());
+            assertNotNull("a dismissed build stayed hidden", ShadowAlertDialog.getLatestAlertDialog());
+        }
+    }
+
+    @Test public void checkNowSaysSoWhenTheSiteCannotBeReached() throws Exception {
+        SiteUpdate.fetcher = (url, token) -> {
+            throw new java.io.IOException("down");
+        };
+        java.util.List<String> toasts = new CopyOnWriteArrayList<>();
+        Utils.setToastObserver(toasts::add);
+        try (ActivityController<Activity> controller = screen()) {
+            checkNow(controller.get());
+            assertTrue(toasts.toString(), toasts.contains("Could not reach patch.mliem.com"));
+            assertNull(ShadowAlertDialog.getLatestAlertDialog());
+        } finally {
+            Utils.setToastObserver(null);
+        }
+    }
 }

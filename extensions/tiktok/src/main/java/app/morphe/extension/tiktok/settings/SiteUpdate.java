@@ -6,6 +6,7 @@ package app.morphe.extension.tiktok.settings;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.os.Build;
@@ -131,7 +132,7 @@ public final class SiteUpdate {
     }
 
     /** The installed app's version code, or -1 when it can't be read. */
-    static long installedVersionCode(Activity activity) {
+    static long installedVersionCode(Context activity) {
         try {
             PackageInfo info = activity.getPackageManager()
                     .getPackageInfo(activity.getPackageName(), 0);
@@ -144,13 +145,65 @@ public final class SiteUpdate {
     }
 
     /** When this build was installed or last updated, in milliseconds, or -1 when it can't be read. */
-    static long installedAt(Activity activity) {
+    static long installedAt(Context activity) {
         try {
             return activity.getPackageManager()
                     .getPackageInfo(activity.getPackageName(), 0).lastUpdateTime;
         } catch (PackageManager.NameNotFoundException | RuntimeException failure) {
             return -1;
         }
+    }
+
+    /**
+     * The Check now row: asks the site now, whatever the daily gap or the switch says, and says
+     * what it found. A dismissed build shows its card again, since the reader asked. Returns whether
+     * a check was started.
+     */
+    public static boolean checkNow(Context context) {
+        return checkNow(context, installedVersionCode(context), installedAt(context));
+    }
+
+    static boolean checkNow(Context context, long installed, long installedAt) {
+        try {
+            if (installed <= 0) {
+                Utils.showToastLong(L10n.t(context, "Could not read this app's version"));
+                return false;
+            }
+            Settings.UPDATE_CHECKED_AT.save(clock.now());
+            Utils.showToastShort(L10n.t(context, "Checking patch.mliem.com"));
+            WeakReference<Context> screen = new WeakReference<>(context);
+            return Utils.runOnBackgroundThread(() -> checkNow(screen, installed, installedAt));
+        } catch (RuntimeException failure) {
+            Logger.printException(() -> "Could not start the site update check", failure);
+            return false;
+        }
+    }
+
+    /** On the worker: asks, and tells the reader the result, with the card when a build is newer. */
+    static void checkNow(WeakReference<Context> screen, long installed, long installedAt) {
+        Latest latest;
+        try {
+            latest = latestOf(fetcher.fetch(LATEST, TOKEN));
+        } catch (IOException | RuntimeException failure) {
+            Logger.printInfo(() -> "Site update check failed: " + failure.getClass().getSimpleName());
+            tell(screen, "Could not reach patch.mliem.com");
+            return;
+        }
+        if (latest == null) {
+            tell(screen, "patch.mliem.com gave an answer this app can't read");
+        } else if (!isNewer(latest, installed, installedAt)) {
+            tell(screen, "You have the newest build");
+        } else {
+            Utils.runOnMainThread(() -> {
+                Context context = screen.get();
+                if (context instanceof Activity) show((Activity) context, latest, installed);
+            });
+        }
+    }
+
+    private static void tell(WeakReference<Context> screen, String text) {
+        Context context = screen.get();
+        if (context != null) Utils.showToastLong(L10n.t(context, text));
     }
 
     /** On the worker: asks, and posts the card when the answer is a newer build not dismissed. */
