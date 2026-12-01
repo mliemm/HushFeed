@@ -154,6 +154,11 @@ public class DownloadsPreferenceCategory extends ConditionalPreferenceCategory {
             }
         }
         if (SettingsStatus.advancedDownloadsEnabled) {
+            addPreference(new TogglePreference(context, "Save in one tap from Download",
+                    "A tap on Download in the share sheet saves at once: every photo of a carousel, "
+                            + "the image of a photo post without its sound, or the video, each the way "
+                            + "your settings here say. Off, TikTok's own pickers and questions come back.",
+                    Settings.ONE_TAP_DOWNLOAD));
             addPreference(new SectionHeadingPreference(context, "Video"));
             addPreference(saveButtonPointer(context));
             addPreference(new ChoicePreference(context, "Video download quality", Settings.DOWNLOAD_VIDEO_QUALITY,

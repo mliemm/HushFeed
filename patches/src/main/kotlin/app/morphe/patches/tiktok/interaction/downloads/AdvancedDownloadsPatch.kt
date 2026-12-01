@@ -45,6 +45,8 @@ import com.android.tools.smali.dexlib2.iface.Field
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 private const val VIDEO = "Lcom/ss/android/ugc/aweme/feed/model/Video;"
@@ -173,7 +175,52 @@ private object OtherProfileAvatarLongPressFingerprint : Fingerprint(
 )
 
 private const val AWEME = "Lcom/ss/android/ugc/aweme/feed/model/Aweme;"
+private const val CONTEXT = "Landroid/content/Context;"
 private const val STORY_PLAY_AREA = "/StoryImmersivePlayAreaComponent;"
+
+/**
+ * The share sheet's save action, whatever it names itself: a key of `save`, `save video` or
+ * `download`, the post in one Aweme field, and a click that reads that post and hands it to the
+ * action's own dispatch. The click is the one door every Download tap goes through, on a video, a
+ * photo post or a carousel, so it is where one-tap saving takes over.
+ */
+private val SAVE_ACTION_KEYS = setOf("save", "save video", "download")
+
+private fun ClassDef.saveActionKey(): String? {
+    val key = methods.singleOrNull {
+        it.name == "key" && it.returnType == "Ljava/lang/String;" && it.parameterTypes.isEmpty()
+    } ?: return null
+    val code = key.implementation?.instructions?.toList() ?: return null
+    if (code.size != 2 || code[0].opcode !in setOf(Opcode.CONST_STRING, Opcode.CONST_STRING_JUMBO) ||
+        code[1].opcode != Opcode.RETURN_OBJECT) return null
+    return code[0].getReference<StringReference>()?.string?.takeIf { it in SAVE_ACTION_KEYS }
+}
+
+/** The post the save action saves: its one Aweme field. */
+private fun ClassDef.saveActionPost(): Field? =
+    fields.singleOrNull { it.type == AWEME && !AccessFlags.STATIC.isSet(it.accessFlags) }
+
+private fun Method.isSaveActionClick(action: ClassDef): Boolean {
+    if (!AccessFlags.PUBLIC.isSet(accessFlags) || AccessFlags.STATIC.isSet(accessFlags)) return false
+    if (action.saveActionKey() == null) return false
+    val post = action.saveActionPost() ?: return false
+    val code = implementation?.instructions?.toList() ?: return false
+    val postField = "${post.definingClass}->${post.name}:${post.type}"
+    if (code.none {
+            it.opcode == Opcode.IGET_OBJECT && it.getReference<FieldReference>()?.toString() == postField
+        }) return false
+    return code.any {
+        (it.opcode == Opcode.INVOKE_VIRTUAL || it.opcode == Opcode.INVOKE_VIRTUAL_RANGE) &&
+            it.getReference<MethodReference>()?.definingClass == action.type
+    }
+}
+
+private object SaveActionClickFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(CONTEXT, "L"),
+    custom = { method, classDef -> method.isSaveActionClick(classDef) },
+)
+
 
 /** The story's own view, which is what a press and hold lands on. */
 private object StoryPlayAreaViewFingerprint : Fingerprint(
@@ -346,8 +393,9 @@ val advancedDownloadsPatch = bytecodePatch(
         "sound on its own or a photo post as one video, hold a profile picture or story to save " +
         "it, save a story, a video's cover or a mini drama's episodes from the share sheet, put " +
         "a save button on the video, and pick videos on a profile grid to save in one run (or " +
-        "delete your own picked posts). " +
-        "The share sheet's save buttons and story, profile and grid saving start on. Adjust " +
+        "delete your own picked posts). The share sheet's Download saves in one tap: every " +
+        "photo of a carousel, a photo post's image, or the video. " +
+        "The share sheet's save buttons, one-tap Download and story, profile and grid saving start on. Adjust " +
         "them in Hushfeed settings > Downloads. The save button on the video starts off; its " +
         "switch is in Feed screen > Buttons on videos.",
 ) {
@@ -376,6 +424,31 @@ val advancedDownloadsPatch = bytecodePatch(
                 if-eqz v0, :original
                 return-void
             """, ExternalLabel("original", getInstruction(0)))
+        }
+        // One tap on the sheet's Download saves at once, on every kind of post: a carousel's
+        // photos, a photo post's image, or the video. TikTok's pickers and its image-or-video
+        // question live behind the action's own dispatch, which the guard leaves behind. Every
+        // surface shows the same action class, so every sheet with a Download row is covered.
+        val saveClicks = SaveActionClickFingerprint.matchAll()
+        if (saveClicks.isEmpty()) {
+            throw PatchException("Advanced downloads: the share sheet's save action was not found.")
+        }
+        saveClicks.forEach { match ->
+            val action = classDefByOrNull(match.method.definingClass)
+                ?: throw PatchException("Advanced downloads: the save action class is missing.")
+            val post = action.saveActionPost()
+                ?: throw PatchException("Advanced downloads: the save action lost its post field.")
+            match.method.apply {
+                requireLocals("Advanced downloads", 1)
+                addInstructionsWithLabels(0, """
+                    move-object/from16 v0, p0
+                    iget-object v0, v0, ${post.definingClass}->${post.name}:${post.type}
+                    invoke-static { v0 }, Lapp/morphe/extension/tiktok/share/ShareOneTapDownload;->click(Ljava/lang/Object;)Z
+                    move-result v0
+                    if-eqz v0, :native_save
+                    return-void
+                """, ExternalLabel("native_save", getInstruction(0)))
+            }
         }
         // A photo post's own saves, which the start above never sees on 47.0.3. The job is
         // handed the post (p4), the photos asked for (p5) and the live-video flag (p7); the
