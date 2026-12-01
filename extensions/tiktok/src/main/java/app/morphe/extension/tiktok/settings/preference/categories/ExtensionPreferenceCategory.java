@@ -643,6 +643,14 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
                         + "card when it is. The request carries your Hushfeed version and nothing else.",
                 Settings.CHECK_FOR_UPDATES
         ));
+        addPreference(new TogglePreference(
+                context,
+                "Check for new builds of this app",
+                "Once a day when TikTok opens, ask patch.mliem.com if a newer build of TikTok is "
+                        + "out and offer to install it. The request carries a token for this app and "
+                        + "nothing about you.",
+                Settings.CHECK_SITE_UPDATES
+        ));
         if (SettingsStatus.firstLaunchSetupEnabled) {
             addPreference(new TogglePreference(
                     context,

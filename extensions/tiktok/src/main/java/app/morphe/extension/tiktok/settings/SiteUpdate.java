@@ -22,6 +22,10 @@ import java.lang.ref.WeakReference;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Locale;
+import java.util.TimeZone;
 import java.util.concurrent.TimeUnit;
 
 import app.morphe.extension.shared.Logger;
@@ -43,7 +47,7 @@ import app.morphe.extension.tiktok.settings.preference.SettingsUi;
  * app; it scopes the route to this app and can be rotated to stop the copies already out there.
  *
  * <p>It asks a server the reader didn't pick without being asked to, so it follows
- * {@link Settings#CHECK_FOR_UPDATES} and the same once-a-day rule as the GitHub check. The request
+ * {@link Settings#CHECK_SITE_UPDATES} and the same once-a-day rule as the GitHub check. The request
  * is one GET over HTTPS, with no redirect followed, no cookie, short timeouts, a cap on the answer
  * and a User-Agent naming Hushfeed and its version. Only the version, its code, the digest and the
  * address are read from the answer, and the address is checked to be on our own host before
@@ -68,13 +72,20 @@ public final class SiteUpdate {
         final String url;
         final String sha256;
         final long size;
+        /** The worker's name for this build, which Dismiss remembers. */
+        final String key;
+        /** When the build was made, in milliseconds, or -1 when the answer gave none. */
+        final long builtAt;
 
-        Latest(String version, long versionCode, String url, String sha256, long size) {
+        Latest(String version, long versionCode, String url, String sha256, long size,
+               String key, long builtAt) {
             this.version = version;
             this.versionCode = versionCode;
             this.url = url;
             this.sha256 = sha256;
             this.size = size;
+            this.key = key;
+            this.builtAt = builtAt;
         }
     }
 
@@ -99,12 +110,12 @@ public final class SiteUpdate {
      * check was started; false leaves the GitHub card to run as it did.
      */
     static boolean onOpening(Activity activity) {
-        return onOpening(activity, installedVersionCode(activity));
+        return onOpening(activity, installedVersionCode(activity), installedAt(activity));
     }
 
-    static boolean onOpening(Activity activity, long installed) {
+    static boolean onOpening(Activity activity, long installed, long installedAt) {
         try {
-            if (!Settings.CHECK_FOR_UPDATES.get()) return false;
+            if (!Settings.CHECK_SITE_UPDATES.get()) return false;
             long now = clock.now();
             long last = Settings.UPDATE_CHECKED_AT.get();
             // A clock set back past the last try doesn't hold the check off for days.
@@ -112,7 +123,7 @@ public final class SiteUpdate {
             if (installed <= 0) return false;
             Settings.UPDATE_CHECKED_AT.save(now);
             WeakReference<Activity> screen = new WeakReference<>(activity);
-            return Utils.runOnBackgroundThread(() -> check(screen, installed));
+            return Utils.runOnBackgroundThread(() -> check(screen, installed, installedAt));
         } catch (RuntimeException failure) {
             Logger.printException(() -> "Could not start the site update check", failure);
             return false;
@@ -132,8 +143,18 @@ public final class SiteUpdate {
         }
     }
 
+    /** When this build was installed or last updated, in milliseconds, or -1 when it can't be read. */
+    static long installedAt(Activity activity) {
+        try {
+            return activity.getPackageManager()
+                    .getPackageInfo(activity.getPackageName(), 0).lastUpdateTime;
+        } catch (PackageManager.NameNotFoundException | RuntimeException failure) {
+            return -1;
+        }
+    }
+
     /** On the worker: asks, and posts the card when the answer is a newer build not dismissed. */
-    static void check(WeakReference<Activity> screen, long installed) {
+    static void check(WeakReference<Activity> screen, long installed, long installedAt) {
         Latest latest;
         try {
             latest = latestOf(fetcher.fetch(LATEST, TOKEN));
@@ -141,17 +162,34 @@ public final class SiteUpdate {
             Logger.printInfo(() -> "Site update check failed: " + failure.getClass().getSimpleName());
             return;
         }
-        if (latest == null || !isNewer(latest, installed)) return;
-        if (String.valueOf(latest.versionCode).equals(Settings.UPDATE_DISMISSED.get())) return;
+        if (latest == null || !isNewer(latest, installed, installedAt)) return;
+        if (latest.key.equals(Settings.UPDATE_DISMISSED.get())) return;
         Utils.runOnMainThread(() -> {
             Activity activity = screen.get();
             if (activity != null) show(activity, latest, installed);
         });
     }
 
-    /** Whether the answer is a build newer than the one installed. */
-    static boolean isNewer(Latest latest, long installed) {
-        return latest.versionCode > installed;
+    /**
+     * Whether the answer is a build newer than the one installed. A patched app keeps the version
+     * code of the app it was made from, so a build with the same code counts as newer when it was
+     * made after this one was installed.
+     */
+    static boolean isNewer(Latest latest, long installed, long installedAt) {
+        if (latest.versionCode != installed) return latest.versionCode > installed;
+        return latest.builtAt > 0 && installedAt > 0 && latest.builtAt > installedAt;
+    }
+
+    /** The time of a worker timestamp such as 2026-12-01T09:19:51+00:00, or -1. The worker writes UTC. */
+    static long timeOf(@Nullable String stamp) {
+        if (stamp == null || stamp.length() < 19) return -1;
+        try {
+            SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
+            format.setTimeZone(TimeZone.getTimeZone("UTC"));
+            return format.parse(stamp.substring(0, 19)).getTime();
+        } catch (ParseException | RuntimeException failure) {
+            return -1;
+        }
     }
 
     /**
@@ -168,10 +206,12 @@ public final class SiteUpdate {
             String url = answer.optString("url", "").trim();
             String sha256 = answer.optString("sha256", "").trim();
             long size = answer.optLong("size", -1);
-            if (versionCode <= 0 || version.isEmpty()) return null;
+            String key = answer.optString("key", "").trim();
+            long builtAt = timeOf(answer.optString("builtAt", ""));
+            if (versionCode <= 0 || version.isEmpty() || key.isEmpty()) return null;
             if (!sha256.matches("[0-9a-fA-F]{64}")) return null;
             if (!onOurHost(url)) return null;
-            return new Latest(version, versionCode, url, sha256, size);
+            return new Latest(version, versionCode, url, sha256, size, key, builtAt);
         } catch (JSONException failure) {
             return null;
         }
@@ -206,7 +246,7 @@ public final class SiteUpdate {
                             Utils.runOnBackgroundThread(() ->
                                     UpdateInstaller.install(activity, latest.url, latest.sha256, latest.size)))
                     .setNegativeButton(L10n.t(activity, "Dismiss"), (ignored, which) ->
-                            Settings.UPDATE_DISMISSED.save(String.valueOf(latest.versionCode)))
+                            Settings.UPDATE_DISMISSED.save(latest.key))
                     .create();
             dialog.setOnShowListener(ignored -> SettingsUi.styleStandardAlertDialog(dialog));
             dialog.show();

@@ -801,7 +801,8 @@
       "STARTUP_MESSAGE_TITLE",
       "STARTUP_MESSAGE_TEXT",
       "STARTUP_MESSAGE_DISMISSIBLE",
-      "CHECK_FOR_UPDATES"
+      "CHECK_FOR_UPDATES",
+      "CHECK_SITE_UPDATES"
     ],
     "Share sheet tools": [
       "HIDE_SHARE_CHANNELS",

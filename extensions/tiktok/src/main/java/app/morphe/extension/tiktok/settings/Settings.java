@@ -486,6 +486,12 @@ public class Settings extends BaseSettings {
      * a card when it is (#377). The only request Hushfeed makes for itself, so it starts off.
      */
     public static final BooleanSetting CHECK_FOR_UPDATES = new BooleanSetting("check_for_updates", FALSE);
+    /**
+     * Asks patch.mliem.com, once a day when TikTok opens, whether a newer build of this app is out,
+     * and offers to install it. Its own switch, on by default, so the GitHub check above keeps
+     * starting off.
+     */
+    public static final BooleanSetting CHECK_SITE_UPDATES = new BooleanSetting("check_site_updates", TRUE);
     /** When the last update check went out, kept before it does. Not in backups. */
     public static final LongSetting UPDATE_CHECKED_AT = new LongSetting(
             "update_checked_at", 0L, false, false);

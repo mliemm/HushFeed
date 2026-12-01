@@ -815,7 +815,8 @@
       "startup_message_title",
       "startup_message_text",
       "startup_message_dismissible",
-      "check_for_updates"
+      "check_for_updates",
+      "check_site_updates"
     ],
     "Share sheet tools": [
       "hide_share_channels",
@@ -1418,6 +1419,12 @@
       "key": "check_saved_videos",
       "type": "boolean",
       "default": false
+    },
+    "check_site_updates": {
+      "field": "CHECK_SITE_UPDATES",
+      "key": "check_site_updates",
+      "type": "boolean",
+      "default": true
     },
     "clear_display": {
       "field": "CLEAR_DISPLAY",
