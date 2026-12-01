@@ -276,6 +276,64 @@ internal fun hookAmoledThemeSwitch(): AmoledThemeSwitchSites {
     return AmoledThemeSwitchSites(activity.originalMethod, applyStyles, setThemes, wrappers, dialogs)
 }
 
+/** The preferences file TikTok keeps its dark mode in. */
+private const val THEME_PREFERENCES = "sp_dark_mode"
+
+/** The static getter that opens a preferences file by name, on whichever class holds it. */
+private const val PREFERENCES_GETTER = "LIZJ"
+
+private const val GET_INT = "Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I"
+
+/** How many theme initializers a build has: the app's own and the Spark page's. */
+private const val THEME_INITIALIZERS = 2
+
+/**
+ * The index of the `move-result-object` that holds the theme preferences in this method, or null
+ * when the method reads them for something else. The app log's own reader loads the same file and
+ * asks for `large_size_dark_mode_exp` instead of applying the theme, so the shape has to reach the
+ * call that takes the mode: `getInt("dark_mode")` and a static `(I)V` call on its result.
+ */
+internal fun Method.themePreferencesResult(): Int? {
+    val instructions = implementation?.instructions?.toList() ?: return null
+    val preferences = instructions.indexOfFirst { instruction ->
+        val reference = instruction.getReference<MethodReference>()
+        instruction.opcode in setOf(Opcode.INVOKE_STATIC, Opcode.INVOKE_STATIC_RANGE) &&
+            reference?.name == PREFERENCES_GETTER &&
+            reference.parameterTypes.map { type -> type.toString() } ==
+            listOf("I", "Landroid/content/Context;", "Ljava/lang/String;") &&
+            reference.returnType == "Landroid/content/SharedPreferences;"
+    }
+    if (preferences < 0) return null
+    val result = preferences + 1
+    if (instructions.getOrNull(result)?.opcode != Opcode.MOVE_RESULT_OBJECT) return null
+    val darkMode = instructions.indexOfFirst { it.getReference<MethodReference>()?.toString() == GET_INT }
+    if (darkMode < 0) return null
+    val value = darkMode + 1
+    if (instructions.getOrNull(value)?.opcode != Opcode.MOVE_RESULT) return null
+    val register = (instructions[value] as OneRegisterInstruction).registerA
+    val apply = instructions.getOrNull(value + 1) ?: return null
+    val reference = apply.getReference<MethodReference>()
+    if (apply.opcode !in setOf(Opcode.INVOKE_STATIC, Opcode.INVOKE_STATIC_RANGE) ||
+        reference?.parameterTypes?.map { type -> type.toString() } != listOf("I") ||
+        reference.returnType != "V" ||
+        invokeRegisters(apply)?.singleOrNull() != register
+    ) {
+        return null
+    }
+    return result
+}
+
+/**
+ * The methods that load TikTok's theme preferences and apply the stored dark mode: the app's own
+ * (X.02ZT.LJJJ on 48.0.2, X.02ZS.LJJJ on 48.0.4) and the Spark page's (X.0DD0.LJJJLL, X.0DD4.LJJJJJL).
+ * Found by shape, since the class names change every build.
+ */
+internal object ThemeInitializerFingerprint : Fingerprint(
+    returnType = "V",
+    strings = listOf(THEME_PREFERENCES),
+    custom = { method, _ -> method.themePreferencesResult() != null },
+)
+
 /**
  * The switch for AMOLED dark theme in Hushfeed settings, and the hooks it drives (#372), while
  * [active] (the patch's inAppSwitch option). Left out, it changes nothing: its hooks rebuild
@@ -285,22 +343,18 @@ internal fun hookAmoledThemeSwitch(): AmoledThemeSwitchSites {
 internal fun amoledThemeSwitchPatch(active: () -> Boolean) = bytecodePatch {
     dependsOn(settingsPatch, sharedExtensionPatch)
     execute {
-        for ((owner, name) in listOf("LX/02ZT;" to "LJJJ", "LX/0DD0;" to "LJJJLL")) {
-            val theme = mutableClassDefBy(owner).methods.singleOrNull { it.name == name }
-                ?: throw PatchException("AMOLED dark theme: TikTok's theme initializer was not found")
-            val instructions = theme.implementation!!.instructions
-            val preferences = instructions.indexOfFirst {
-                val reference = it.getReference<MethodReference>()
-                reference?.name == "LIZJ" &&
-                    reference.parameterTypes.map { type -> type.toString() } ==
-                    listOf("I", "Landroid/content/Context;", "Ljava/lang/String;") &&
-                    reference.returnType == "Landroid/content/SharedPreferences;"
-            }
-            if (preferences < 0 || instructions.getOrNull(preferences + 1)?.opcode != Opcode.MOVE_RESULT_OBJECT) {
-                throw PatchException("AMOLED dark theme: TikTok's theme preferences were not found")
-            }
-            val register = (instructions[preferences + 1] as OneRegisterInstruction).registerA
-            theme.addInstruction(preferences + 2,
+        val initializers = ThemeInitializerFingerprint.matchAllOrNull().orEmpty()
+        if (initializers.size != THEME_INITIALIZERS) {
+            throw PatchException(
+                "AMOLED dark theme: expected $THEME_INITIALIZERS theme initializers, found ${initializers.size}.",
+            )
+        }
+        initializers.forEach { match ->
+            val theme = match.method
+            val result = theme.themePreferencesResult()
+                ?: throw PatchException("AMOLED dark theme: TikTok's theme preferences were not found")
+            val register = (theme.implementation!!.instructions.toList()[result] as OneRegisterInstruction).registerA
+            theme.addInstruction(result + 1,
                 "invoke-static/range { v$register .. v$register }, Lapp/morphe/extension/tiktok/theme/AmoledTheme;->defaultDarkMode(Landroid/content/SharedPreferences;)V")
         }
         if (!active()) return@execute
