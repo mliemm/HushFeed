@@ -76,7 +76,8 @@ public final class StartupMessage {
                 return;
             }
             showing = null;
-            UpdateNotice.onOpening(activity);
+            // Our own site first: when it answers, the GitHub card is skipped.
+            if (!SiteUpdate.onOpening(activity)) UpdateNotice.onOpening(activity);
             if (!Settings.STARTUP_MESSAGE.get()) return;
             String title = Settings.STARTUP_MESSAGE_TITLE.get().trim();
             String text = Settings.STARTUP_MESSAGE_TEXT.get().trim();
