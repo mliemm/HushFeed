@@ -765,7 +765,7 @@ class TikTokPatchAnchorsMatchFixturesTest {
      * is formatted, and hands the extension the text and the cell's Aweme. One bind per declared
      * build, the item in the register its statistics were asked of, and the text the one the
      * cell's next setText writes (v7 and v12 on 47.9.2, v9 and v13 on 47.8.3, v14 and v13 on
-     * 48.0.2).
+     * 48.0.4).
      */
     @Test
     fun `profile grid view count site for engagement rate resolves on every declared build`() {

@@ -71,7 +71,7 @@ internal object CommentSheetHeightFingerprint : Fingerprint(
  * Where the comment sheet sizes its panel (`DefaultCommentPageContainerFragment.gq1(IZ)V` on
  * 47.4.3). It asks the config for the mode, and when the mode is above 0 it sets the panel's
  * height from the method above and lets the list fill it by weight. A mode of 0 takes a fixed
- * height instead and never asks. On 48.0.2 the (IZ)V (`rw0`) only stores its two arguments and
+ * height instead and never asks. On 48.0.4 the (IZ)V (`rw0`) only stores its two arguments and
  * hands the sizing to `MX(Configuration)V`, which `onConfigurationChanged` calls too, so the
  * sizing is looked for in either shape.
  */

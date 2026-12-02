@@ -44,7 +44,7 @@ class FeedTranslationsAnchorsTest {
                     readers += classDef.methods.filter { it.feedTranslationReverseRead() != null }
                 }
             }
-            // 48.0.2 reads the key in two places: the lazy that keeps it for the process, and the
+            // 48.0.4 reads the key in two places: the lazy that keeps it for the process, and the
             // plain getter LX/04dA.LIZ that asks the App AB again behind its own cache. Only the
             // lazy is the read the patch hooks, so the count is held to the lazy shape.
             val lazies = readers.filter { it.returnType == "Ljava/lang/Object;" && it.parameterTypes.isEmpty() }

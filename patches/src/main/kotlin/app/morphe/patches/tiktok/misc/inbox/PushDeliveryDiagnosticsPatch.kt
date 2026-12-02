@@ -31,14 +31,14 @@ internal const val PUSH_REPORT = "Lapp/morphe/extension/tiktok/inbox/PushDeliver
 internal const val PUSH_SETUP_BODY = "Lcom/ss/android/ugc/aweme/legoImp/task/InitPushTask;->LJ(Landroid/content/Context;)V"
 internal const val TOKEN_REQUEST = "LX/0GIV;->LIZ(Landroid/content/Context;)V"
 internal const val TOKEN_FORWARD = "LX/0GIV;->LIZIZ(Landroid/content/Context;Ljava/lang/String;)V"
-internal const val TOKEN_RESULT = "LX/0GIY;->LIZ(LX/0Aro;)V"
+internal const val TOKEN_RESULT = "LX/0GIY;->LIZ(LX/0Ars;)V"
 internal const val TOKEN_UPLOAD = "Lcom/bytedance/push/task/SendTokenTask;->LIZIZ(LX/0GIx;)V"
 internal const val FCM_RECEIVE = "Lcom/fcm/service/SSGcmListenerService;->onMessageReceived(Lcom/google/firebase/messaging/RemoteMessage;)V"
 internal const val NATIVE_MESSAGE = "Lcom/ss/android/ugc/awemepushlib/di/ies/MessageHandler;->onHandleMessage(Landroid/content/Context;ILjava/lang/String;ILjava/lang/String;)V"
 internal val PUSH_NATIVE_METHODS = setOf(PUSH_SETUP_BODY, TOKEN_REQUEST, TOKEN_FORWARD, TOKEN_RESULT, TOKEN_UPLOAD, FCM_RECEIVE, NATIVE_MESSAGE)
 
 internal fun supportsNativePushProfile(packageName: String?, version: String?) =
-    packageName == "com.ss.android.ugc.trill" && version == "48.0.2"
+    packageName == "com.ss.android.ugc.trill" && version == "48.0.4"
 
 internal data class PushObservation(val index: Int, val event: String, val atLabel: Boolean = true)
 internal fun Method.pushDescriptor() = "$definingClass->$name(${parameterTypes.joinToString("")})$returnType"
@@ -50,7 +50,7 @@ private fun Instruction.call() = getReference<MethodReference>()?.let {
 internal fun planNativePushDiagnostics(classes: Iterable<ClassDef>): Map<Method, List<PushObservation>> {
     val methods = classes.flatMap { it.methods }.filter { it.pushDescriptor() in PUSH_NATIVE_METHODS }
     if (methods.map { it.pushDescriptor() }.toSet() != PUSH_NATIVE_METHODS || methods.size != PUSH_NATIVE_METHODS.size) {
-        throw PatchException("Push diagnostics: missing or duplicate global 48.0.2 native method.")
+        throw PatchException("Push diagnostics: missing or duplicate global 48.0.4 native method.")
     }
     return methods.associateWith(::planPushObservations)
 }
@@ -80,17 +80,17 @@ internal fun planPushObservations(method: Method): List<PushObservation> {
     }
     when (method.pushDescriptor()) {
         PUSH_SETUP_BODY -> {
-            call("Lcom/ss/android/ugc/awemepushapi/IPushApi;->init(Landroid/content/Context;LX/027m;)V")
+            call("Lcom/ss/android/ugc/awemepushapi/IPushApi;->init(Landroid/content/Context;LX/027l;)V")
             call("Lcom/ss/android/ugc/awemepushapi/IPushApi;->setupNotificationChannelRestore(Landroid/content/Context;)V")
             record(0, "setupBody")
         }
         TOKEN_REQUEST -> {
-            call("LX/0Aro;->LIZIZ(LX/0D1z;)LX/0Aro;")
+            call("LX/0Ars;->LIZIZ(LX/0D23;)LX/0Ars;")
             if (instructions.none { it.call() == "LX/0GIY;-><init>(Landroid/content/Context;)V" }) fail("FCM completion owner")
             record(0, "tokenRequest")
         }
         TOKEN_RESULT -> {
-            call("LX/0Aro;->LJIILL()Z")
+            call("LX/0Ars;->LJIILL()Z")
             if (instructions.count { it.opcode == Opcode.IF_EQZ } != 3) fail("null/success/result branches")
             record(call(TOKEN_FORWARD), "tokenResultPresent")
             record(errorAfter("token is empty"), "tokenResultRejectedOrEmpty")
@@ -123,7 +123,7 @@ internal fun planPushObservations(method: Method): List<PushObservation> {
             record(0, "uploadEntered")
             record(ignoredReturn, "uploadIgnored")
             record(cached, "uploadCached")
-            record(call("LX/02um;->LIZJ(Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;"), "uploadAttempted")
+            record(call("LX/02ul;->LIZJ(Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;"), "uploadAttempted")
             record(accepted, "uploadAccepted")
             record(rejected, "uploadRejected")
             record(errorAfter("token is empty"), "uploadEmpty")

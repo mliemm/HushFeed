@@ -41,10 +41,10 @@ public final class InboxRenderedModels {
         // The probe has a different loader. Resolve all native owners from the captured adapter.
         ClassLoader loader = adapter.getClass().getClassLoader();
         return read(adapter, new Schema(type("com.bytedance.ies.powerlist.PowerAdapter", loader),
-                type("X.069P", loader), type("X.06AY", loader),
-                type("com.bytedance.ies.powerlist.PowerStub", loader), type("X.069s", loader),
-                type("X.069n", loader), type("X.069t", loader), type("X.0699", loader),
-                type("X.0GWE", loader), type("X.06A7", loader)));
+                type("X.069O", loader), type("X.06AX", loader),
+                type("com.bytedance.ies.powerlist.PowerStub", loader), type("X.069r", loader),
+                type("X.069m", loader), type("X.069s", loader), type("X.0698", loader),
+                type("X.0GWE", loader), type("X.06A6", loader)));
     }
 
     static Result read(Object adapter, Schema schema) throws ReflectiveOperationException {

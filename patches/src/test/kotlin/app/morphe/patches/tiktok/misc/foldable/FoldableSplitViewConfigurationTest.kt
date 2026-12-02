@@ -167,7 +167,7 @@ class FoldableSplitViewConfigurationTest {
 
     /**
      * What FeedSplitContainerFingerprint matches on, read straight off the dex. The registration is
-     * the manager itself or a facade whose body hands the call to it, as 48.0.2's Play build does.
+     * the manager itself or a facade whose body hands the call to it, as 48.0.4's Play build does.
      */
     private fun Method.matchesFeedSplitContainer(classes: Map<String, ClassDef>): Boolean =
         returnType == "Landroid/view/View;" &&

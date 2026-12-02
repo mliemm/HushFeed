@@ -35,8 +35,8 @@ class SeekbarGatesTest {
         )).apply { addInstructionsWithLabels(0, smali) }
 
     /** The reasons method, two checks of the shape TikTok writes: call, move-result, branch, log line. */
-    private fun reasons(dragOwner: String = "LX/01WL;", inverseCall: String = "invoke-static {p1}, LX/0PKg;->LIZ($AWEME)Z") =
-        method("LX/04K0;", "LJII", listOf(AWEME), "Z", 4, """
+    private fun reasons(dragOwner: String = "LX/01WL;", inverseCall: String = "invoke-static {p1}, LX/1AUJ;->LIZ($AWEME)Z") =
+        method("LX/04Jx;", "LJII", listOf(AWEME), "Z", 4, """
             invoke-static {p1}, $dragOwner->LIZIZ($AWEME)Z
             move-result v0
             if-nez v0, :draggable
@@ -101,7 +101,7 @@ class SeekbarGatesTest {
     fun `each log line names the static (Aweme)Z call above it`() {
         val reasons = reasons()
         val inverse = reasons.gateBefore(INVERSE_EXPERIMENT_LOG)
-        assertEquals("LX/0PKg;", inverse.definingClass)
+        assertEquals("LX/1AUJ;", inverse.definingClass)
         assertEquals("LIZ", inverse.name)
         val drag = reasons.gateBefore(CANNOT_DRAG_LOG)
         assertEquals("LX/01WL;", drag.definingClass)
@@ -112,13 +112,13 @@ class SeekbarGatesTest {
     fun `a missing line and a call of another shape are refused by name`() {
         assertThrows(PatchException::class.java) { reasons().gateBefore("can not show seekbar, state: 9, no such line") }
         // The call above the inverse line takes a String: not the video's gate.
-        val other = reasons(inverseCall = "invoke-static {p1}, LX/0PKg;->LIZ(Ljava/lang/String;)Z")
+        val other = reasons(inverseCall = "invoke-static {p1}, LX/1AUJ;->LIZ(Ljava/lang/String;)Z")
         assertThrows(PatchException::class.java) { other.gateBefore(INVERSE_EXPERIMENT_LOG) }
     }
 
     @Test
     fun `the inverse gate is answered at its entry and the host's own body is kept behind the switch`() {
-        val gate = method("LX/0PKg;", "LIZ", listOf(AWEME), "Z", 3, """
+        val gate = method("LX/1AUJ;", "LIZ", listOf(AWEME), "Z", 3, """
             iget-boolean v0, p0, $AWEME->isPaidContent:Z
             return v0
         """)

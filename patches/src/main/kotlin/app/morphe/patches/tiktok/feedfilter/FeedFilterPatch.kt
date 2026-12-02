@@ -1092,7 +1092,7 @@ val feedFilterPatch = bytecodePatch(
 
         // An empty list is the app's own "no card to ask for", so the Lemon8 promo is never
         // requested and never arrives. Remove feed ads also drops it from the list if it came
-        // another way. TikTok 48.0.2 has no Lemon8 card handler left (LemonServiceImpl answers
+        // another way. TikTok 48.0.4 has no Lemon8 card handler left (LemonServiceImpl answers
         // null for it), so the card is never asked for there and there's nothing to guard.
         Lemon8CardRequestFingerprint.methodOrNull?.let { method ->
             method.requireLocals("Feed filter", 1)
@@ -1480,7 +1480,7 @@ internal fun MutableMethod.hideSearchAnswerCardAtReturns(required: Boolean) {
         .map { it.index }
     if (returnIndices.isEmpty()) return skip("has no return to hook")
     // The two registers are named by a plain invoke, which reaches v15 and no further. A frame
-    // that keeps them higher (48.0.2 trill holds the view at v14 and the protocol at v17) gets
+    // that keeps them higher (48.0.4 trill holds the view at v14 and the protocol at v17) gets
     // them copied into a local first; nothing is live at a return, so that copy is safe.
     val call = callThroughLocals(
         "Feed filter",
@@ -1608,7 +1608,7 @@ private fun MutableMethod.filterChainedCacheDelivery(
     // The block used to do its work in the payload's own register, so both labels it re-enters
     // at were reached with a boolean sitting in a register the native path holds a reference in.
     // On 46.2.3 the instruction at each label writes that register before anything reads it
-    // (index 6 and index 8 of LX/0lxc;->LIZ), so nothing was actually wrong; the block no longer
+    // (index 6 and index 8 of LX/0j56;->LIZ), so nothing was actually wrong; the block no longer
     // depends on the host doing that. A register of its own also leaves the payload read the
     // patcher branched on exactly as the host wrote it.
     val scratchRegister = getFreeRegisterProvider(

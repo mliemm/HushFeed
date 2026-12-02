@@ -35,8 +35,8 @@ import org.junit.Test
 
 private const val MANAGER = "Lcom/ss/android/ugc/aweme/framework/services/ServiceManager;"
 private const val FACTORY = "Lcom/bytedance/ies/ugc/aweme/network/IRetrofitFactory;"
-private const val CLIENT = "LX/03ar;"
-private const val SERVICE = "LX/1Lhl;"
+private const val CLIENT = "LX/03ao;"
+private const val SERVICE = "LX/1NDQ;"
 
 /**
  * What Account cleanup (#332) bridges to, held to each declared build: one liked videos list
@@ -119,7 +119,7 @@ class AccountCleanupServicesTest {
     fun `a general request service that changed shape is not taken`() {
         val get = "doGet" to listOf("Z", "I", "Ljava/lang/String;", "Ljava/util/Map;", "Ljava/util/List;", "Ljava/lang/Object;")
         val post = "doPost" to listOf("I", "Ljava/lang/String;", "Ljava/util/Map;", "Ljava/util/Map;", "Ljava/util/List;", "Ljava/lang/Object;")
-        assertTrue("48.0.2's shape", isNetworkApi(networkApi(get, post)))
+        assertTrue("48.0.4's shape", isNetworkApi(networkApi(get, post)))
         assertFalse("no doPost", isNetworkApi(networkApi(get)))
         assertFalse("a second doGet", isNetworkApi(networkApi(get, post, "doGet" to listOf("Ljava/lang/String;"))))
         assertFalse("doGet without its first flag", isNetworkApi(networkApi("doGet" to get.second.drop(1), post)))
@@ -133,7 +133,7 @@ class AccountCleanupServicesTest {
         NETWORK_API, flags, "Ljava/lang/Object;", null, null, null, null,
         methods.map { (name, parameters) ->
             ImmutableMethod(NETWORK_API, name, parameters.map { ImmutableMethodParameter(it, null, null) },
-                "LX/03sF;", AccessFlags.PUBLIC.value or AccessFlags.ABSTRACT.value, null, null, null)
+                "LX/03sC;", AccessFlags.PUBLIC.value or AccessFlags.ABSTRACT.value, null, null, null)
         },
     )
 
@@ -211,7 +211,7 @@ class AccountCleanupServicesTest {
             ImmutableInstruction11x(Opcode.RETURN_OBJECT, 0),
         )
         return ImmutableMethod(
-            "LX/1Lhk;", "make", listOf(), "Ljava/lang/Object;",
+            "LX/1NDR;", "make", listOf(), "Ljava/lang/Object;",
             AccessFlags.PUBLIC.value or AccessFlags.STATIC.value, null, null,
             ImmutableMethodImplementation(2, instructions, null, null),
         )

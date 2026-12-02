@@ -81,7 +81,7 @@ internal fun Fingerprint.takes(method: Method, classDef: ClassDef): Boolean {
 
 /**
  * Whether [classDef] holds a method [cf] takes, remembered per class and fingerprint. A test that
- * asks about every method of a class would otherwise judge the class once per method: 48.0.2 has
+ * asks about every method of a class would otherwise judge the class once per method: 48.0.4 has
  * 496,097 classes and 2,121,418 methods, its biggest class 3,346 methods, so the grid sort test's
  * two fingerprints re-read 209,518,240 method pairs and ran for half an hour. Classes of eight
  * methods or fewer are judged again rather than remembered: they hold 2.2% of that work and 92%

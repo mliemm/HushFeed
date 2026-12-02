@@ -38,15 +38,15 @@ class ProgressStoreTest {
             }
     }
 
-    private val v4623 = Build("LX/195L;", "LX/0BZg;", "LX/0Lrv;")
-    private val v4683 = Build("LX/0MRr;", "LX/0fgG;", "LX/0MTz;")
+    private val v4623 = Build("LX/195L;", "LX/0BZk;", "LX/0Lrv;")
+    private val v4683 = Build("LX/0MRs;", "LX/1854;", "LX/0MU0;")
 
     @Test
     fun `the store is read off the put that ends the progress callback`() {
         val store = storeOf(v4623)
         assertEquals(
-            "sget-object v0, LX/195L;->LIZLLL:LX/0BZg;\n" +
-                "invoke-interface {v0}, LX/0BZg;->getValue()Ljava/lang/Object;\n" +
+            "sget-object v0, LX/195L;->LIZLLL:LX/0BZk;\n" +
+                "invoke-interface {v0}, LX/0BZk;->getValue()Ljava/lang/Object;\n" +
                 "move-result-object v0\n" +
                 "check-cast v0, Landroid/util/LruCache;",
             store.cacheLoad,
@@ -61,19 +61,19 @@ class ProgressStoreTest {
         // class with no fields at all.
         val store = storeOf(v4683)
         assertEquals(
-            "sget-object v0, LX/0MRr;->LIZLLL:LX/0fgG;\n" +
-                "invoke-interface {v0}, LX/0fgG;->getValue()Ljava/lang/Object;\n" +
+            "sget-object v0, LX/0MRs;->LIZLLL:LX/1854;\n" +
+                "invoke-interface {v0}, LX/1854;->getValue()Ljava/lang/Object;\n" +
                 "move-result-object v0\n" +
                 "check-cast v0, Landroid/util/LruCache;",
             store.cacheLoad,
         )
-        assertEquals("LX/0MRr;->LJ:LX/0MTz;", store.lastRecord.smali())
-        assertEquals("LX/0MRr;->LJFF:Ljava/lang/String;", store.lastAid.smali())
+        assertEquals("LX/0MRs;->LJ:LX/0MU0;", store.lastRecord.smali())
+        assertEquals("LX/0MRs;->LJFF:Ljava/lang/String;", store.lastAid.smali())
     }
 
     @Test
     fun `a cache behind a static getter is read the same way`() {
-        // 48.0.2's Play build: no Lazy, a static getter on the holder answering the LruCache.
+        // 48.0.4's Play build: no Lazy, a static getter on the holder answering the LruCache.
         val build = Build("LX/05KP;", "", "LX/0QLg;", aid = "LJII")
         val store = storeOf(build)
         assertEquals(

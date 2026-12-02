@@ -51,7 +51,7 @@ internal fun MethodReference.smali() =
  *
  * <p>That put takes the cache out of the Lazy (a static of the holder, through `getValue()` and a
  * cast to `LruCache`), or out of a static getter on the holder that answers the `LruCache` itself
- * (48.0.2's Play build has no Lazy), and stores the record it has just written into the holder's
+ * (48.0.4's Play build has no Lazy), and stores the record it has just written into the holder's
  * "last record" static. The aid beside it is the one String static the holder's own reader writes next to the
  * record: the reader is the holder's only static `(String)` method handing a record back, and it
  * answers from those two statics before it goes to the cache. Anything that does not line up

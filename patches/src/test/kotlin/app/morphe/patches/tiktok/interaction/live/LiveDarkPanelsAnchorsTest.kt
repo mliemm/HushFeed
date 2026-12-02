@@ -369,7 +369,7 @@ class LiveDarkPanelsAnchorsTest {
                 val read = (context - 1 downTo 0).first {
                     original[it].opcode == Opcode.IGET_OBJECT && (original[it] as TwoRegisterInstruction).registerB == labels.strip
                 }
-                assertEquals("${apk.name}: the strip", "LX/108r;", ((original[read] as ReferenceInstruction).reference as FieldReference).definingClass)
+                assertEquals("${apk.name}: the strip", "LX/10Aw;", ((original[read] as ReferenceInstruction).reference as FieldReference).definingClass)
             }
 
             // The hook as the patch writes it: right before the card walks the labels, the
@@ -411,7 +411,7 @@ class LiveDarkPanelsAnchorsTest {
             if ("47.4.3" in apk.name) {
                 // X/0wEX finds the box as id/hwn, the ConstraintLayout layout/ha3 draws on
                 // drawable/e9l, a white shape (2026-10-20).
-                assertEquals("${apk.name}: the event module", "LX/1C6W;", bind.definingClass)
+                assertEquals("${apk.name}: the event module", "LX/10YS;", bind.definingClass)
                 val module = classes.getValue(bind.definingClass)
                 val hwn = module.methods.any { method ->
                     method.implementation?.instructions?.any { (it as? NarrowLiteralInstruction)?.narrowLiteral == 0x7f0a2ae3 } == true
@@ -429,7 +429,7 @@ class LiveDarkPanelsAnchorsTest {
             assertEquals("${apk.name}: the hook's call", "eventBox", ((hook as ReferenceInstruction).reference as MethodReference).name)
             assertEquals(event.box, (hook as FiveRegisterInstruction).registerC)
             assertEquals(Opcode.IGET_OBJECT, code[event.at - 1].opcode)
-            // 48.0.2 null-checks the box straight after the read; the Play build puts a const/4
+            // 48.0.4 null-checks the box straight after the read; the Play build puts a const/4
             // between them, so the check is the first IF_EQZ on the box within three.
             val check = (event.at + 1..minOf(event.at + 3, code.lastIndex)).firstOrNull {
                 code[it].opcode == Opcode.IF_EQZ && (code[it] as OneRegisterInstruction).registerA == event.box
@@ -478,11 +478,11 @@ class LiveDarkPanelsAnchorsTest {
             assertEquals("${apk.name}: the badge bind", 1, found.size)
             val bind = found.single()
             val calls = badgeTileCalls(bind)!!
-            if ("48.0.2" in apk.name) {
-                // X.106E.LJJIIZI(User)Z: its tile is a lazy field cast to View, and each
+            if ("48.0.4" in apk.name) {
+                // X.11kT.LJJIIZI(User)Z: its tile is a lazy field cast to View, and each
                 // background it picks (a border around the server's art, a server color, or a
                 // border alone) goes on in a call of its own.
-                assertEquals("${apk.name}: the badge module", "LX/106E;", bind.definingClass)
+                assertEquals("${apk.name}: the badge module", "LX/11kT;", bind.definingClass)
                 assertEquals("${apk.name}: the badge bind", "LJJIIZI", bind.name)
                 assertEquals("${apk.name}: one background call per path", 3, calls.size)
             }
@@ -964,7 +964,7 @@ class LiveDarkPanelsAnchorsTest {
                     assertEquals(listOf(old.registerC, old.registerD, old.registerE), listOf(now.registerC, now.registerD, now.registerE))
                 }
             }
-            if ("48.0.2" in apk.name) {
+            if ("48.0.4" in apk.name) {
                 // The room's setTheme applies six color scheme styles (aapt2 dump, 2026-11-08).
                 assertEquals("${apk.name}: setTheme's styles", 6, setTheme.implementation!!.instructions.count { appliesStyle(it) })
             }
@@ -1014,7 +1014,7 @@ class LiveDarkPanelsAnchorsTest {
             assertEquals(listOf(colorTheme.definingClass, colorTheme.name, listOf("Landroid/content/Context;", "Z")),
                 listOf(target.definingClass, target.name, target.parameterTypes.map(CharSequence::toString)))
             assertEquals(listOf(2, 0, 1), (back as FiveRegisterInstruction).let { listOf(it.registerCount, it.registerC, it.registerD) })
-            if ("48.0.2" in apk.name) {
+            if ("48.0.4" in apk.name) {
                 // X.0Igo.LIZ applies style/uw (dark: #ff121212 surfaces, #1affffff text) or
                 // style/uy (light: #fff8f8f8 surfaces, #1a161823 text), which differ in 319
                 // attributes (aapt2 dump, 2026-11-29).
@@ -1093,7 +1093,7 @@ class LiveDarkPanelsAnchorsTest {
             if ("47.4.3" in apk.name) {
                 // X/0wJT puts drawable/e9l on its row in LJIJ and drawable/e9i in the bind's
                 // branch for a host with no group yet (2026-10-20).
-                assertEquals("${apk.name}: the group chat module", "LX/0e3V;", found.single().definingClass)
+                assertEquals("${apk.name}: the group chat module", "LX/0e2H;", found.single().definingClass)
                 assertEquals("${apk.name}: one call each", mapOf("LJIIJ" to listOf(54), "LJIJ" to listOf(3)),
                     calls.mapKeys { it.key.name }.toSortedMap())
             }
@@ -1515,12 +1515,12 @@ class LiveDarkPanelsAnchorsTest {
             val (owner, make) = found.single()
             val binder = rowBinder(make, owner)!!
             if ("47.4.3" in apk.name) {
-                assertEquals("${apk.name}: the row binders' base", "LX/0yc8;", owner.type)
+                assertEquals("${apk.name}: the row binders' base", "LX/0zBH;", owner.type)
                 assertEquals(listOf("LIZIZ", "LIZJ", "LJIIIIZZ"),
                     listOf(binder.layout.name, binder.attach.name, binder.holder.name))
                 // The trending tab's rows come from the ranking's row binder, which builds on it.
                 assertTrue("${apk.name}: the ranking's row binder left the base",
-                    owner.type in generateSequence("LX/1IFM;") { classes[it]?.superclass }.toList())
+                    owner.type in generateSequence("LX/1CZz;") { classes[it]?.superclass }.toList())
             }
 
             // The hook as the patch writes it: the extension asked first, its row handed to the

@@ -19,7 +19,7 @@ import org.junit.Test
 class NativeCoordinateLongPressHookTest {
     @Test
     fun bothNativeCoordinateCallbacksUseXAndKeepTheirOriginalEventBranches() {
-        for (owner in listOf("LX/0hL3;", "LX/0XtS;")) {
+        for (owner in listOf("LX/0hL3;", "LX/0YzB;")) {
             val method = callback(owner)
             val original = method.implementation!!.instructions.toList()
             assertEquals(if (owner == "LX/0hL3;") 24 else 19, original.size)
@@ -64,7 +64,7 @@ class NativeCoordinateLongPressHookTest {
             }
             val event = instructions.first { instruction ->
                 val ref = (instruction as? ReferenceInstruction)?.reference as? MethodReference
-                ref?.definingClass == "LX/0crU;" && ref.name == "<init>"
+                ref?.definingClass == "LX/0TA1;" && ref.name == "<init>"
             } as FiveRegisterInstruction
             assertEquals(listOf(2, 4, 1, 5, 0),
                 listOf(event.registerC, event.registerD, event.registerE, event.registerF, event.registerG))
@@ -102,13 +102,13 @@ class NativeCoordinateLongPressHookTest {
             invoke-static { v0 }, LX/0BrG;->LIZ(Ljava/lang/String;)Z
             move-result v0
             if-eqz v0, :done
-            new-instance v2, LX/0crU;
+            new-instance v2, LX/0TA1;
             iget-object v0, p0, $owner->LIZ:Lcom/ss/android/ugc/aweme/feed/model/BaseFeedPageParams;
             iget v1, v0, Lcom/ss/android/ugc/aweme/feed/model/BaseFeedPageParams;->awemeFromPage:I
             $identity
             :event
-            invoke-direct { v2, p1, v1, p2, v0 }, LX/0crU;-><init>(FIFI)V
-            invoke-static { v2 }, LX/06ry;->LIZ(Lcom/ss/android/ugc/governance/eventbus/IEvent;)Lcom/ss/android/ugc/governance/eventbus/IEvent;
+            invoke-direct { v2, p1, v1, p2, v0 }, LX/0TA1;-><init>(FIFI)V
+            invoke-static { v2 }, LX/06rx;->LIZ(Lcom/ss/android/ugc/governance/eventbus/IEvent;)Lcom/ss/android/ugc/governance/eventbus/IEvent;
             :done
             return-void
             $nullContext

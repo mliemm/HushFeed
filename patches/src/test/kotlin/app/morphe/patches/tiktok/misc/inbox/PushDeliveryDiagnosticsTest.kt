@@ -25,13 +25,13 @@ import java.util.zip.ZipFile
 
 /**
  * Reads only the DEX entries that define the native owners, then applies the real insertion
- * function. On 48.0.2 those are classes3 (InitPushTask), classes10 (the FCM token helper, its
+ * function. On 48.0.4 those are classes3 (InitPushTask), classes10 (the FCM token helper, its
  * completion and SendTokenTask) and classes38 (MessageHandler and SSGcmListenerService).
  */
 class PushDeliveryDiagnosticsTest {
     private val classes: List<ClassDef> by lazy {
         val owners = PUSH_NATIVE_METHODS.map { it.substringBefore("->") }.toSet()
-        ZipFile(Fixtures.apkOf("48.0.2")).use { apk ->
+        ZipFile(Fixtures.apkOf("48.0.4")).use { apk ->
             listOf("classes3.dex", "classes10.dex", "classes38.dex").flatMap { name ->
                 apk.getInputStream(apk.getEntry(name)).buffered().use { input ->
                     DexBackedDexFile.fromInputStream(Opcodes.getDefault(), input).classes.filter { it.type in owners }
@@ -48,10 +48,10 @@ class PushDeliveryDiagnosticsTest {
     }
 
     @Test fun onlyTheExactGlobalProfileUsesNativeAnchors() {
-        assertTrue(supportsNativePushProfile("com.ss.android.ugc.trill", "48.0.2"))
-        assertFalse(supportsNativePushProfile("com.zhiliaoapp.musically", "48.0.2"))
+        assertTrue(supportsNativePushProfile("com.ss.android.ugc.trill", "48.0.4"))
+        assertFalse(supportsNativePushProfile("com.zhiliaoapp.musically", "48.0.4"))
         assertFalse(supportsNativePushProfile("com.ss.android.ugc.trill", "47.4.3"))
-        assertFalse(supportsNativePushProfile(null, "48.0.2"))
+        assertFalse(supportsNativePushProfile(null, "48.0.4"))
         assertFalse(supportsNativePushProfile("com.ss.android.ugc.trill", null))
     }
 

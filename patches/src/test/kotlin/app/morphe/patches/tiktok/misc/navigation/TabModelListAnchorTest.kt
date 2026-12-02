@@ -47,12 +47,12 @@ class TabModelListAnchorTest {
             addInstructionsWithLabels(
                 0,
                 """
-                    invoke-static {}, LX/023J;->LIZJ()Z
+                    invoke-static {}, LX/023I;->LIZJ()Z
                     move-result v0
                     if-eqz v0, :fill
-                    iget-object v0, p0, $assem->LLLFFI:LX/1Vo7;
+                    iget-object v0, p0, $assem->LLLFFI:LX/1GFs;
                     if-eqz v0, :fill
-                    iget-object v0, v0, LX/1Vo7;->LJIIZILJ:Ljava/lang/ThreadLocal;
+                    iget-object v0, v0, LX/1GFs;->LJIIZILJ:Ljava/lang/ThreadLocal;
                     invoke-virtual { v0 }, Ljava/lang/ThreadLocal;->get()Ljava/lang/Object;
                     move-result-object v0
                     check-cast v0, Ljava/util/List;
@@ -100,7 +100,7 @@ class TabModelListAnchorTest {
                     if-eqz v0, :done
                     iget-object v2, p0, $assem->LLJJJJ:$list
                     iget-object v1, p0, $assem->LLJJJJJIL:$list
-                    invoke-static { v2, v1 }, LX/1G55;->LIZ(Ljava/util/List;Ljava/util/List;)V
+                    invoke-static { v2, v1 }, LX/1K3u;->LIZ(Ljava/util/List;Ljava/util/List;)V
                     :done
                     iget-object v0, p0, $assem->LLJJJJ:$list
                     return-object v0
@@ -114,7 +114,7 @@ class TabModelListAnchorTest {
 
     @Test
     fun `a getter that seeds its lists on a cold launch is still one, beside a rebuild with its filler`() {
-        // 48.0.2: the bottom getter (Ao1) asks its lists whether they're empty and how big they
+        // 48.0.4: the bottom getter (Ao1) asks its lists whether they're empty and how big they
         // are while it seeds them, and ends on a throw from its lock. The rebuild getter beside it
         // (gB) calls the same filler and hands two lists to a rebuild task.
         val bottom = MutableMethod(
@@ -128,12 +128,12 @@ class TabModelListAnchorTest {
                 0,
                 """
                     invoke-virtual { p0 }, $assem->nr()V
-                    invoke-static {}, LX/023J;->LIZJ()Z
+                    invoke-static {}, LX/023I;->LIZJ()Z
                     move-result v0
                     if-eqz v0, :seed
-                    iget-object v0, p0, $assem->LLLIL:LX/1Vo7;
+                    iget-object v0, p0, $assem->LLLIL:LX/1GFs;
                     if-eqz v0, :seed
-                    invoke-virtual { v0 }, LX/1Vo7;->LJFF()Ljava/util/List;
+                    invoke-virtual { v0 }, LX/1GFs;->LJFF()Ljava/util/List;
                     move-result-object v0
                     if-eqz v0, :seed
                     return-object v0

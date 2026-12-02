@@ -16,7 +16,7 @@ internal const val IM_NOTICE = "Lcom/ss/android/ugc/aweme/im/common/model/IMNoti
  * comes through it with its IMNoticeMsgStruct (the Streak Pet invite, "Grow a Streak Pet
  * together!", as `streak_pet_invite_banner`, next to the AI emoji and photo sticker ones), and a
  * null notice is its own way out: it logs "notice is null" and posts DISMISS to the Inbox's banner
- * slot. The class and the struct keep their names, the method doesn't (yI on 48.0.2), so it's the
+ * slot. The class and the struct keep their names, the method doesn't (yI on 48.0.4), so it's the
  * one void method there taking the struct that logs its entry.
  */
 internal object DmCommonBannerUpdateFingerprint : Fingerprint(

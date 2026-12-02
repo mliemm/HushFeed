@@ -35,7 +35,7 @@ internal const val PROFILE_HOST_ACTIVITY =
 internal const val COMMENT_PHOTO_ACTIVITY = "Lcom/ss/android/ugc/aweme/comment/photocomment/PhotoDetailActivityV2;"
 
 /**
- * TikTok's check whether this device's screens may turn (X.078q.LIZ on 48.0.2): a tablet wide
+ * TikTok's check whether this device's screens may turn (X.078p.LIZ on 48.0.4): a tablet wide
  * enough, in the right test group. Its main screen asks to follow the device when this says yes.
  */
 internal object SupportLandscapeFingerprint : Fingerprint(
@@ -73,8 +73,8 @@ internal val COMMENT_PHOTO_OVERRIDE_REQUESTS = 1..2
  * The comment picture's orientation requests among its [methods]: its override, and the methods
  * that skip it and ask the superclass themselves. Up to 47.9.3 the override asks for portrait
  * whatever it's handed, and create, resume and a configuration change ask the superclass
- * directly. On 48.0.2 the override hands on what it's asked when TikTok's own tablet service
- * (`LX/012R;->pi()`) lets the screen turn and asks for portrait otherwise, and those three go
+ * directly. On 48.0.4 the override hands on what it's asked when TikTok's own tablet service
+ * (`LX/012R;->ti()`) lets the screen turn and asks for portrait otherwise, and those three go
  * through one helper (`LLLLZLLIL`) that asks for portrait under the same test.
  */
 internal fun <M : Method> commentPhotoRequests(methods: Iterable<M>): CommentPhotoRequests<M> {
@@ -116,7 +116,7 @@ internal fun MutableMethod.askThroughTabletRotation() {
 
 /**
  * Sends a direct request at [index] through the screen's own override, same registers, so it
- * gets the same answer. These always ask for portrait, and on 48.0.2 only when TikTok's tablet
+ * gets the same answer. These always ask for portrait, and on 48.0.4 only when TikTok's tablet
  * service keeps the screen upright, which is when the override asks for portrait too.
  */
 internal fun MutableMethod.requestThroughOverride(index: Int, photo: String) {

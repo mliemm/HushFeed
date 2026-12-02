@@ -839,7 +839,7 @@
     "auto": true
    }
   ],
-  "notes": "SecurePopupProbe builds one of TikTok's own Compose popups with its obfuscated classes (X.0mjq, X.08zr, X.0maY, X.0mjo on 48.0.2), so a TikTok build that renames them makes the action fail with an exception line instead of 'ok'; that means the probe needs updating, not that the patch is broken. The popup is shown on top of the feed for a moment and removed by secure-popup-close; it is a controlled test view, not a screen capture. Circle to Search itself is a system gesture and is a review item."
+  "notes": "SecurePopupProbe builds one of TikTok's own Compose popups with its obfuscated classes (X.1Ji6, X.08zp, X.1JUT, X.1Ji5 on 48.0.4), so a TikTok build that renames them makes the action fail with an exception line instead of 'ok'; that means the probe needs updating, not that the patch is broken. The popup is shown on top of the feed for a moment and removed by secure-popup-close; it is a controlled test view, not a screen capture. Circle to Search itself is a system gesture and is a review item."
  },
  {
   "name": "Always show publish date",
@@ -5032,7 +5032,7 @@
   "checks": [
    {
     "id": "record-and-report",
-    "what": "A recording starts, TikTok's gate reads during a few feed swipes are captured, and the report names the 48.0.2 target with at least one gate.",
+    "what": "A recording starts, TikTok's gate reads during a few feed swipes are captured, and the report names the 48.0.4 target with at least one gate.",
     "steps": [
      {
       "open": "feed"
@@ -10058,7 +10058,7 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.02YH",
+       "holder": "X.02YG",
        "getter": "LJIJI",
        "gap": "1200"
       },
@@ -10121,7 +10121,7 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.02YH",
+       "holder": "X.02YG",
        "getter": "LJIJI",
        "gap": "1200"
       },
@@ -10443,7 +10443,7 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.02YH",
+       "holder": "X.02YG",
        "getter": "LJIJI",
        "gap": "1500"
       },
@@ -11652,7 +11652,7 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.02YH",
+       "holder": "X.02YG",
        "getter": "LJIJI",
        "gap": "1500"
       },
@@ -12658,7 +12658,7 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.02YH",
+       "holder": "X.02YG",
        "getter": "LJIJI",
        "gap": "1500"
       },
@@ -13017,7 +13017,7 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.02YH",
+       "holder": "X.02YG",
        "getter": "LJIJI",
        "gap": "1000"
       },
@@ -13046,7 +13046,7 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.02YH",
+       "holder": "X.02YG",
        "getter": "LJIJI",
        "gap": "1000"
       },
@@ -13990,7 +13990,7 @@
     "auto": true
    }
   ],
-  "notes": "The strip empties the effect and VE SDK plugin libraries for both ABIs; 48.0.2's split bundle carries both libraries for arm64-v8a only, so there the strip empties those two. The face model (#285: face effects and Retouch lost the face), libEffectCreatorJni (#285: All effects closed TikTok) and the camera feature dex (libdex_*.so) stay on purpose. On the S22 2026-11-08 with the plugins empty, the camera, Retouch, a face effect, All effects, effect search, the Create tab and the editor all worked and TikTok never tried to load either plugin. The camera walk is not scripted: it uses the camera, and a crash dialog on the audit phone costs a restart."
+  "notes": "The strip empties the effect and VE SDK plugin libraries for both ABIs; 48.0.4's split bundle carries both libraries for arm64-v8a only, so there the strip empties those two. The face model (#285: face effects and Retouch lost the face), libEffectCreatorJni (#285: All effects closed TikTok) and the camera feature dex (libdex_*.so) stay on purpose. On the S22 2026-11-08 with the plugins empty, the camera, Retouch, a face effect, All effects, effect search, the Create tab and the editor all worked and TikTok never tried to load either plugin. The camera walk is not scripted: it uses the camera, and a crash dialog on the audit phone costs a restart."
  },
  {
   "name": "Remove unused language packs",
@@ -14370,7 +14370,7 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.02YH",
+       "holder": "X.02YG",
        "getter": "LJIJI",
        "gap": "300"
       },
@@ -15741,7 +15741,7 @@
      {
       "probe": "countformat",
       "extras": {
-       "class": "X.0D8H",
+       "class": "X.0D8L",
        "method": "LIZIZ",
        "count": "123456"
       },
@@ -15764,7 +15764,7 @@
      {
       "probe": "countformat",
       "extras": {
-       "class": "X.0D8H",
+       "class": "X.0D8L",
        "method": "LIZIZ",
        "count": "123456"
       },

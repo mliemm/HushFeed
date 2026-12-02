@@ -18,7 +18,7 @@ import org.junit.Test
  * The green a few themes send UIShapePrimary and UITextPrimaryDisplay to, per build, which stays
  * as it is. Read off each build's fixture like the tokens themselves.
  */
-private val ACCENT_GREEN = mapOf("48.0.2" to "ea")
+private val ACCENT_GREEN = mapOf("48.0.4" to "ea")
 
 /**
  * Which colors Accent color recolors, held to each declared build's fixture (#84).

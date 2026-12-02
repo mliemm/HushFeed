@@ -132,12 +132,12 @@ class KeepChatPlaceAnchorsTest {
 
     @Test
     fun `an event that already answers its name keeps it, and one answering another name stops the patch`() {
-        fun event(vararg methods: Method) = ImmutableClassDef("LX/0Yze;", AccessFlags.PUBLIC.value, "Ljava/lang/Object;",
+        fun event(vararg methods: Method) = ImmutableClassDef("LX/0YX1;", AccessFlags.PUBLIC.value, "Ljava/lang/Object;",
             listOf("LX/0M8Z;"), null, null, null, methods.toList())
-        val named = chatEventNameMethod(ChatEventName("LX/0Yze;", "OnSendMessageEvent", true))
-        assertEquals(listOf(ChatEventName("LX/0Yze;", "OnSendMessageEvent", false)),
+        val named = chatEventNameMethod(ChatEventName("LX/0YX1;", "OnSendMessageEvent", true))
+        assertEquals(listOf(ChatEventName("LX/0YX1;", "OnSendMessageEvent", false)),
             chatEventNames(patch, "LX/0M8Z;", mapOf("OnSendMessageEvent" to event(named))))
-        assertEquals(listOf(ChatEventName("LX/0Yze;", "OnSendMessageEvent", true)),
+        assertEquals(listOf(ChatEventName("LX/0YX1;", "OnSendMessageEvent", true)),
             chatEventNames(patch, "LX/0M8Z;", mapOf("OnSendMessageEvent" to event())))
         assertThrows(PatchException::class.java) { chatEventNames(patch, "LX/0M8Z;", mapOf("OnGetMessageEvent" to event(named))) }
         assertThrows(PatchException::class.java) { chatEventNames(patch, "LX/0M8W;", mapOf("OnSendMessageEvent" to event())) }
@@ -200,7 +200,7 @@ class KeepChatPlaceAnchorsTest {
         )
     }
 
-    private val DECIDER = ImmutableMethodReference("LX/0MAF;", "LIZ", listOf("LX/0M8Z;", "Ljava/util/List;", "LX/0Tug;", "Z"), "Z")
+    private val DECIDER = ImmutableMethodReference("LX/0MAF;", "LIZ", listOf("LX/0M8Z;", "Ljava/util/List;", "LX/0TQ5;", "Z"), "Z")
 
     private fun decide(reference: MethodReference = DECIDER) = ImmutableInstruction35c(Opcode.INVOKE_INTERFACE, 5, 2, 7, 5, 1, 0, reference)
 
@@ -211,7 +211,7 @@ class KeepChatPlaceAnchorsTest {
 
     private fun returnVoid() = ImmutableInstruction10x(Opcode.RETURN_VOID)
 
-    /** The ability's list change handler cut down, as 48.0.2 has it: eight registers, the event in p1 (v7). */
+    /** The ability's list change handler cut down, as 48.0.4 has it: eight registers, the event in p1 (v7). */
     private fun accept(vararg code: Instruction): Method = ImmutableMethod(
         SUBMIT_LIST_ABILITY, "LJIILL", listOf(ImmutableMethodParameter("LX/0M8Z;", null, null)), "V",
         AccessFlags.PUBLIC.value or AccessFlags.FINAL.value, null, null,

@@ -22,14 +22,14 @@ class TargetBuildTest {
     }
 
     @Test fun `another compile of the same version is refused with the files to use`() {
-        // A different compile of 48.0.2 defines LX/0GIY; with other members, and the others not at all.
+        // A different compile of 48.0.4 defines LX/0GIY; with other members, and the others not at all.
         val other = ImmutableClassDef("LX/0GIY;", AccessFlags.PUBLIC.value, "Ljava/lang/Object;", emptyList(), null,
-            emptySet(), emptyList(), listOf(ImmutableMethod("LX/0GIY;", "LIZ", listOf(ImmutableMethodParameter("LX/0D1z;", null, null)),
+            emptySet(), emptyList(), listOf(ImmutableMethod("LX/0GIY;", "LIZ", listOf(ImmutableMethodParameter("LX/0D23;", null, null)),
                 "V", AccessFlags.PUBLIC.value, emptySet(), emptySet(), null)))
         val lookup: (String) -> ClassDef? = { if (it == "LX/0GIY;") other else null }
         assertEquals(TARGET_BUILD_ANCHORS, missingTargetAnchors(lookup))
-        val refusal = assertThrows(PatchException::class.java) { checkTargetBuild("48.0.2", lookup) }
-        assertTrue(refusal.message!!, refusal.message!!.startsWith("This TikTok 48.0.2 file is a different build"))
+        val refusal = assertThrows(PatchException::class.java) { checkTargetBuild("48.0.4", lookup) }
+        assertTrue(refusal.message!!, refusal.message!!.startsWith("This TikTok 48.0.4 file is a different build"))
         assertTrue(refusal.message!!, "TikTok publishes more than one build per release." in refusal.message!!)
         assertTrue(refusal.message!!, TARGET_BUILD_FILES in refusal.message!!)
     }
@@ -38,7 +38,7 @@ class TargetBuildTest {
         val lookup: (String) -> ClassDef? = { null }
         val refusal = assertThrows(PatchException::class.java) { checkTargetBuild("47.9.3", lookup) }
         assertTrue(refusal.message!!, refusal.message!!.startsWith("This TikTok 47.9.3 file is a different build"))
-        assertTrue(refusal.message!!, "Hushfeed reads TikTok 48.0.2" in refusal.message!!)
+        assertTrue(refusal.message!!, "Hushfeed reads TikTok 48.0.4" in refusal.message!!)
         assertTrue(refusal.message!!, TARGET_BUILD_FILES in refusal.message!!)
     }
 

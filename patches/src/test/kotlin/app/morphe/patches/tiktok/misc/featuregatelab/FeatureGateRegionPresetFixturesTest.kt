@@ -21,12 +21,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The native readers behind the scrolling comments and several-photos presets on TikTok 48.0.2
+ * The native readers behind the scrolling comments and several-photos presets on TikTok 48.0.4
  * (#98): which key each reads, through which AB read, and which values turn the feature on.
  */
 class FeatureGateRegionPresetFixturesTest {
     private val app by lazy {
-        val container = Fixtures.dexContainer(Fixtures.apkOf("48.0.2"), Opcodes.getDefault())
+        val container = Fixtures.dexContainer(Fixtures.apkOf("48.0.4"), Opcodes.getDefault())
         val owners = setOf(
             DANMAKU_READ, DANMAKU_HOLDER, DANMAKU_STRATEGY, LANDSCAPE_READ, DANMAKU_SERVICE, AWEME,
             PHOTOS_READ, PHOTOS_GATE, PHOTO_COUNT, PUBLISH, KEYBOARD, TAB_READ, AB_READS, AB_CALLBACK,
@@ -54,7 +54,7 @@ class FeatureGateRegionPresetFixturesTest {
             method(DANMAKU_SERVICE, "LJFF").calls().single().toString())
 
         // The master keeps TikTok's own strategy switch, which moved out of it into
-        // LX/0DEd;->LIZ, and ends on group 1 or group 2.
+        // LX/0DEh;->LIZ, and ends on group 1 or group 2.
         val master = method(DANMAKU_HOLDER, "LIZIZ")
         val strategy = method(DANMAKU_STRATEGY, "LIZ")
         assertTrue("TikTok's strategy switch still decides first", "strategy_control_enable_danmaku" in strategy.strings())
@@ -205,7 +205,7 @@ class FeatureGateRegionPresetFixturesTest {
                     "$SERVICES->getService(Ljava/lang/Class;)Ljava/lang/Object;" -> Any()
                     "Lcom/ss/android/ugc/aweme/spi/IHomePageService;->LIZIZ()Z" -> blocked.toInt()
                     "Ljava/lang/Object;->getClass()Ljava/lang/Class;" -> Any()
-                    "LX/063L;->LIZ()$CROWD" -> if (crowd == null) null else Any()
+                    "LX/063K;->LIZ()$CROWD" -> if (crowd == null) null else Any()
                     "$AFTER_BLOCK_HOLDER->LIZ()I" -> after
                     else -> error("Unexpected call: $call")
                 }
@@ -346,15 +346,15 @@ class FeatureGateRegionPresetFixturesTest {
     private companion object {
         const val AB_INT_READ = "Lls4/m;->LJIIJJI(IILjava/lang/String;Z)I"
         const val DANMAKU_READ = "LX/0DJs;"
-        const val DANMAKU_HOLDER = "LX/0DE7;"
-        const val DANMAKU_STRATEGY = "LX/0DEd;"
+        const val DANMAKU_HOLDER = "LX/0DEB;"
+        const val DANMAKU_STRATEGY = "LX/0DEh;"
         const val LANDSCAPE_READ = "LX/1EFC;"
         const val LANDSCAPE_METHOD = "invoke"
         const val DANMAKU_SERVICE = "Lcom/ss/android/ugc/aweme/service/DanmakuServiceImpl;"
         const val AWEME = "Lcom/ss/android/ugc/aweme/feed/model/Aweme;"
         const val PHOTOS_READ = "LX/0GfM;"
         const val PHOTOS_GATE = "LX/0GfL;"
-        const val PHOTO_COUNT = "LX/1Lcq;"
+        const val PHOTO_COUNT = "LX/1HCh;"
         const val PUBLISH = "Lcom/ss/android/ugc/aweme/commentv2/commentlist/viewmodel/CommentPublishViewModel;"
         const val KEYBOARD = "Lcom/ss/android/ugc/aweme/comment/keyboard/keyboardv2/refactor/PortraitInputKeyboard;"
         const val TAB_READ = "LX/00sG;"
@@ -363,8 +363,8 @@ class FeatureGateRegionPresetFixturesTest {
         const val AB_CALLBACK = "LX/01rM;"
         const val TAG_TRIGGER = "Lcom/ss/android/ugc/aweme/search/entry/visualsearch/ui/SearchVisualTagComponentTrigger;"
         const val TAG_TRIGGER_METHOD = "vr"
-        const val VISUAL_SEARCH_LOADED = "LX/06Ff;"
-        const val FEED_TAG_GATE = "LX/061i;"
+        const val VISUAL_SEARCH_LOADED = "LX/06Fe;"
+        const val FEED_TAG_GATE = "LX/061h;"
         const val FEED_TAG_READ = "LX/0639;"
         const val AFTER_BLOCK_HOLDER = "LX/0CF4;"
         const val AFTER_BLOCK_READ = "LX/0COp;"

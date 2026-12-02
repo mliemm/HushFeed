@@ -236,7 +236,7 @@ internal object StickerPreviewSourceFingerprint : Fingerprint(
     parameters = listOf("Ljava/lang/Object;"),
     // TikTok 47.8.3 inlined the sticker preview (`LX/0MG8;->LJI(String, StickerItem, View, ...)`
     // on 47.7.3) into the comment sticker tap's coroutine, CommentImageComponent's
-    // bindListStickerOnClick (`LX/0ra1;` there). The StickerItem is no longer a parameter: the
+    // bindListStickerOnClick (`LX/0ryt;` there). The StickerItem is no longer a parameter: the
     // coroutine builds it from its CommentStickerStruct (see [stickerPreviewSource]). What holds
     // is that it calls the preview bind, by that bind's shape rather than by its name.
     //

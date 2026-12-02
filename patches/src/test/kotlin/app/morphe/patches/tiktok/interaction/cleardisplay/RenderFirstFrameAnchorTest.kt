@@ -23,7 +23,7 @@ import org.junit.Test
  */
 class RenderFirstFrameAnchorTest {
     private val controller = "Lcom/ss/android/ugc/aweme/feed/controller/PlayerController;"
-    private val event = "LX/1HJ4;"
+    private val event = "LX/1BbK;"
     private val other = "LX/0000;"
 
     @Test

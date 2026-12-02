@@ -37,9 +37,9 @@ internal val SKIPPED = setOf(
  * Every step id the declared builds set up, by build. A build that adds one fails here, so
  * somebody reads what the new step is (consent or taste) before it's left showing by default.
  *
- * The Play build (com.ss.android.ugc.trill 48.0.2) sets up neither `ad_subscription` nor
+ * The Play build (com.ss.android.ugc.trill 48.0.4) sets up neither `ad_subscription` nor
  * `free_trial`, which the musically build this list was first written against did. Its step
- * enum, LX/1P8t;, names the ad-subscription step JOURNEY_AD_SUBSCRIPTION_AGE_GATE ->
+ * enum, LX/1FtP;, names the ad-subscription step JOURNEY_AD_SUBSCRIPTION_AGE_GATE ->
  * `ad_subscription_age_gate`, and has no free-trial constant at all; neither id has a provider
  * class, so neither is a step this build sets up. The only strings in the dex that begin with
  * those two are `ad_subscription_age_gate`, `ad_subscription_age_gate_page`,

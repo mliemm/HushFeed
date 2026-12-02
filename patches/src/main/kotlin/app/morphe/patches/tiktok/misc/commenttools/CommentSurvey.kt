@@ -21,7 +21,7 @@ private const val SURVEY_AWEME = "Lcom/ss/android/ugc/aweme/feed/model/Aweme;"
 
 /**
  * TikTok's comment survey resolver: the one method that answers the survey a video's comment list
- * may show. From 48.0.2 the survey can come with the video (its comment config's commentListSurvey)
+ * may show. From 48.0.4 the survey can come with the video (its comment config's commentListSurvey)
  * or, as before, from the server's comment_survey setting, and both paths end in this method, which
  * answers a holder of the survey item, its templates and its source. A holder with no item is its
  * own answer for no survey (a static instance of the holder's class), so every reader already takes

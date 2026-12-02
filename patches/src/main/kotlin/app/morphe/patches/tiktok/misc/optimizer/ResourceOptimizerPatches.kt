@@ -284,7 +284,7 @@ private fun file(path: String, sha256: String) = ResourceFileContract(path, sha2
 // build to the next, so a strip refuses any other build's files ("no reviewed path set matched"),
 // and a build the bundle moves to needs its own sets read off its fixtures.
 //
-// 48.0.2 is the Play build (com.ss.android.ugc.trill, versionCode 480002), and it is a far
+// 48.0.4 is the Play build (com.ss.android.ugc.trill, versionCode 480004), and it is a far
 // smaller build than the APKMirror universal APKs these sets were read off before: it ships
 // arm64-v8a alone and carries none of the dynamic-feature libraries the APKMirror build bundles.
 // Read off the universal APK and its 16-split bundle on 2026-11-29, it carries:
@@ -300,7 +300,7 @@ private fun file(path: String, sha256: String) = ResourceFileContract(path, sha2
 // The universal APK and the merged bundle differ in their dex (the bundle's classes16 to
 // classes31 come from the df_a_dex split), but every file these sets name is byte for byte the
 // same in both, so one set describes both shapes.
-private const val REVIEWED_BUILD = "48.0.2"
+private const val REVIEWED_BUILD = "48.0.4"
 
 private val c2paArm64Files = listOf(
     file("lib/arm64-v8a/libtt_c2pa_sdk.so", "4b4b8e8435f9d1786b5e54c13690ca7b728bd976abd10c3ccf67a257fcd9b763"),
@@ -366,7 +366,7 @@ internal val languageInventories = listOf(
         pathManifestSha256 = "38f412319f00a31a025e03095ea9bf4266b412c2322d2a6b0b4a031a073b0c08",
         contentManifestSha256 = setOf("995ded8d753e68622a9bdf5d1960a25d039816eb65198bf048c30551a3944c57"),
     ),
-    // The Play build (com.ss.android.ugc.trill, versionCode 480002): 9 files in one directory.
+    // The Play build (com.ss.android.ugc.trill, versionCode 480004): 9 files in one directory.
     // Play delivers language splits per device, and the captured bundle carries only the English
     // fallback split (com.ss.android.ugc.trill.config.en.apk), so the universal APK and the merged
     // bundle both hold en alone. Read off both on 2026-11-29.

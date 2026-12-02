@@ -53,7 +53,7 @@ class ProfileTabSwitcherAnchorsTest {
             val profileTag = instructions.indexOfFirst {
                 it.opcode == Opcode.CONST_STRING && ((it as ReferenceInstruction).reference as StringReference).string == "USER"
             }
-            // 48.0.2 copies p1 to a low register before the compare.
+            // 48.0.4 copies p1 to a low register before the compare.
             val tagCopies = setOf(tagRegister) + instructions.drop(profileTag + 1)
                 .takeWhile { it.opcode == Opcode.MOVE_OBJECT || it.opcode == Opcode.MOVE_OBJECT_FROM16 }
                 .filter { (it as TwoRegisterInstruction).registerB == tagRegister }

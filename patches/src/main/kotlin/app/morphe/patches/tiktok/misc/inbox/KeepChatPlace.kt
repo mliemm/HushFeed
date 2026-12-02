@@ -41,7 +41,7 @@ internal class ChatEventToStringFingerprint(opening: String) : Fingerprint(
     strings = listOf(opening),
 )
 
-/** The events the extension tells apart by name, each with its `toString` on 48.0.2. */
+/** The events the extension tells apart by name, each with its `toString` on 48.0.4. */
 internal val ChatEventFingerprints = mapOf(
     "OnSendMessageEvent" to ChatEventToStringFingerprint("OnSendMessageEvent(tracer="),
     "OnGetMessageEvent" to ChatEventToStringFingerprint("OnGetMessageEvent(list="),
@@ -91,7 +91,7 @@ internal const val CHAT_SUBMIT_LOG = "MessageListSubmitListAbilityImpl [IMessage
 
 /**
  * Where every change to a chat's message list is decided (#503). The ability's `subscribeToStreams`
- * consumer (`LX/0Tdj.accept` on 48.0.2) hands each event to the ability's own `LJIILL(event)`,
+ * consumer (`LX/0Tdj.accept` on 48.0.4) hands each event to the ability's own `LJIILL(event)`,
  * which asks a decider, `LX/0O8Q.LIZ(event, list, state, flag)`, whether the list moves to the
  * newest message. A yes queues a timestamp, and the list commit that follows sees it and calls
  * `scrollToPositionWithOffset(0, 0)` on the chat's layout manager. This is the one caller of that

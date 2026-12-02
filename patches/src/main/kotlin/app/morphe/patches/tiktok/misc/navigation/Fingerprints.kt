@@ -35,7 +35,7 @@ private val LIST_QUESTIONS = setOf("isEmpty", "size")
  * they are called on 46.2.3 and not on any build since, and through 47.5.3 each was three
  * instructions long: call the filler, read the list, return it. On 47.6.3 both grew a fast path
  * that hands back a cached list first, and the top getter's filler reports its scene one call
- * further down. On 48.0.2 the bottom getter (`Ao1`) also seeds both lists on a cold launch when
+ * further down. On 48.0.4 the bottom getter (`Ao1`) also seeds both lists on a cold launch when
  * they're still empty, under a lock, so it asks its lists whether they're empty and how big they
  * are and no longer ends on its return. What still sets the two apart from the getters beside
  * them (`gB` and `W7` there), which check their list and hand both lists to a rebuild, is that
@@ -97,7 +97,7 @@ private fun Method.isOnlyTabModelList(classDef: ClassDef, scene: String) =
         classDef.methods.count { it.isTabModelList(classDef, scene) } == 1
 
 /**
- * The bottom tab icon's badge setters. The icon class is renamed on every build (`LX/0qAO;` on
+ * The bottom tab icon's badge setters. The icon class is renamed on every build (`LX/0ggI;` on
  * 46.2.3, `LX/066P;` on 47.0.3), but its setters keep their names, and each is the one method of
  * that name and shape in the app. Every show of the red count (Inbox) or the dot (Profile) goes
  * through them; the callers that fetch the views themselves animate them and write no visibility.
@@ -605,7 +605,7 @@ internal object FeedButtonStateFingerprint : Fingerprint(
  * sheet: ProfileTabLongPressHandlerImpl's observer of the tab tag the long press posts. It checks
  * the tag is "USER", logs long_press_profile_tab and shows the sheet with the
  * switch_account_long_press source, which nothing else loads. R8 gives the observer one of two
- * shapes: its own onChanged (48.0.2), or a static in a shared lambda class that takes the
+ * shapes: its own onChanged (48.0.4), or a static in a shared lambda class that takes the
  * observer first (47.9.1 to 47.9.3). Either way the tag is p1.
  */
 internal object ProfileTabSwitcherFingerprint : Fingerprint(
@@ -658,7 +658,7 @@ internal object FriendsOnTopFingerprint : Fingerprint(
 )
 
 /**
- * The experiment's place for Friends in the top row, -1 when it isn't there. 48.0.2 keeps two
+ * The experiment's place for Friends in the top row, -1 when it isn't there. 48.0.4 keeps two
  * `()I` methods here: the getter every caller asks, and the computation it hands the slow path to.
  * The getter is the one that calls the other, and hooking it covers the fast path it answers
  * itself as well.

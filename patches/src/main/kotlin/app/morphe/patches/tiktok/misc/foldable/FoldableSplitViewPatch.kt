@@ -56,7 +56,7 @@ internal object FeedSplitContainerFingerprint : Fingerprint(
 
 /**
  * Whether [call] registers the feed's split container: the manager itself, or a facade on it whose
- * body hands the call over (48.0.2's Play build goes through `LX/04EU;->LIZ`).
+ * body hands the call over (48.0.4's Play build goes through `LX/04ER;->LIZ`).
  */
 private fun registersSplitContainer(call: MethodReference, classOf: (String) -> ClassDef?): Boolean {
     if (call.definingClass == SPLIT_CONTAINER_MANAGER) return true

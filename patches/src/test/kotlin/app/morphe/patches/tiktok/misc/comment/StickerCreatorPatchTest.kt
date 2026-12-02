@@ -32,7 +32,7 @@ import org.junit.Test
 /**
  * Create stickers (#156, #88): the upload config, the server parameter, the sticker API getter, the
  * save it declares, Photo to sticker's add to Saved and the Saved page (0q96, 0q97, 0F4G, 12QJ on
- * 48.0.2). TikTok's fixtures hold what the patch relies on.
+ * 48.0.4). TikTok's fixtures hold what the patch relies on.
  */
 class StickerCreatorPatchTest {
     private val fingerprints = listOf(

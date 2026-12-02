@@ -325,7 +325,7 @@ internal fun Method.themePreferencesResult(): Int? {
 
 /**
  * The methods that load TikTok's theme preferences and apply the stored dark mode: the app's own
- * (X.02ZT.LJJJ on 48.0.2, X.02ZS.LJJJ on 48.0.4) and the Spark page's (X.0DD0.LJJJLL, X.0DD4.LJJJJJL).
+ * (X.02ZT.LJJJ on 48.0.4, X.02ZS.LJJJ on 48.0.4) and the Spark page's (X.0DD0.LJJJLL, X.0DD4.LJJJJJL).
  * Found by shape, since the class names change every build.
  */
 internal object ThemeInitializerFingerprint : Fingerprint(

@@ -129,7 +129,7 @@ class TabletRotationPatchTest {
         val direct = request("onResume", "const/4 v0, 0x1\ninvoke-super {p0, v0}, LX/Base;->setRequestedOrientation(I)V\nreturn-void", params = emptyList())
         val plain = request("onResume", "return-void", params = emptyList())
         val noSuper = request("setRequestedOrientation", "return-void")
-        // 48.0.2's shape: hand on what it's asked when TikTok lets the screen turn, portrait otherwise.
+        // 48.0.4's shape: hand on what it's asked when TikTok lets the screen turn, portrait otherwise.
         val gated = request("setRequestedOrientation", "if-eqz p1, :portrait\ninvoke-super {p0, p1}, LX/Base;->setRequestedOrientation(I)V\nreturn-void\n" +
             ":portrait\nconst/4 v0, 0x1\ninvoke-super {p0, v0}, LX/Base;->setRequestedOrientation(I)V\nreturn-void")
         val thrice = request("setRequestedOrientation", List(3) { "invoke-super {p0, p1}, LX/Base;->setRequestedOrientation(I)V" }.joinToString("\n") + "\nreturn-void")
@@ -155,13 +155,13 @@ class TabletRotationPatchTest {
     @Test
     fun `the bridge built on the bundled stub answers with TikTok's own check`() {
         val stub = extensionStub()
-        val check = ImmutableMethod("LX/078q;", "LIZ", stub.parameters, "Z",
+        val check = ImmutableMethod("LX/078p;", "LIZ", stub.parameters, "Z",
             AccessFlags.PUBLIC.value or AccessFlags.STATIC.value, null, null, null)
         val bridge = landscapeBridge(stub, check)
         val code = bridge.implementation!!.instructions.toList()
         val registers = bridge.implementation!!.registerCount
         assertEquals(Opcode.INVOKE_STATIC_RANGE, code[0].opcode)
-        assertEquals("LX/078q;->LIZ", code[0].getReference<MethodReference>()!!.let { "${it.definingClass}->${it.name}" })
+        assertEquals("LX/078p;->LIZ", code[0].getReference<MethodReference>()!!.let { "${it.definingClass}->${it.name}" })
         val call = code[0] as RegisterRangeInstruction
         assertEquals("the check doesn't get the activity", (registers - 1) to 1, call.startRegister to call.registerCount)
         assertEquals(listOf(Opcode.MOVE_RESULT, Opcode.RETURN), code.subList(1, 3).map { it.opcode })
@@ -169,7 +169,7 @@ class TabletRotationPatchTest {
         assertTrue("the answer lands on the activity", answer < registers - 1)
         assertEquals(answer, (code[2] as OneRegisterInstruction).registerA)
 
-        val instance = ImmutableMethod("LX/078q;", "LIZ", check.parameters, "Z", AccessFlags.PUBLIC.value, null, null, null)
+        val instance = ImmutableMethod("LX/078p;", "LIZ", check.parameters, "Z", AccessFlags.PUBLIC.value, null, null, null)
         try {
             landscapeBridge(stub, instance)
             fail("wrote the bridge onto an instance method")

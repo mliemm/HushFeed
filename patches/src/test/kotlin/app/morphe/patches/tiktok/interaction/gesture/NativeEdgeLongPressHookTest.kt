@@ -37,17 +37,17 @@ class NativeEdgeLongPressHookTest {
                 if-nez v0, :zone_setup
                 return v6
                 :zone_setup
-                sget-object v5, LX/1SkT;->LIZ:LX/1SkT;
+                sget-object v5, LX/1TJv;->LIZ:LX/1TJv;
                 invoke-virtual { p0 }, Lcom/bytedance/assem/arch/reused/ReusedUIAssem;->LJJIJLIJ()Landroid/view/View;
                 move-result-object v0
                 invoke-virtual { v0 }, Landroid/view/View;->getWidth()I
                 move-result v4
-                invoke-static {}, LX/0Da7;->LJIIIZ()LX/0Da7;
+                invoke-static {}, LX/0DaB;->LJIIIZ()LX/0DaB;
                 move-result-object v3
                 const/16 v2, 0x7c00
                 const-string v0, "fix_6844100557_early_edge_speed_ready"
                 const/4 v1, 0x1
-                invoke-virtual { v3, v2, v0, v1, v1 }, LX/0Da7;->LIZJ(ILjava/lang/String;ZZ)Z
+                invoke-virtual { v3, v2, v0, v1, v1 }, LX/0DaB;->LIZJ(ILjava/lang/String;ZZ)Z
                 move-result v0
                 if-eqz v0, :no_context
                 invoke-virtual { p0 }, Lcom/bytedance/assem/arch/reused/ReusedUIAssem;->LJJIJLIJ()Landroid/view/View;
@@ -56,7 +56,7 @@ class NativeEdgeLongPressHookTest {
                 move-result-object v0
                 :zone
                 invoke-virtual { v5 }, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-                invoke-static { p1, v4, v0 }, LX/1SkT;->LIZ(FILandroid/content/Context;)LX/0TNr;
+                invoke-static { p1, v4, v0 }, LX/1TJv;->LIZ(FILandroid/content/Context;)LX/0TNr;
                 move-result-object v2
                 sget-object v0, LX/0TNr;->INVALID_ZONE:LX/0TNr;
                 if-ne v2, v0, :commerce
@@ -73,11 +73,11 @@ class NativeEdgeLongPressHookTest {
                 if-ne v0, v1, :share
                 return v6
                 :share
-                invoke-static {}, LX/0A1b;->LIZ()Z
+                invoke-static {}, LX/0A1f;->LIZ()Z
                 move-result v0
                 if-nez v0, :comments
-                iget-object v0, p0, $owner->LLLFFI:LX/0BZg;
-                invoke-interface { v0 }, LX/0BZg;->getValue()Ljava/lang/Object;
+                iget-object v0, p0, $owner->LLLFFI:LX/0BZk;
+                invoke-interface { v0 }, LX/0BZk;->getValue()Ljava/lang/Object;
                 move-result-object v0
                 check-cast v0, Lcom/ss/android/ugc/aweme/feed/assem/ability/IVideoShareAbility;
                 if-eqz v0, :comments
@@ -86,14 +86,14 @@ class NativeEdgeLongPressHookTest {
                 if-ne v0, v1, :comments
                 return v6
                 :comments
-                invoke-static {}, LX/09yf;->LIZ()Z
+                invoke-static {}, LX/09yj;->LIZ()Z
                 move-result v0
                 if-eqz v0, :like
-                invoke-static {}, LX/0A1b;->LIZ()Z
+                invoke-static {}, LX/0A1f;->LIZ()Z
                 move-result v0
                 if-nez v0, :like
-                iget-object v0, p0, $owner->LLLFZ:LX/0BZg;
-                invoke-interface { v0 }, LX/0BZg;->getValue()Ljava/lang/Object;
+                iget-object v0, p0, $owner->LLLFZ:LX/0BZk;
+                invoke-interface { v0 }, LX/0BZk;->getValue()Ljava/lang/Object;
                 move-result-object v0
                 check-cast v0, Lcom/ss/android/ugc/aweme/feed/assem/ability/IVideoCommentAbility;
                 if-eqz v0, :like
@@ -102,11 +102,11 @@ class NativeEdgeLongPressHookTest {
                 if-ne v0, v1, :like
                 return v6
                 :like
-                invoke-static {}, LX/0A1b;->LIZ()Z
+                invoke-static {}, LX/0A1f;->LIZ()Z
                 move-result v0
                 if-nez v0, :favorite
-                iget-object v0, p0, $owner->LLLII:LX/0BZg;
-                invoke-interface { v0 }, LX/0BZg;->getValue()Ljava/lang/Object;
+                iget-object v0, p0, $owner->LLLII:LX/0BZk;
+                invoke-interface { v0 }, LX/0BZk;->getValue()Ljava/lang/Object;
                 move-result-object v0
                 check-cast v0, Lcom/ss/android/ugc/feed/platform/cell/ability/VideoDiggAssemAbility;
                 if-eqz v0, :favorite
@@ -115,15 +115,15 @@ class NativeEdgeLongPressHookTest {
                 if-ne v0, v1, :favorite
                 return v6
                 :favorite
-                sget-object v0, LX/09uO;->LIZ:LX/0BZg;
-                invoke-interface { v0 }, LX/0BZg;->getValue()Ljava/lang/Object;
+                sget-object v0, LX/09uS;->LIZ:LX/0BZk;
+                invoke-interface { v0 }, LX/0BZk;->getValue()Ljava/lang/Object;
                 move-result-object v0
                 check-cast v0, Ljava/lang/Number;
                 invoke-virtual { v0 }, Ljava/lang/Number;->intValue()I
                 move-result v0
                 if-eqz v0, :allowed
-                iget-object v0, p0, $owner->LLLI:LX/0BZg;
-                invoke-interface { v0 }, LX/0BZg;->getValue()Ljava/lang/Object;
+                iget-object v0, p0, $owner->LLLI:LX/0BZk;
+                invoke-interface { v0 }, LX/0BZk;->getValue()Ljava/lang/Object;
                 move-result-object v0
                 check-cast v0, Lcom/ss/android/ugc/feed/platform/cell/ability/VideoFavoriteAssemAbility;
                 if-eqz v0, :allowed

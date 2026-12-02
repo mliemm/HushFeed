@@ -437,7 +437,7 @@ public final class DmTranslationPreview {
                 || NativeDmTranslation.field(vm.getClass(), "LLJLLIL", NativeDmTranslation.type(loader,
                 "com.ss.android.ugc.aweme.im.chatroom.api.model.SessionInfo")).get(vm) != session
                 || NativeDmTranslation.field(input.getClass(), "LLJJIJIIJIL", EditText.class).get(input) != editor
-                || NativeDmTranslation.field(assem.getClass(), "LLJJIJIL", NativeDmTranslation.type(loader, "X.0Bbc")).get(assem) != editor
+                || NativeDmTranslation.field(assem.getClass(), "LLJJIJIL", NativeDmTranslation.type(loader, "X.0Bbg")).get(assem) != editor
                 || !Boolean.TRUE.equals(session.getClass().getMethod("isSingleChat").invoke(session))
                 || Boolean.TRUE.equals(session.getClass().getMethod("isPreviewMode").invoke(session))
                 || Boolean.TRUE.equals(session.getClass().getMethod("isReportPage").invoke(session))) return null;

@@ -57,7 +57,7 @@ final class NativeDmTranslation implements DmTranslationPreview.Transport {
         void start() {
             try {
                 if (!allowed()) { finish(null); return; }
-                Class<?> service = type(loader, "X.0ERz");
+                Class<?> service = type(loader, "X.0ES3");
                 Object nativeService = service.getField("LIZIZ").get(null);
                 if (!Boolean.TRUE.equals(service.getMethod("LJIIZILJ").invoke(nativeService))) {
                     finish(null);
@@ -82,7 +82,7 @@ final class NativeDmTranslation implements DmTranslationPreview.Transport {
                 Object observable = api.getMethod("LIZLLL", String.class, String.class, String.class)
                         .invoke(nativeApi, payload, target, dnt);
                 if (observable == null || !allowed()) { finish(null); return; }
-                Class<?> observerType = type(loader, "X.08Aj");
+                Class<?> observerType = type(loader, "X.08Ah");
                 Object observer = Proxy.newProxyInstance(loader, new Class<?>[]{observerType}, (proxy, method, args) -> {
                     switch (method.getName()) {
                         case "onSubscribe": subscribed(args[0]); return null;
@@ -96,7 +96,7 @@ final class NativeDmTranslation implements DmTranslationPreview.Transport {
                     }
                 });
                 if (!allowed()) { finish(null); return; }
-                type(loader, "X.08Dt").getMethod("LIZIZ", observerType).invoke(observable, observer);
+                type(loader, "X.08Dr").getMethod("LIZIZ", observerType).invoke(observable, observer);
             } catch (InterruptedException interrupted) {
                 Thread.currentThread().interrupt();
                 finish(null);
@@ -192,7 +192,7 @@ final class NativeDmTranslation implements DmTranslationPreview.Transport {
 
         void dispose(Object value) {
             if (value == null) return;
-            try { type(loader, "X.089x").getMethod("dispose").invoke(value); }
+            try { type(loader, "X.089v").getMethod("dispose").invoke(value); }
             catch (ReflectiveOperationException | RuntimeException ignored) {
                 // Ownership is already retired. A late native event cannot present or replace a draft.
             }

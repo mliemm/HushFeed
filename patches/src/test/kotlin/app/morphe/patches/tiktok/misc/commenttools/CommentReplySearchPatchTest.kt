@@ -27,10 +27,10 @@ class CommentReplySearchPatchTest {
     @Test
     fun `each reply bind return passes its own parent and native state without changing the frame`() {
         val cell = "Lcom/ss/android/ugc/aweme/commentv2/commentlist/powercell/CommentMoreItemCell;"
-        val model = "LX/0oau;"
+        val model = "LX/125X;"
         val method = MutableMethod(
             ImmutableMethod(
-                cell, "onBindItemView", listOf(ImmutableMethodParameter("LX/0bMa;", null, null)),
+                cell, "onBindItemView", listOf(ImmutableMethodParameter("LX/0bjy;", null, null)),
                 "V", AccessFlags.PUBLIC.value or AccessFlags.FINAL.value, null, null,
                 ImmutableMethodImplementation(30, emptyList(), null, null),
             ),
@@ -42,7 +42,7 @@ class CommentReplySearchPatchTest {
                     move-object/from16 v2, p1
                     check-cast v2, $model
                     move-object/from16 v3, p0
-                    invoke-super {v3, v2}, Lcom/bytedance/ies/powerlist/PowerCell;->onBindItemView(LX/0bMa;)V
+                    invoke-super {v3, v2}, Lcom/bytedance/ies/powerlist/PowerCell;->onBindItemView(LX/0bjy;)V
                     const/4 v1, 0
                     if-eqz v1, :other
                     invoke-virtual {v3, v2, v1}, $cell->Q5(${model}Z)V
@@ -100,9 +100,9 @@ class CommentReplySearchPatchTest {
                 val extra = (bridge[6] as ReferenceInstruction).reference as FieldReference
                 assertEquals(model, extra.definingClass)
                 assertEquals("LLILZIL", extra.name)
-                assertEquals("LX/1Udi;", extra.type)
+                assertEquals("LX/0q8y;", extra.type)
                 val parent = (bridge[7] as ReferenceInstruction).reference as FieldReference
-                assertEquals("LX/1Udi;", parent.definingClass)
+                assertEquals("LX/0q8y;", parent.definingClass)
                 assertEquals("LJI", parent.name)
                 assertEquals("Lcom/ss/android/ugc/aweme/comment/model/Comment;", parent.type)
                 for (index in listOf(6, 7)) {
@@ -136,13 +136,13 @@ class CommentReplySearchPatchTest {
         // 46.8.3: the model is LX/0lDH;, handed over as LX/0U5F;, relaid out by Y5, and its
         // parent's data sits in LLJILLL of LX/0lDJ;. Not one of those names is 46.2.3's.
         val cell = "Lcom/ss/android/ugc/aweme/commentv2/commentlist/powercell/CommentMoreItemCell;"
-        val method = bind(cell, "LX/0eC1;", "LX/0T4K;", "Y5")
-        method.registerReplySearch(replyClasses(cell, "LX/0eC1;", "Y5", "LLJILLL", "LX/0nED;"))
+        val method = bind(cell, "LX/1QM6;", "LX/0T4K;", "Y5")
+        method.registerReplySearch(replyClasses(cell, "LX/1QM6;", "Y5", "LLJILLL", "LX/0nED;"))
         val references = method.implementation!!.instructions
             .mapNotNull { (it as? ReferenceInstruction)?.reference?.toString() }
-        assertTrue(references.toString(), "LX/0eC1;" in references)
-        assertTrue(references.toString(), "LX/0eC1;->LIZ()I" in references)
-        assertTrue(references.toString(), "LX/0eC1;->LLJILLL:LX/0nED;" in references)
+        assertTrue(references.toString(), "LX/1QM6;" in references)
+        assertTrue(references.toString(), "LX/1QM6;->LIZ()I" in references)
+        assertTrue(references.toString(), "LX/1QM6;->LLJILLL:LX/0nED;" in references)
         assertTrue(
             references.toString(),
             "LX/0nED;->LJI:Lcom/ss/android/ugc/aweme/comment/model/Comment;" in references,
@@ -153,9 +153,9 @@ class CommentReplySearchPatchTest {
     @Test
     fun `a model with two fields that could hold the parent is refused rather than guessed`() {
         val cell = "Lcom/ss/android/ugc/aweme/commentv2/commentlist/powercell/CommentMoreItemCell;"
-        val method = bind(cell, "LX/0oau;", "LX/0bMa;", "Q5")
+        val method = bind(cell, "LX/125X;", "LX/0bjy;", "Q5")
         try {
-            method.registerReplySearch(replyClasses(cell, "LX/0oau;", secondHolder = true))
+            method.registerReplySearch(replyClasses(cell, "LX/125X;", secondHolder = true))
             fail("expected a refusal")
         } catch (refused: PatchException) {
             assertTrue(refused.message.orEmpty(), "hold the parent comment, found 2" in refused.message.orEmpty())
@@ -165,7 +165,7 @@ class CommentReplySearchPatchTest {
     @Test
     fun `a late reply model refusal applies none of the earlier writes`() {
         val cell = "Lcom/ss/android/ugc/aweme/commentv2/commentlist/powercell/CommentMoreItemCell;"
-        val method = bind(cell, "LX/0oau;", "LX/0bMa;", "Q5")
+        val method = bind(cell, "LX/125X;", "LX/0bjy;", "Q5")
         val original = method.implementation!!.instructions.toList()
         var settingsWrites = 0
         var dislikeWrites = 0
@@ -174,7 +174,7 @@ class CommentReplySearchPatchTest {
             applyAfterCommentToolsPreflight(
                 { { settingsWrites++ } },
                 { { dislikeWrites++ } },
-                { method.resolveReplySearch(replyClasses(cell, "LX/0oau;", secondHolder = true)) },
+                { method.resolveReplySearch(replyClasses(cell, "LX/125X;", secondHolder = true)) },
             )
             fail("expected a refusal")
         } catch (refused: PatchException) {
@@ -243,7 +243,7 @@ class CommentReplySearchPatchTest {
         model: String,
         relayout: String = "Q5",
         dataField: String = "LLILZIL",
-        data: String = "LX/1Udi;",
+        data: String = "LX/0q8y;",
         secondHolder: Boolean = false,
     ): (String) -> ClassDef? {
         fun field(owner: String, name: String, type: String) = ImmutableField(

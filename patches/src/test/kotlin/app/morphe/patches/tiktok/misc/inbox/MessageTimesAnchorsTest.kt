@@ -77,7 +77,7 @@ class MessageTimesAnchorsTest {
 
     private fun checkHook(version: String, native: Method, bind: MessageRowBind) {
         val before = native.implementation!!.instructions.toList()
-        // 48.0.2's IM slot pads only when its update flags ask, and that test jumps right past the
+        // 48.0.4's IM slot pads only when its update flags ask, and that test jumps right past the
         // padding; the other slot pads on every bind.
         val skips = native.parameterTypes.size == 2
         assertEquals("$version: what lands right after the padding", skips, native.isBranchTarget(bind.padding + 1))
@@ -165,9 +165,9 @@ class MessageTimesAnchorsTest {
     private val ITEM = "LX/0MHe;"
     private val HOLDER = "LX/0MGQ;"
     private val INNER = "LX/0MGV;"
-    private val MESSAGE_TYPE = "LX/0B5Q;"
+    private val MESSAGE_TYPE = "LX/0B5U;"
     private val SPACING = "LX/0M9P;"
-    private val FLAGS = "LX/0pmv;"
+    private val FLAGS = "LX/0aIA;"
 
     /**
      * A bind cut down to the part the reader looks at, as 47.9.3 has it, in four registers: the

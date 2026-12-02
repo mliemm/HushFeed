@@ -42,8 +42,8 @@ internal const val LEGACY_NICKNAME_OWNER = "Lcom/ss/android/ugc/profile/platform
 internal const val NICKNAME_OWNER = "Lcom/ss/android/ugc/profile/business/ur/nickname/ProfileInfoNicknameProtocol;"
 internal const val NICKNAME_REPAINT = "LX/0UrZ;"
 internal const val NAVBAR_NICKNAME_OWNER = "Lcom/ss/android/ugc/profile/business/ur/ProfileNavbarNickNameProtocol;"
-internal const val NAVBAR_NICKNAME_REPAINT = "LX/0UrR;"
-internal const val NAVBAR_ADD_NAME_REPAINT = "LX/0UrU;"
+internal const val NAVBAR_NICKNAME_REPAINT = "LX/0ROv;"
+internal const val NAVBAR_ADD_NAME_REPAINT = "LX/0ROw;"
 /**
  * The protocol's bind override, one name in every owner here (47.9.3 `LJJLI`), and the members R8 renames
  * with it: the nickname renderers (47.9.3 `LJZ`, the navbar's without 48.0.2's trailing Add name flag), the
@@ -62,9 +62,9 @@ internal const val PROTOCOL_ROOT = "LLJLIL"
 /** Where both navbar repaint callbacks keep their navbar, shared by the bridge and the site checks so a retarget moves both. */
 internal const val NAVBAR_REPAINT_OWNER = "LLJJIJIIJIL:$NAVBAR_NICKNAME_OWNER"
 internal const val NICKNAME_DATA = "Lcom/ss/android/ugc/profile/business/ur/platform/NickNameData;"
-internal const val ADD_NAME_VIEW = "LX/0Vg2;"
+internal const val ADD_NAME_VIEW = "LX/0WIe;"
 internal const val BADGE_ICON = "LX/00Pw;"
-internal const val BADGE_SPAN = "LX/0C0a;"
+internal const val BADGE_SPAN = "LX/0C0e;"
 /** Kotlin's Ref.ObjectRef, which R8 renames (47.4.3 `LX/02xT;`). */
 internal const val OBJECT_REF = "LX/05nJ;"
 /** The host's dp-to-pixel and pixel rounding helpers the native badge icon sizes itself with. */
@@ -91,7 +91,7 @@ private const val NATIVE_ICON = "Lcom/ss/android/ugc/profile/platform/base/data/
 private const val CONTEXT = "Landroid/content/Context;"
 private const val TEXT_VIEW = "Lcom/bytedance/tux/input/TuxTextView;"
 private const val NAVBAR_CAPTURE_PARAMETERS = "$TEXT_VIEW" + OBJECT_REF + NAVBAR_NICKNAME_OWNER + INTEGER + "I" + STRING
-/** The nickname repaint also keeps the render's Add name flag (new in 48.0.2), the Add name repaint doesn't. */
+/** The nickname repaint also keeps the render's Add name flag (new in 48.0.4), the Add name repaint doesn't. */
 private const val NAVBAR_REPAINT_PARAMETERS = NAVBAR_CAPTURE_PARAMETERS + "Z"
 private const val NAVBAR_RENDER_PARAMETERS = "II$STRING$STRING" + "Z"
 private const val BIZ_DATA = "Lcom/ss/android/ugc/profile/platform/base/data/BizBaseData;"
@@ -214,7 +214,7 @@ internal fun Method.nicknameAppearanceSite(): NicknameAppearanceSite? {
     val nullValue = code.indices.singleOrNull { index -> code[index].opcode == Opcode.MOVE_OBJECT &&
         code[index].namedRegisters() == listOf(6, 7) && index + 1 < code.size && target(code, index + 1) == join
     } ?: return null
-    if (boxed < 1 || code[boxed - 1].getReference<FieldReference>()?.toString() != "LX/0Eht;->LIZ:I" || nullValue <= capture) return null
+    if (boxed < 1 || code[boxed - 1].getReference<FieldReference>()?.toString() != "LX/0Ehw;->LIZ:I" || nullValue <= capture) return null
     return NicknameAppearanceSite(branch, target(code, branch)!!, render, capture)
 }
 
@@ -264,7 +264,7 @@ internal fun Method.nicknameAddNameSite(): Int? {
 }
 
 /**
- * 48.0.2 takes the Add name branch first and stages the render's arguments in v14 to v19 for a range
+ * 48.0.4 takes the Add name branch first and stages the render's arguments in v14 to v19 for a range
  * call, the Add name flag in v13 last. The native resource is v10 throughout, null in the plain branch.
  */
 internal fun Method.navbarAppearanceSite(): NavbarAppearanceSite? {
@@ -304,7 +304,7 @@ internal fun Method.navbarAppearanceSite(): NavbarAppearanceSite? {
     val boxed = code.indices.singleOrNull { at -> code[at].calls("$INTEGER->valueOf(I)$INTEGER") &&
         code.getOrNull(at + 1)?.opcode == Opcode.MOVE_RESULT_OBJECT && code[at + 1].namedRegisters() == listOf(10)
     } ?: return null
-    if (code[boxed - 1].getReference<FieldReference>()?.toString() != "LX/0Eht;->LIZ:I" ||
+    if (code[boxed - 1].getReference<FieldReference>()?.toString() != "LX/0Ehw;->LIZ:I" ||
         code.indices.count { at -> code[at].opcode == Opcode.MOVE_OBJECT && code[at].namedRegisters() == listOf(10, 1) &&
             at + 1 < code.size && target(code, at + 1) == boxed + 2 } != 1 ||
         capture <= render || addCapture <= cached) return null
@@ -370,7 +370,7 @@ private const val ACTION_ABILITY =
  * All native plus/tag/dropdown spans are complete at this join, before publication or caching.
  *
  * <p>The action ability is read from its lazy field on the global build and from a getter on
- * 48.0.2's Play build (`LJLZ`), so both shapes are taken; the three span calls ahead of it are
+ * 48.0.4's Play build (`LJLZ`), so both shapes are taken; the three span calls ahead of it are
  * the same either way.
  */
 internal fun Method.navbarAddNameSite(): Int? {
@@ -382,7 +382,7 @@ internal fun Method.navbarAddNameSite(): Int? {
         (index - 3 until index).all { before -> code[before].setsSpan() && code[before].registers()?.first() == 4 }
     } ?: return null
     val publication = code.indices.filter { code[it].getReference<FieldReference>()?.toString() in listOf(
-        "LX/0N0T;->LIZJ:$SPANNABLE", "$NAVBAR_NICKNAME_OWNER->LLLILZJ:$SPANNABLE", "LX/0D5h;->LIZJ:Ljava/lang/CharSequence;") }
+        "LX/0N0U;->LIZJ:$SPANNABLE", "$NAVBAR_NICKNAME_OWNER->LLLILZJ:$SPANNABLE", "LX/0D5l;->LIZJ:Ljava/lang/CharSequence;") }
     if (publication.isEmpty() || publication.any { it <= at } ||
         code.indices.count { before -> before < at && code[before].opcode == Opcode.NEW_INSTANCE &&
             code[before].getReference<TypeReference>()?.type == SPANNABLE &&
@@ -408,7 +408,7 @@ private fun readsActionAbility(code: List<Instruction>, index: Int): Boolean {
 
 /**
  * A span applied to the builder: the direct setSpan call, or the static try/catch wrapper R8 outlines
- * it into (`LX/002r;->w2(SpannableStringBuilder, Object, III)V` on 48.0.2's Play build), builder
+ * it into (`LX/002r;->setSpan(SpannableStringBuilder, Object, III)V` on 48.0.4's Play build), builder
  * first either way.
  */
 private fun Instruction.setsSpan(): Boolean {
@@ -686,7 +686,7 @@ internal fun MutableMethod.replaceNavbarAppearance(site: NavbarAppearanceSite) {
     replaceInstruction(site.render, "move-object/from16 v15, v10")
     replaceInstruction(site.render + 1, "nop")
     replaceInstruction(site.render + 7, "invoke-virtual/range { v14 .. v19 }, $NAVBAR_NICKNAME_OWNER->$APPEARANCE_RENDER(${INTEGER}I$STRING$STRING" + "Z)V")
-    // Insert at the later site first so the earlier index still holds (48.0.2 checks the cache before the badge).
+    // Insert at the later site first so the earlier index still holds (48.0.4 checks the cache before the badge).
     for (at in listOf(site.branch, site.cached).sortedDescending()) {
         if (at == site.cached) {
             addInstructionsWithLabels(at, """

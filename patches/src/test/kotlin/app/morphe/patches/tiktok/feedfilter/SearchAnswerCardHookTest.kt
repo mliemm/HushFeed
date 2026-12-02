@@ -74,7 +74,7 @@ class SearchAnswerCardHookTest {
 
     @Test
     fun `a build whose protocol sits past v15 gets the hook through a local`() {
-        // 48.0.2's Play build keeps the view at v13 and the protocol at v16, past the four bits a
+        // 48.0.4's Play build keeps the view at v13 and the protocol at v16, past the four bits a
         // plain invoke names; nothing is live at a return, so the protocol is copied into a local.
         val method = constructor("return-void", registers = 19)
         method.hideSearchAnswerCardAtReturns(required = true)

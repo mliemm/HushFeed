@@ -34,7 +34,7 @@ private const val MESSAGE_CELLS = "Lcom/ss/android/ugc/aweme/im/sdk/chat/message
 /**
  * The two slots that bind a chat message row. They keep their names on 47.9.3, and each binds a row
  * through one method that takes the row's item and sets the row's padding from TikTok's spacing.
- * On 48.0.2 the IM slot's bind (`Nr`) also takes the update's flags after the item, and sets the
+ * On 48.0.4 the IM slot's bind (`Nr`) also takes the update's flags after the item, and sets the
  * padding only when they ask for it: its full bind passes every flag, a payload bind some.
  */
 internal val MESSAGE_ROW_SLOTS = listOf(

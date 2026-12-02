@@ -81,7 +81,7 @@ class ReviewedProfilesMatchFixturesTest {
         // carries the effect plugins; the Play build ships neither them nor the effect creator
         // library, so there it has nothing to empty and only the face model to keep whole.
         val apks = fixtures()
-        assertTrue("no 48.0.2 universal APK and split bundle to compare", apks.map { it.extension }.toSet() == setOf("apk", "apkm"))
+        assertTrue("no 48.0.4 universal APK and split bundle to compare", apks.map { it.extension }.toSet() == setOf("apk", "apkm"))
         for (apk in apks) {
             val root = temporary.newFolder("creation-${apk.extension}")
             val kept = { path: String -> path.startsWith(FACE_MODEL) || path.endsWith(EFFECT_EDITOR) }
@@ -118,7 +118,7 @@ class ReviewedProfilesMatchFixturesTest {
         // so friends' invitations, co-hosting and joining as a guest stopped working (#382, #132).
         // The match templates draw the battle score bar and the guest names (#107).
         val apks = fixtures()
-        assertTrue("no 48.0.2 universal APK and split bundle to compare", apks.map { it.extension }.toSet() == setOf("apk", "apkm"))
+        assertTrue("no 48.0.4 universal APK and split bundle to compare", apks.map { it.extension }.toSet() == setOf("apk", "apkm"))
         for (apk in apks) {
             val root = temporary.newFolder("live-${apk.extension}")
             val guestCalls = { path: String -> path.endsWith(GUEST_CALL_LIBRARY) || path.startsWith(MATCH_SCREENS) }

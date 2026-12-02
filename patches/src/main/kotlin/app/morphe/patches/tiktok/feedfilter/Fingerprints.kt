@@ -162,7 +162,7 @@ internal object OpenedListFillFingerprint : Fingerprint(
  * The Following feed's loader: the static method that builds a `FollowFeedList` from the request
  * and reads its items back. It took the request and a cache on 47.5.3 (`LX/0NMJ;->LIZ`) and
  * five on 47.6.3 (`LX/0NHh;->LIZ`, a tag, a cursor and a count joining), and four on 47.7.2
- * (`LX/0feC;->LIZ`, the cache gone), so only
+ * (`LX/1NFT;->LIZ`, the cache gone), so only
  * "more than one" is asked of the parameter list. The one-argument cache lookup beside it also
  * reads the items, but never logs the "feed" it was asked for.
  */
@@ -342,7 +342,7 @@ internal fun MethodReference.coldStartCall(): String =
 /**
  * The static calls [orchestrator] makes to methods answering a flag, the golden and the offline
  * method aside: where R8 outlines one of the orchestrator's own stores. 47.9.2 moved the cold
- * cache's parse and store into `LX/03P5;->LIZIZ(Ljava/lang/String;)Z`, which stores the parsed list
+ * cache's parse and store into `LX/03P3;->LIZIZ(Ljava/lang/String;)Z`, which stores the parsed list
  * and answers whether one came back, the same hit flag the orchestrator branches on. A caller keeps
  * the ones whose method holds a FeedItemList store.
  */
@@ -666,7 +666,7 @@ internal const val LYNX_SSR_INFO_DESCRIPTOR = "Lcom/ss/android/ugc/aweme/search/
  * on 47.0.3, called by the results adapter's bind). The Short Drama block is bound here: TikTok
  * builds it from a streamed chunk's patches and slots it into the adapter, past the result list
  * [SearchResultRequestIdFingerprint] filters. Named by the real types among its eleven parameters:
- * the DynamicPatch second, the Lynx server-render info fifth and the card itself ninth. 48.0.2
+ * the DynamicPatch second, the Lynx server-render info fifth and the card itself ninth. 48.0.4
  * added the trailing flag (LX/0JrO;->V5 there); 47.9.3's bind took ten.
  */
 internal object SearchLynxHolderBindFingerprint : Fingerprint(

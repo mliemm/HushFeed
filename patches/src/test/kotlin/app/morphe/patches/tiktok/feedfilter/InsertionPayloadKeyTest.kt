@@ -19,7 +19,7 @@ import org.junit.Test
  * written into the patch as `p2`, which is the List on the newer builds.
  */
 class InsertionPayloadKeyTest {
-    private val payload = "LX/0PNB;"
+    private val payload = "LX/0P1f;"
 
     @Test
     fun `the key is found wherever the constructor puts it`() {

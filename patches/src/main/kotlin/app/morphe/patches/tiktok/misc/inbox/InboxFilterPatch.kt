@@ -292,7 +292,7 @@ val inboxFilterPatch = bytecodePatch(
         if (chatPlace != null) {
             val (hook, events) = chatPlace
             ChatScrollDecisionFingerprint.method.keepChatPlace(hook)
-            // The extension tells the events apart by getName(), which 48.0.2 no longer has.
+            // The extension tells the events apart by getName(), which 48.0.4 no longer has.
             events.filter { it.add }.forEach { mutableClassDefBy(it.type).methods.add(chatEventNameMethod(it)) }
             SettingsStatusLoadFingerprint.method.addInstruction(
                 0,

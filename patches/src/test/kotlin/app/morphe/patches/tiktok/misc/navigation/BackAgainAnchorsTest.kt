@@ -79,7 +79,7 @@ class BackAgainAnchorsTest {
                 it.opcode == Opcode.IPUT_WIDE && it.getReference<FieldReference>()?.toString() == since.toString()
             })
             // A finishing activity returns past the toast; any other shows it, either built here
-            // or, on 48.0.2, through the helper's own toast method, which posts a runnable that
+            // or, on 48.0.4, through the helper's own toast method, which posts a runnable that
             // shows a TUX toast. The text is TikTok's own and isn't in the app on this build.
             assertEquals("$version: the finishing test skips to a return", Opcode.RETURN, code[targetOf(code, back.toastAt)].opcode)
             val after = code.subList(back.toastAt + 1, minOf(back.toastAt + 16, code.size))

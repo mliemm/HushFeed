@@ -432,7 +432,7 @@ class LocalProfileAppearanceAnchorsTest {
                 ?.implementation?.instructions?.any { it.getReference<MethodReference>()?.name == "setSpan" } == true
             assertTrue(widget.implementation!!.instructions.any { it.getReference<MethodReference>()?.setsSpan() == true })
             // The bind's nickname modify gate (47.4.3 LX/0OQE;->LIZJ, 47.5.3 LX/0MSo;, 48.0.2 LX/0OyG;) is a static ()Z read
-            // of getNickNameModifyTs. 48.0.2 has a second such read elsewhere (LX/0AuO;->LJII), so start from the bind's calls.
+            // of getNickNameModifyTs. 48.0.4 has a second such read elsewhere (LX/0AuS;->LJII), so start from the bind's calls.
             val called = original.implementation!!.instructions.mapNotNull { it.getReference<MethodReference>() }
                 .filter { it.returnType == "Z" && it.parameterTypes.isEmpty() }.map { it.definingClass to it.name }.toSet()
             val gate = found.classes.values.flatMap { it.methods }.filter { (it.definingClass to it.name) in called }.single { method -> method.returnType == "Z" &&

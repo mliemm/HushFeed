@@ -104,7 +104,7 @@ class CommentCellBindSiteTest {
         method.addInstructions(
             (if (branchFirst) "if-eqz p1, :done\n" else "") +
                 """
-                    invoke-super {p0, p1}, Lcom/bytedance/ies/powerlist/PowerCell;->onBindItemView(LX/03pS;)V
+                    invoke-super {p0, p1}, Lcom/bytedance/ies/powerlist/PowerCell;->onBindItemView(LX/03pP;)V
                     invoke-virtual {$receiver}, LX/0GTK;->LIZ()Lcom/ss/android/ugc/aweme/comment/model/Comment;
                     move-result-object v0
                     invoke-virtual {p0, v0}, $cell->P8(Lcom/ss/android/ugc/aweme/comment/model/Comment;)V

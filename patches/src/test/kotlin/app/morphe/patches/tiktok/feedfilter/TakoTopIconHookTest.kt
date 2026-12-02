@@ -24,8 +24,8 @@ import org.junit.Test
  */
 class TakoTopIconHookTest {
     private val stock = """
-        invoke-super {p0}, LX/02PQ;->onCreate()V
-        invoke-static {}, LX/04mb;->LIZLLL()LX/04mb;
+        invoke-super {p0}, LX/02PP;->onCreate()V
+        invoke-static {}, LX/04mb;->LIZJ()LX/04mb;
         move-result-object v2
         iget-object v0, p0, $TAKO_TOP_ICON_ASSEM->LL:LX/001Z;
         invoke-interface {v0}, LX/001Z;->getValue()Ljava/lang/Object;
@@ -70,9 +70,9 @@ class TakoTopIconHookTest {
     @Test
     fun `a build whose onCreate no longer opens with the super call goes without the hook`() {
         val body = """
-            invoke-static {}, LX/04mb;->LIZLLL()LX/04mb;
+            invoke-static {}, LX/04mb;->LIZJ()LX/04mb;
             move-result-object v0
-            invoke-super {p0}, LX/02PQ;->onCreate()V
+            invoke-super {p0}, LX/02PP;->onCreate()V
             return-void
         """
         val refused = assertThrows(PatchException::class.java) {
@@ -85,7 +85,7 @@ class TakoTopIconHookTest {
     @Test
     fun `a build with no local for the answer goes without the hook`() {
         val body = """
-            invoke-super {p0}, LX/02PQ;->onCreate()V
+            invoke-super {p0}, LX/02PP;->onCreate()V
             return-void
         """
         val refused = assertThrows(PatchException::class.java) {

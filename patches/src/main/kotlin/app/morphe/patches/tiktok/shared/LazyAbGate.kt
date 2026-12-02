@@ -52,7 +52,7 @@ private val INTEGER_MOVES = setOf(Opcode.MOVE, Opcode.MOVE_FROM16, Opcode.MOVE_1
 
 /**
  * The classes `intValue()` is called on to unwrap a lazily read AB value. R8 devirtualises the
- * call to the box it can prove the value is, so 48.0.2 calls `Integer.intValue()` where 46.x
+ * call to the box it can prove the value is, so 48.0.4 calls `Integer.intValue()` where 46.x
  * called `Number.intValue()`; both are the same unwrap of the same number.
  */
 internal val INT_UNWRAP_OWNERS = setOf(
@@ -337,7 +337,7 @@ internal fun Method.dispatchTarget(group: ClassDef, number: Int): Method? {
  * Whether the method reads the lazy value itself, or through a chain of static no-argument
  * helpers on its own class that ends in one. 46.9.3 splits the comment sort gate that way:
  * `LIZ(Aweme)Z` asks `LIZIZ()Z` on the same class and the read moved there with it, while the
- * getter the patch hooks kept its shape. 48.0.2 splits it once more, `LIZIZ()Z` asking
+ * getter the patch hooks kept its shape. 48.0.4 splits it once more, `LIZIZ()Z` asking
  * `LIZLLL()I`, so the chain is followed to its end rather than one hop. On the owner only: a
  * helper elsewhere is some other gate. [seen] stops a cycle being followed forever.
  */

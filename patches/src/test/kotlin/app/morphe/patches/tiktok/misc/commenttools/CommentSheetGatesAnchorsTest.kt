@@ -52,7 +52,7 @@ class CommentSheetGatesAnchorsTest {
 
         val builders = classes.getValue(CONTAINER).methods.filter { method ->
             method.code().any { it.storesIcon() } && method.code().any { it.reads(holder) } &&
-                // 48.0.2 builds the expand button's icon in two places: xY finds the view and
+                // 48.0.4 builds the expand button's icon in two places: xY finds the view and
                 // stores it into the container's own TuxIconView field, and AY restyles that
                 // field. Both wait on the key, so every builder is held to it.
                 method.code().any { it.opcode == Opcode.IGET_OBJECT && it.getReference<FieldReference>()?.type == TUX_ICON }
@@ -134,7 +134,7 @@ class CommentSheetGatesAnchorsTest {
      * Each value read of [holder] with the branch after it and the literal that branch compares
      * with. A read is the lazy's `getValue()` on a register the holder's field was last loaded
      * into, since a method that checks the value twice loads the field once (`wZ` on 47.9.3), or
-     * on 48.0.2 the move-result of the holder's own getter.
+     * on 48.0.4 the move-result of the holder's own getter.
      */
     private fun comparisons(code: List<Instruction>, holder: FieldReference): List<Pair<Int, Int?>> =
         code.indices.filter { index ->
@@ -170,7 +170,7 @@ class CommentSheetGatesAnchorsTest {
     }
 
     /**
-     * A read of [holder]: the lazy field itself, or, on 48.0.2, the holder's own `()I` getter,
+     * A read of [holder]: the lazy field itself, or, on 48.0.4, the holder's own `()I` getter,
      * which is the only place that loads the field.
      */
     private fun Instruction.reads(holder: FieldReference) =
@@ -180,7 +180,7 @@ class CommentSheetGatesAnchorsTest {
                 it.definingClass == holder.definingClass && it.returnType == "I" && it.parameterTypes.isEmpty()
             } == true)
 
-    /** The expand button's icon: a TuxIconView stored into a field, or, on 48.0.2, one given its icon. */
+    /** The expand button's icon: a TuxIconView stored into a field, or, on 48.0.4, one given its icon. */
     private fun Instruction.storesIcon() =
         (opcode == Opcode.IPUT_OBJECT && getReference<FieldReference>()?.type == TUX_ICON) ||
             (getReference<MethodReference>()?.let { it.definingClass == TUX_ICON && it.name == "setTuxIcon" } == true)

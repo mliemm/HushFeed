@@ -126,7 +126,7 @@ internal object StickerApiGetterFingerprint : Fingerprint(
 
 /**
  * Photo to sticker's last step (17eQ.invokeSuspend on TikTok 47.9.3, 12QJ.invokeSuspend on
- * 48.0.2): once a comment photo is saved as a sticker, it adds the answer to Saved through the IM
+ * 48.0.4): once a comment photo is saved as a sticker, it adds the answer to Saved through the IM
  * sticker store, the same holder, getter, store and add the canvas saver used.
  */
 internal object StickerSavedStoreFingerprint : Fingerprint(

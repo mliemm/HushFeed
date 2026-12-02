@@ -57,7 +57,7 @@ class CommentSheetHeightAnchorsTest {
             val result = instructions[modeIndex + 1]
             assertEquals("${apk.name}: the mode's answer is not moved next", Opcode.MOVE_RESULT, result.opcode)
             val register = (result as OneRegisterInstruction).registerA
-            // Only constants for other registers may sit between the move and the test (48.0.2
+            // Only constants for other registers may sit between the move and the test (48.0.4
             // sets two there), so the lifted mode is what the test reads.
             val testIndex = (modeIndex + 2 until instructions.size).first { instructions[it].opcode != Opcode.CONST_4 }
             assertTrue(

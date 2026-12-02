@@ -70,7 +70,7 @@ internal fun Method.compactNumberFormatterCalls(): Int =
  * rail, and comment likes and repost counts. They don't carry "1.0M": each keeps a count under
  * 10,000 whole and hands the rest to TikTok's general number formatter, once per style. Every
  * declared build has four (X/09Fm, X/0HAE, X/0Zwb and X/0ZFf on 47.1.4; LX/08Oc, LX/0Iff, LX/0Y67
- * and LX/0jHW on 48.0.2).
+ * and LX/0jHW on 48.0.4).
  */
 internal object CompactCountFormatterFingerprint : Fingerprint(
     returnType = "Ljava/lang/String;",

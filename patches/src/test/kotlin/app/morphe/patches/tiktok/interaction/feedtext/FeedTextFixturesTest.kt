@@ -31,11 +31,11 @@ class FeedTextFixturesTest {
     @Test
     fun `all declared hosts resolve native owners and safely size before line breaking`() {
         val expected = mapOf(
-            "48.0.2" to Triple("LX/063B;", "LX/05lv;", 0x7f0a20ba to 0x7f0a89bc),
+            "48.0.4" to Triple("LX/063A;", "LX/05lv;", 0x7f0a20ba to 0x7f0a89bc),
         )
         // The instruction after each of the factory's two calls to the builder's font input. 47.7.3
-        // had them at 86 and 276. 48.0.2's LJLLLL calls 08LG.LJII at 83 and 273.
-        val sizeInputIndexes = mapOf("48.0.2" to listOf(84, 274))
+        // had them at 86 and 276. 48.0.4's LJLLLL calls 08LG.LJII at 83 and 273.
+        val sizeInputIndexes = mapOf("48.0.4" to listOf(84, 274))
         assertEquals(Fixtures.declaredVersions().toSet(), expected.keys)
         Fixtures.forEachDeclared { apk ->
             val version = Fixtures.versionOf(apk)
@@ -102,7 +102,7 @@ class FeedTextFixturesTest {
             assertEquals(Opcode.IF_NEZ, flow.instructions[branch].opcode)
             // v2 holds the controller at entry (move-object/from16 v2, p0); v0 is still the caption there.
             assertEquals(2, (flow.instructions[fresh] as RegisterRangeInstruction).startRegister)
-            // 48.0.2 shuffles the fallback's arguments down into v0..v6 with plain moves before the
+            // 48.0.4 shuffles the fallback's arguments down into v0..v6 with plain moves before the
             // uncached call. The bypass lands on the first move, where the native empty-caption check lands.
             val shuffle = flow.normal[branch].single { it != branch + 1 }
             assertTrue(flow.instructions.indices.any {

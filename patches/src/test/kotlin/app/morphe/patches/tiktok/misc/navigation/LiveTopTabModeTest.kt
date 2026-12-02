@@ -23,7 +23,7 @@ import org.junit.Test
  * 47.0.3 compares the mode once, right after reading it; 47.1.3 reads it at the top of the method
  * and compares it twice, so the hook takes the read, not the first comparison.
  */
-/** The two opcodes a mode string loads with: the pool is past 65,535 entries on 48.0.2. */
+/** The two opcodes a mode string loads with: the pool is past 65,535 entries on 48.0.4. */
 private val MODE_LOADS = setOf(Opcode.CONST_STRING, Opcode.CONST_STRING_JUMBO)
 
 class LiveTopTabModeTest {

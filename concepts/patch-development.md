@@ -20,8 +20,8 @@ Keep every Unreleased bullet under a `###` group. The release cutter preserves t
 | --- | --- |
 | App | TikTok, the Google Play build |
 | Package | com.ss.android.ugc.trill |
-| Supported version | 48.0.2 |
-| Version code | 480002 |
+| Supported version | 48.0.4 |
+| Version code | 480004 |
 | APK signer SHA-256 | d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27 |
 | Extension minimum Android API | 23 |
 

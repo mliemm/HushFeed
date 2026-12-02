@@ -87,7 +87,7 @@ internal fun findDmPreviewTargets(classOf: (String) -> ClassDef?): DmPreviewTarg
     input.field("LLJJIJIIJIL", EDITOR)
     input.abi("Y72", EDITOR, emptyList())
     val assem = owner(DM_ASSEM)
-    assem.field("LLJJIJIL", "LX/0Bbc;")
+    assem.field("LLJJIJIL", "LX/0Bbg;")
     val created = assem.abi("onViewCreated", "V", listOf(VIEW))
     val store = created.dmEditorStore()
     if (created.implementation!!.instructions.withIndex().any { (index, instruction) ->
@@ -96,8 +96,8 @@ internal fun findDmPreviewTargets(classOf: (String) -> ClassDef?): DmPreviewTarg
     val composer = owner(DM_COMPOSER)
     composer.field("LLJL", DM_ABILITY)
     composer.field("LLJLLIL", DM_SESSION)
-    val parameters = listOf(DM_ABILITY, "LX/0MLv;", "LX/0MLk;", "LX/0Lqk;", DM_SESSION,
-        "LX/0MRx;", "LX/0MKu;", "LX/0MTl;", "Lcom/ss/android/ugc/aweme/im/customize/api/ui/wallpaper/IChatWallpaperAbility;")
+    val parameters = listOf(DM_ABILITY, "LX/0MLw;", "LX/0MLl;", "LX/0Lqk;", DM_SESSION,
+        "LX/0MRy;", "LX/0MKv;", "LX/0MTm;", "Lcom/ss/android/ugc/aweme/im/customize/api/ui/wallpaper/IChatWallpaperAbility;")
     val constructor = composer.abi("<init>", "V", parameters)
     val code = constructor.implementation ?: throw PatchException("$DM: no composer constructor body")
     if (code.registerCount > 16) throw PatchException("$DM: composer parameters no longer fit the reviewed invoke")
@@ -125,7 +125,7 @@ internal fun findDmPreviewTargets(classOf: (String) -> ClassDef?): DmPreviewTarg
 /** Both previews use this adapter, even when the other preview's UI owners are unavailable. */
 internal fun validateNativeDmTranslation(classOf: (String) -> ClassDef?) {
     fun owner(type: String) = classOf(type) ?: throw PatchException("Translate comments (DM transport): missing $type")
-    val service = owner("LX/0ERz;")
+    val service = owner("LX/0ES3;")
     service.field("LIZIZ", service.type, true)
     service.abi("LJIIZILJ", "Z", emptyList())
     val language = owner("LX/00sO;")
@@ -133,24 +133,24 @@ internal fun validateNativeDmTranslation(classOf: (String) -> ClassDef?) {
     // The target language and the do-not-translate list (47.9.3's LLILL and LL).
     language.abi("LJJLIIIJJIZ", STRING, emptyList())
     language.abi("LJJJJZI", "[Ljava/lang/String;", emptyList())
-    // 48.0.2 keeps the Retrofit interface behind a holder: LX/1Lq6.LIZ is the LX/0DWI wrapper,
+    // 48.0.4 keeps the Retrofit interface behind a holder: LX/1Lq6.LIZ is the LX/0DWI wrapper,
     // whose private LIZ() builds the interface off the native Retrofit factory.
     owner("LX/1Lq6;").field("LIZ", "LX/0DWI;", true)
     owner("LX/0DWI;").abi("LIZ", "LX/0DWS;", emptyList(), public = false)
     val api = owner("LX/0DWS;")
     if (!AccessFlags.INTERFACE.isSet(api.accessFlags)) throw PatchException("$DM: changed native request interface")
     // The DM translation request (47.9.3's LJ; 48.0.2's LJ is another request with a fourth int).
-    api.abi("LIZLLL", "LX/08Dy;", listOf(STRING, STRING, STRING))
-    // 48.0.2 declares the subscribe on the LX/08Dt interface the observable implements.
-    owner("LX/08Dt;").abi("LIZIZ", "V", listOf("LX/08Aj;"))
-    if ("LX/08Dt;" !in owner("LX/08Dy;").interfaces) throw PatchException("$DM: changed native observable")
-    val observer = owner("LX/08Aj;")
+    api.abi("LIZLLL", "LX/08Dw;", listOf(STRING, STRING, STRING))
+    // 48.0.4 declares the subscribe on the LX/08Dt interface the observable implements.
+    owner("LX/08Dr;").abi("LIZIZ", "V", listOf("LX/08Ah;"))
+    if ("LX/08Dr;" !in owner("LX/08Dw;").interfaces) throw PatchException("$DM: changed native observable")
+    val observer = owner("LX/08Ah;")
     if (!AccessFlags.INTERFACE.isSet(observer.accessFlags)) throw PatchException("$DM: changed native observer")
-    observer.abi("onSubscribe", "V", listOf("LX/089x;"))
+    observer.abi("onSubscribe", "V", listOf("LX/089v;"))
     observer.abi("onNext", "V", listOf(OBJECT))
     observer.abi("onError", "V", listOf("Ljava/lang/Throwable;"))
     observer.abi("onComplete", "V", emptyList())
-    val disposable = owner("LX/089x;")
+    val disposable = owner("LX/089v;")
     if (!AccessFlags.INTERFACE.isSet(disposable.accessFlags)) throw PatchException("$DM: changed native cancellation")
     disposable.abi("dispose", "V", emptyList())
     disposable.abi("isDisposed", "Z", emptyList())

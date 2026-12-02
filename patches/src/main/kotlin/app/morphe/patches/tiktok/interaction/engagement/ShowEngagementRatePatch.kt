@@ -209,7 +209,7 @@ internal fun Method.holderCountSites(): HolderCountSites {
         val number = (instructions[format] as FiveRegisterInstruction).registerD
         // The boxed count's move-result-object sits above the formatter, but not always right
         // above it: a build that loads the formatter's third argument after boxing puts a
-        // const-string in between (48.0.2 trill). Walk back over anything that leaves the boxed
+        // const-string in between (48.0.4 trill). Walk back over anything that leaves the boxed
         // register alone, and stop at the first instruction that writes it.
         var boxedAt = -1
         for (index in format - 1 downTo maxOf(0, format - 4)) {

@@ -40,7 +40,7 @@ public class SiteUpdateTest {
     @Rule public final SettingsContextRule settingsContext = new SettingsContextRule();
 
     private static final long DAY = SiteUpdate.INTERVAL_MS;
-    private static final long INSTALLED = 480002;
+    private static final long INSTALLED = 480004;
     private static final String DIGEST = "ab".repeat(32);
 
     /** The token of each request the fake site got. */
@@ -147,17 +147,17 @@ public class SiteUpdateTest {
 
     @Test public void onlyANewerBuildCounts() {
         SiteUpdate.Latest build = SiteUpdate.latestOf(answer(480004, "48.0.4"));
-        assertTrue(SiteUpdate.isNewer(build, 480002, -1));
+        assertTrue(SiteUpdate.isNewer(build, 480004, -1));
         assertFalse("the same version, install time unknown", SiteUpdate.isNewer(build, 480004, -1));
         assertFalse("a newer install", SiteUpdate.isNewer(build, 480005, -1));
     }
 
     /** A patched app keeps its source app's version code, so a rebuild is told apart by its time. */
     @Test public void aRebuildOfTheSameVersionCountsWhenItWasMadeAfterTheInstall() {
-        SiteUpdate.Latest rebuild = SiteUpdate.latestOf(answer(480002, "48.0.2", "def"));
-        assertTrue("installed before the rebuild was made", SiteUpdate.isNewer(rebuild, 480002, BUILT_AT - 1));
-        assertFalse("installed after it was made", SiteUpdate.isNewer(rebuild, 480002, BUILT_AT + 1));
-        assertFalse("install time unknown", SiteUpdate.isNewer(rebuild, 480002, -1));
+        SiteUpdate.Latest rebuild = SiteUpdate.latestOf(answer(480004, "48.0.4", "def"));
+        assertTrue("installed before the rebuild was made", SiteUpdate.isNewer(rebuild, 480004, BUILT_AT - 1));
+        assertFalse("installed after it was made", SiteUpdate.isNewer(rebuild, 480004, BUILT_AT + 1));
+        assertFalse("install time unknown", SiteUpdate.isNewer(rebuild, 480004, -1));
         assertFalse("a newer install", SiteUpdate.isNewer(rebuild, 480003, BUILT_AT - 1));
     }
 
@@ -170,7 +170,7 @@ public class SiteUpdateTest {
     }
 
     @Test public void aRebuildOfTheSameVersionShowsTheCard() throws Exception {
-        latest = answer(INSTALLED, "48.0.2", "def");
+        latest = answer(INSTALLED, "48.0.4", "def");
         try (ActivityController<Activity> controller = screen()) {
             assertTrue(open(controller.get(), INSTALLED, BUILT_AT - 1));
             assertNotNull("no card for a rebuild", ShadowAlertDialog.getLatestAlertDialog());
@@ -250,7 +250,7 @@ public class SiteUpdateTest {
     }
 
     @Test public void aRebuildAfterADismissedOneShowsAgain() throws Exception {
-        latest = answer(INSTALLED, "48.0.2", "def");
+        latest = answer(INSTALLED, "48.0.4", "def");
         try (ActivityController<Activity> controller = screen()) {
             open(controller.get(), INSTALLED, BUILT_AT - 1);
             ShadowAlertDialog.getLatestAlertDialog().getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
@@ -263,7 +263,7 @@ public class SiteUpdateTest {
             assertNull("the dismissed rebuild came back", ShadowAlertDialog.getLatestAlertDialog());
         }
         ShadowAlertDialog.reset();
-        latest = answer(INSTALLED, "48.0.2", "ghi");
+        latest = answer(INSTALLED, "48.0.4", "ghi");
         now += DAY;
         try (ActivityController<Activity> controller = screen()) {
             open(controller.get(), INSTALLED, BUILT_AT - 1);

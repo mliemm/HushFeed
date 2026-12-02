@@ -43,7 +43,7 @@ private val FEATURE_DEX = Regex("""lib/[^/]+/libdex_[^/]+\.so""")
  * reads and sends it for 1138 through that same method, and its LoginActivity reads a result for
  * 1138 in the shape the extension writes. Those three together are what make the web page's
  * answer land where the Spotify app's would have. The Play build (com.ss.android.ugc.trill
- * 48.0.2) bundles no SDK at all, so that half skips there and says why.
+ * 48.0.4) bundles no SDK at all, so that half skips there and says why.
  */
 class SpotifyHandOffAnchorsTest {
     private val featureDex = "lib/arm64-v8a/libdex_df_music_dsp.so"
