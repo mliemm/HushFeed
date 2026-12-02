@@ -51,12 +51,10 @@ internal const val NAVBAR_ADD_NAME_REPAINT = "LX/0ROw;"
  * root view fields (47.9.3 `LLJLLIL`, `LLJJL`, names 48.0.2 gives to fields of other types).
  */
 internal const val PROTOCOL_BIND = "LJJLIL"
-/** The protocol's Add name widget getter (47.9.3 `LJLJJL`). */
-internal const val NICKNAME_ADD_NAME_GETTER = "LJLJJLL"
 internal const val NICKNAME_RENDER = "LLIIII"
-internal const val NAVBAR_RENDER = "LLIIJLIL"
-internal const val NAVBAR_ADD_NAME = "LLIIIZ"
-internal const val NAVBAR_ADD_NAME_CACHED = "LLLZIL"
+internal const val NAVBAR_RENDER = "LLIIIZ"
+internal const val NAVBAR_ADD_NAME = "LLIIIJ"
+internal const val NAVBAR_ADD_NAME_CACHED = "LLLLLZ"
 internal const val PROTOCOL_DATA = "LLJLLIL"
 internal const val PROTOCOL_ROOT = "LLJLIL"
 /** Where both navbar repaint callbacks keep their navbar, shared by the bridge and the site checks so a retarget moves both. */
@@ -249,14 +247,17 @@ internal fun Method.nullableNicknameCapture(): Boolean {
 
 /**
  * The native Add name widget owns its plus span, text and account-arrow listeners. Its getter is
- * 48.0.2's `LJLJJL` (47.9.3 `LJLIIIL`, a name 48.0.2 gives another getter).
+ * the protocol's one no-argument method returning that widget, so the name R8 gave it on a build
+ * never has to be written down.
  */
 internal fun Method.nicknameAddNameSite(): Int? {
     if (definingClass != NICKNAME_OWNER || !isInstance(PROTOCOL_BIND, "Z", emptyList(), 13)) return null
     val code = implementation!!.instructions.toList()
     return code.indices.singleOrNull { at -> at >= 3 &&
         code[at].calls("$ADD_NAME_VIEW->setAddNameText($STRING)V") && code[at].registers() == listOf(0, 5) &&
-        code[at - 3].calls("$NICKNAME_OWNER->$NICKNAME_ADD_NAME_GETTER()$ADD_NAME_VIEW") &&
+        code[at - 3].getReference<MethodReference>()?.let { getter ->
+            getter.definingClass == NICKNAME_OWNER && getter.parameterTypes.isEmpty() && getter.returnType == ADD_NAME_VIEW
+        } == true &&
         code[at - 3].registers() == listOf(12) && code[at - 2].opcode == Opcode.MOVE_RESULT_OBJECT &&
         code[at - 2].namedRegisters() == listOf(0) && code[at - 1].opcode == Opcode.IF_EQZ &&
         code[at - 1].namedRegisters() == listOf(0) && target(code, at - 1) == at + 1
