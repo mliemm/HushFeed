@@ -67,6 +67,7 @@ public class SiteUpdateTest {
     @Before public void setUp() {
         ShadowAlertDialog.reset();
         SiteUpdate.resetForTests();
+        SiteUpdate.token = "test-token";
         SiteUpdate.clock = () -> now;
         SiteUpdate.fetcher = (url, token) -> {
             asked.add(token);
@@ -185,7 +186,7 @@ public class SiteUpdateTest {
     @Test public void aNewerBuildShowsTheCard() throws Exception {
         try (ActivityController<Activity> controller = screen()) {
             assertTrue(open(controller.get(), INSTALLED));
-            assertEquals("one request, carrying this app's token", List.of(SiteUpdate.TOKEN), asked);
+            assertEquals("one request, carrying this app's token", List.of(SiteUpdate.token), asked);
             assertEquals("the try is kept", now, (long) Settings.UPDATE_CHECKED_AT.get());
 
             AlertDialog card = ShadowAlertDialog.getLatestAlertDialog();
@@ -316,7 +317,7 @@ public class SiteUpdateTest {
         try (ActivityController<Activity> controller = screen()) {
             checkNow(controller.get());
             assertEquals("asked once", 1, asked.size());
-            assertEquals(SiteUpdate.TOKEN, asked.get(0));
+            assertEquals(SiteUpdate.token, asked.get(0));
             assertNotNull(ShadowAlertDialog.getLatestAlertDialog());
         }
     }

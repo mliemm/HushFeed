@@ -58,8 +58,12 @@ public final class SiteUpdate {
     static final String LATEST = "https://patch.mliem.com/u/tiktok/latest.json";
     /** The host a download may come from. The answer's address is checked against it. */
     static final String HOST = "patch.mliem.com";
-    /** The token the worker holds for this app in UPDATE_TOKENS. */
-    static final String TOKEN = "@UPDATE_TOKEN@";
+    /**
+     * The token the worker holds for this app in UPDATE_TOKENS. The source carries a placeholder and
+     * the private build puts the token in, so a build made from this source has none and never asks.
+     * Tests set it.
+     */
+    static volatile String token = "@UPDATE_TOKEN@";
     static final String TOKEN_HEADER = "X-Update-Token";
     static final long INTERVAL_MS = TimeUnit.DAYS.toMillis(1);
     static final int TIMEOUT_MS = 15_000;
@@ -106,6 +110,11 @@ public final class SiteUpdate {
     private SiteUpdate() {
     }
 
+    /** Whether this build carries a token. Without one there is no update server to ask. */
+    static boolean tokenSet() {
+        return !token.startsWith("@");
+    }
+
     /**
      * Called when TikTok opens, on the main thread, before the GitHub check. Returns whether a
      * check was started; false leaves the GitHub card to run as it did.
@@ -116,7 +125,7 @@ public final class SiteUpdate {
 
     static boolean onOpening(Activity activity, long installed, long installedAt) {
         try {
-            if (!Settings.CHECK_SITE_UPDATES.get()) return false;
+            if (!tokenSet() || !Settings.CHECK_SITE_UPDATES.get()) return false;
             long now = clock.now();
             long last = Settings.UPDATE_CHECKED_AT.get();
             // A clock set back past the last try doesn't hold the check off for days.
@@ -165,6 +174,10 @@ public final class SiteUpdate {
 
     static boolean checkNow(Context context, long installed, long installedAt) {
         try {
+            if (!tokenSet()) {
+                Utils.showToastLong(L10n.t(context, "This build has no update server set up"));
+                return false;
+            }
             if (installed <= 0) {
                 Utils.showToastLong(L10n.t(context, "Could not read this app's version"));
                 return false;
@@ -183,7 +196,7 @@ public final class SiteUpdate {
     static void checkNow(WeakReference<Context> screen, long installed, long installedAt) {
         Latest latest;
         try {
-            latest = latestOf(fetcher.fetch(LATEST, TOKEN));
+            latest = latestOf(fetcher.fetch(LATEST, token));
         } catch (IOException | RuntimeException failure) {
             Logger.printInfo(() -> "Site update check failed: " + failure.getClass().getSimpleName());
             tell(screen, "Could not reach patch.mliem.com");
@@ -210,7 +223,7 @@ public final class SiteUpdate {
     static void check(WeakReference<Activity> screen, long installed, long installedAt) {
         Latest latest;
         try {
-            latest = latestOf(fetcher.fetch(LATEST, TOKEN));
+            latest = latestOf(fetcher.fetch(LATEST, token));
         } catch (IOException | RuntimeException failure) {
             Logger.printInfo(() -> "Site update check failed: " + failure.getClass().getSimpleName());
             return;

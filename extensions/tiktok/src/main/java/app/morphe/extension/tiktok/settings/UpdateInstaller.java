@@ -167,7 +167,7 @@ public final class UpdateInstaller {
             connection.setUseCaches(false);
             connection.setConnectTimeout(TIMEOUT_MS);
             connection.setReadTimeout(TIMEOUT_MS);
-            connection.setRequestProperty(SiteUpdate.TOKEN_HEADER, SiteUpdate.TOKEN);
+            connection.setRequestProperty(SiteUpdate.TOKEN_HEADER, SiteUpdate.token);
             int code = connection.getResponseCode();
             if (code != HttpURLConnection.HTTP_OK) throw new IOException("The download answered " + code);
             MessageDigest sha256 = MessageDigest.getInstance("SHA-256");
