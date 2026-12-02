@@ -667,11 +667,12 @@ internal object FriendsTopIndexFingerprint : Fingerprint(
     definingClass = FRIENDS_TOP_EXPERIMENT,
     returnType = "I",
     parameters = listOf(),
-    custom = { method, classDef ->
+    // The getter reads the config's indexOnTop field. 48.0.4 inlined the helper it used to call,
+    // so the field read is what tells the getter apart from the class's other methods.
+    custom = { method, _ ->
         method.implementation?.instructions?.any { instruction ->
-            instruction.getReference<MethodReference>()?.let {
-                it.definingClass == classDef.type && it.name != method.name &&
-                    it.returnType == "I" && it.parameterTypes.isEmpty()
+            instruction.getReference<FieldReference>()?.let {
+                it.name == "indexOnTop" && it.type == "I"
             } == true
         } == true
     },

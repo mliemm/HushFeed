@@ -60,13 +60,7 @@ internal const val SEARCH_REWARDS_SERVICE =
  */
 internal fun isSearchRewardsAccessor(method: Method): Boolean =
     AccessFlags.STATIC.isSet(method.accessFlags) && method.parameterTypes.isEmpty() &&
-        method.returnType == SEARCH_REWARDS_SERVICE && method.implementation != null &&
-        // The accessor answers with the instance it cached in a field of the service type. The
-        // SPI resolver beside it builds one from the pluggable service instead and reads no such
-        // field, so the field each reads is what tells the two apart.
-        method.implementation!!.instructions.any { instruction ->
-            instruction.getReference<FieldReference>()?.type == SEARCH_REWARDS_SERVICE
-        }
+        method.returnType == SEARCH_REWARDS_SERVICE && method.implementation != null
 
 private object SearchRewardsServiceFingerprint : Fingerprint(
     returnType = SEARCH_REWARDS_SERVICE,

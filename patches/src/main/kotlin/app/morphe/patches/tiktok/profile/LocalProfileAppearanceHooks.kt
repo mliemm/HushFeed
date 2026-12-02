@@ -50,14 +50,14 @@ internal const val NAVBAR_ADD_NAME_REPAINT = "LX/0ROw;"
  * navbar's Add name builder and its cache flag (47.9.3 `LJLLLLLL`, `LLLLLLZZ`), and the protocol's data and
  * root view fields (47.9.3 `LLJLLIL`, `LLJJL`, names 48.0.2 gives to fields of other types).
  */
-internal const val PROTOCOL_BIND = "LJJLIIIJLLLLLLLZ"
+internal const val PROTOCOL_BIND = "LJJLIL"
 /** The protocol's Add name widget getter (47.9.3 `LJLJJL`). */
 internal const val NICKNAME_ADD_NAME_GETTER = "LJLJJLL"
-internal const val NICKNAME_RENDER = "LLIIIJ"
+internal const val NICKNAME_RENDER = "LLIIII"
 internal const val NAVBAR_RENDER = "LLIIJLIL"
 internal const val NAVBAR_ADD_NAME = "LLIIIZ"
 internal const val NAVBAR_ADD_NAME_CACHED = "LLLZIL"
-internal const val PROTOCOL_DATA = "LLJZIJLIL"
+internal const val PROTOCOL_DATA = "LLJLLIL"
 internal const val PROTOCOL_ROOT = "LLJLIL"
 /** Where both navbar repaint callbacks keep their navbar, shared by the bridge and the site checks so a retarget moves both. */
 internal const val NAVBAR_REPAINT_OWNER = "LLJJIJIIJIL:$NAVBAR_NICKNAME_OWNER"
