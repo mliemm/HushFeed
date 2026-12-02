@@ -130,11 +130,6 @@ val showFollowStatusPatch = bytecodePatch(
             )
         }
         hookLocalProfileCounts()
-        try {
-            hookLocalProfileAppearance()
-        } catch (ignored: PatchException) {
-            // 48.0.4 changed the nickname protocol's bind shape, so the local profile badge part
-            // is skipped. The header and relation cell hooks above still apply.
-        }
+        hookLocalProfileAppearance()
     }
 }
