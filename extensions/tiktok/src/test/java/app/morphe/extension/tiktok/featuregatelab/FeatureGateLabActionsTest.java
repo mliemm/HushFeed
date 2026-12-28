@@ -358,7 +358,7 @@ public class FeatureGateLabActionsTest {
 
     /** The rules a change of TikTok build turned off are counted when the Lab next opens. */
     @Test public void openingTheLabAfterABuildChangeSaysHowManyRulesWereTurnedOff() throws Exception {
-        /// 47.4.3 isn't in the catalog; 48.0.2 is.
+        /// 47.4.3 isn't in the catalog; 48.0.4 is.
         app.morphe.extension.shared.BuildNames.setRunningBuildForTests("47.4.3");
         try {
             FeatureGateLabStore.resetAllLabData();

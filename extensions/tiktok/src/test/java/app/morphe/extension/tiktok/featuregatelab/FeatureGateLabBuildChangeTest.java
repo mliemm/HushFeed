@@ -150,7 +150,7 @@ public class FeatureGateLabBuildChangeTest {
         BuildNames.setRunningBuildForTests(DECLARED);
         FeatureGateLabRuntime.reloadRules();
         assertFalse(Utils.isMainProcess());
-        assertEquals("a rule stored for 47.4.3 applied in a 48.0.2 process that hadn't checked it",
+        assertEquals("a rule stored for 47.4.3 applied in a 48.0.4 process that hadn't checked it",
                 5, FeatureGateLabRuntime.overrideInt("1005_max_limit_count_daily", 5));
         assertFalse(FeatureGateLabRuntime.overrideBoolean("comment_cell_badge_dedup", false));
 
