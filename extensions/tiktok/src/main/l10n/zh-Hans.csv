@@ -3117,3 +3117,14 @@ The microphone couldn't start. Close apps that use it and try again.,无法启�
 LIVE noise suppression,LIVE 降噪
 "Turns down steady background noise like fans, air conditioning and traffic when you use the Bluetooth microphone. Strong removes more but can make your voice sound thinner.",使用蓝牙麦克风时，降低风扇、空调和交通等持续的背景噪音。强效降噪去除得更多，但可能让你的声音变单薄.
 Strong,强
+Save in one tap from Download,从“下载”一键保存
+"A tap on Download in the share sheet saves at once: every photo of a carousel, the image of a photo post without its sound, or the video, each the way your settings here say. Off, TikTok's own pickers and questions come back.",在分享面板中点一下“下载”即可立即保存：轮播图的每张照片、照片帖的图片（不含其声音）或视频，各自按你这里的设置处理。关闭后，TikTok 自己的选择器和询问会回来.
+Check for new builds of this app,检查此应用的新版本
+"Once a day when TikTok opens, ask patch.mliem.com if a newer build of TikTok is out and offer to install it. The request carries a token for this app and nothing about you.",每天打开 TikTok 时向 patch.mliem.com 询问是否有更新的 TikTok 版本，并提供安装。请求只携带此应用的令牌，不含任何关于你的信息.
+Check for an update now,立即检查更新
+Ask patch.mliem.com for a newer build of this app and offer to install it. Works even with the daily check off.,向 patch.mliem.com 请求此应用的更新版本并提供安装。即使关闭每日检查也有效.
+This build has no update server set up,此版本未设置更新服务器
+Couldn't read this app's version. Reopen TikTok.,无法读取版本。请重新打开 TikTok.
+Checking patch.mliem.com,正在询问 patch.mliem.com
+You have build %1$s. %2$s is on patch.mliem.com.,你使用的是版本 %1$s。patch.mliem.com 上是 %2$s.
+Update downloads it and installs it over this app.,“更新”会下载并覆盖安装此应用.

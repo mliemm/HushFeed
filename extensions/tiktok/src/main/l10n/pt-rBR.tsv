@@ -3292,3 +3292,14 @@ The microphone couldn't start. Close apps that use it and try again.	Não foi po
 LIVE noise suppression	Supressão de ruído na LIVE
 Turns down steady background noise like fans, air conditioning and traffic when you use the Bluetooth microphone. Strong removes more but can make your voice sound thinner.	Diminui ruídos de fundo constantes, como ventiladores, ar-condicionado e trânsito, quando você usa o microfone Bluetooth. Forte remove mais, mas pode deixar sua voz mais fina.
 Strong	Forte
+Save in one tap from Download	Salvar com um toque em Baixar
+A tap on Download in the share sheet saves at once: every photo of a carousel, the image of a photo post without its sound, or the video, each the way your settings here say. Off, TikTok's own pickers and questions come back.	Um toque em Baixar na folha de compartilhamento salva na hora: cada foto de um carrossel, a imagem de uma publicação de fotos sem o som dela, ou o vídeo, cada um como as suas configurações aqui dizem. Desligado, os seletores e perguntas do TikTok voltam.
+Check for new builds of this app	Procurar novas compilações deste app
+Once a day when TikTok opens, ask patch.mliem.com if a newer build of TikTok is out and offer to install it. The request carries a token for this app and nothing about you.	Uma vez por dia, ao abrir o TikTok, perguntar a patch.mliem.com se há uma compilação mais nova do TikTok e oferecer instalá-la. A solicitação leva um token deste app e nada sobre você.
+Check for an update now	Procurar uma atualização agora
+Ask patch.mliem.com for a newer build of this app and offer to install it. Works even with the daily check off.	Pedir a patch.mliem.com uma compilação mais nova deste app e oferecer instalá-la. Funciona mesmo com a verificação diária desligada.
+This build has no update server set up	Sem servidor de atualização configurado
+Couldn't read this app's version. Reopen TikTok.	Não foi possível ler a versão. Reabra o TikTok.
+Checking patch.mliem.com	Consultando patch.mliem.com
+You have build %1$s. %2$s is on patch.mliem.com.	Você tem a compilação %1$s. %2$s está em patch.mliem.com.
+Update downloads it and installs it over this app.	Atualizar baixa e instala por cima deste app.

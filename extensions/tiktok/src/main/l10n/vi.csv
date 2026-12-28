@@ -3117,3 +3117,14 @@ The microphone couldn't start. Close apps that use it and try again.,Không th�
 LIVE noise suppression,Khử tiếng ồn cho LIVE
 "Turns down steady background noise like fans, air conditioning and traffic when you use the Bluetooth microphone. Strong removes more but can make your voice sound thinner.","Giảm tiếng ồn nền đều đặn như quạt, điều hòa và xe cộ khi bạn dùng micrô Bluetooth. Mạnh lọc được nhiều hơn nhưng có thể làm giọng bạn mỏng hơn."
 Strong,Mạnh
+Save in one tap from Download,Lưu bằng một lần chạm từ Tải xuống
+"A tap on Download in the share sheet saves at once: every photo of a carousel, the image of a photo post without its sound, or the video, each the way your settings here say. Off, TikTok's own pickers and questions come back.","Một lần chạm vào Tải xuống trong bảng chia sẻ sẽ lưu ngay: mọi ảnh của vòng ảnh, ảnh của bài đăng ảnh không kèm âm thanh, hoặc video, mỗi thứ theo cài đặt của bạn ở đây. Tắt, trình chọn và câu hỏi của chính TikTok quay lại."
+Check for new builds of this app,Tìm bản dựng mới của ứng dụng này
+"Once a day when TikTok opens, ask patch.mliem.com if a newer build of TikTok is out and offer to install it. The request carries a token for this app and nothing about you.","Mỗi ngày một lần khi TikTok mở, hỏi patch.mliem.com xem đã có bản dựng TikTok mới hơn chưa và mời cài đặt. Yêu cầu mang một token cho ứng dụng này và không có gì về bạn."
+Check for an update now,Kiểm tra cập nhật ngay
+Ask patch.mliem.com for a newer build of this app and offer to install it. Works even with the daily check off.,Hỏi patch.mliem.com một bản dựng mới hơn của ứng dụng này và mời cài đặt. Vẫn hoạt động khi đã tắt kiểm tra hằng ngày.
+This build has no update server set up,Bản dựng này chưa đặt máy chủ cập nhật
+Couldn't read this app's version. Reopen TikTok.,Không đọc được phiên bản. Mở lại TikTok.
+Checking patch.mliem.com,Đang hỏi patch.mliem.com
+You have build %1$s. %2$s is on patch.mliem.com.,Bạn có bản dựng %1$s. %2$s đang ở patch.mliem.com.
+Update downloads it and installs it over this app.,Cập nhật tải nó xuống và cài đè lên ứng dụng này.

@@ -179,7 +179,7 @@ public final class SiteUpdate {
                 return false;
             }
             if (installed <= 0) {
-                Utils.showToastLong(L10n.t(context, "Could not read this app's version"));
+                Utils.showToastLong(L10n.t(context, "Couldn't read this app's version. Reopen TikTok."));
                 return false;
             }
             Settings.UPDATE_CHECKED_AT.save(clock.now());

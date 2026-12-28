@@ -3292,3 +3292,14 @@ The microphone couldn't start. Close apps that use it and try again.	Mikrofon i�
 LIVE noise suppression	LIVE üçün küy azaltma
 Turns down steady background noise like fans, air conditioning and traffic when you use the Bluetooth microphone. Strong removes more but can make your voice sound thinner.	Bluetooth mikrofonundan istifadə edəndə ventilyator, kondisioner və nəqliyyat kimi sabit fon küyünü azaldır. Güclü rejim daha çox təmizləyir, amma səsini daha nazik edə bilər.
 Strong	Güclü
+Save in one tap from Download	Yüklə-dən bir toxunuşla saxla
+A tap on Download in the share sheet saves at once: every photo of a carousel, the image of a photo post without its sound, or the video, each the way your settings here say. Off, TikTok's own pickers and questions come back.	Paylaşma vərəqindəki Yüklə-yə bir toxunuş dərhal saxlayır: karuselin hər fotosu, foto göndərişinin şəkli səsi olmadan və ya video, hər biri buradakı ayarlarının dediyi kimi. Söndürüldükdə TikTok-un öz seçiciləri və sualları qayıdır.
+Check for new builds of this app	Bu tətbiqin yeni buraxılışlarını yoxla
+Once a day when TikTok opens, ask patch.mliem.com if a newer build of TikTok is out and offer to install it. The request carries a token for this app and nothing about you.	Gündə bir dəfə TikTok açılarkən patch.mliem.com-dan TikTok-un daha yeni buraxılışı olub-olmadığını soruş və quraşdırmağı təklif et. Sorğu bu tətbiq üçün token daşıyır və sənin haqqında heç nə daşımır.
+Check for an update now	İndi yeniləmə yoxla
+Ask patch.mliem.com for a newer build of this app and offer to install it. Works even with the daily check off.	patch.mliem.com-dan bu tətbiqin daha yeni buraxılışını istə və quraşdırmağı təklif et. Gündəlik yoxlama söndürülmüş olsa da işləyir.
+This build has no update server set up	Bu buraxılışda yeniləmə serveri qurulmayıb
+Couldn't read this app's version. Reopen TikTok.	Versiya oxunmadı. TikTok-u yenidən açın.
+Checking patch.mliem.com	patch.mliem.com soruşulur
+You have build %1$s. %2$s is on patch.mliem.com.	Səndə %1$s buraxılışı var. patch.mliem.com-da %2$s var.
+Update downloads it and installs it over this app.	Yenilə onu endirir və bu tətbiqin üzərinə quraşdırır.

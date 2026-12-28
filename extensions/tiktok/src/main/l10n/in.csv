@@ -3119,3 +3119,14 @@ The microphone couldn't start. Close apps that use it and try again.,"Mikrofon t
 LIVE noise suppression,Peredam bising LIVE
 "Turns down steady background noise like fans, air conditioning and traffic when you use the Bluetooth microphone. Strong removes more but can make your voice sound thinner.","Mengurangi bising latar yang tetap seperti kipas, AC, dan lalu lintas saat kamu memakai mikrofon Bluetooth. Kuat meredam lebih banyak, tapi bisa membuat suaramu terdengar lebih tipis."
 Strong,Kuat
+Save in one tap from Download,Simpan sekali ketuk dari Unduh
+"A tap on Download in the share sheet saves at once: every photo of a carousel, the image of a photo post without its sound, or the video, each the way your settings here say. Off, TikTok's own pickers and questions come back.","Satu ketukan pada Unduh di lembar bagikan langsung menyimpan: setiap foto carousel, gambar postingan foto tanpa suaranya, atau video, masing-masing sesuai pengaturanmu di sini. Mati, pemilih dan pertanyaan TikTok sendiri kembali."
+Check for new builds of this app,Periksa build baru aplikasi ini
+"Once a day when TikTok opens, ask patch.mliem.com if a newer build of TikTok is out and offer to install it. The request carries a token for this app and nothing about you.","Sekali sehari saat TikTok dibuka, tanya patch.mliem.com apakah ada build TikTok yang lebih baru dan tawarkan untuk memasangnya. Permintaan membawa token untuk aplikasi ini dan tidak ada apa pun tentangmu."
+Check for an update now,Periksa pembaruan sekarang
+Ask patch.mliem.com for a newer build of this app and offer to install it. Works even with the daily check off.,Minta patch.mliem.com build yang lebih baru dari aplikasi ini dan tawarkan untuk memasangnya. Tetap berfungsi meski pemeriksaan harian mati.
+This build has no update server set up,Build ini tidak punya server pembaruan yang disiapkan
+Couldn't read this app's version. Reopen TikTok.,Tidak bisa membaca versi. Buka ulang TikTok.
+Checking patch.mliem.com,Menanyakan patch.mliem.com
+You have build %1$s. %2$s is on patch.mliem.com.,Kamu punya build %1$s. %2$s ada di patch.mliem.com.
+Update downloads it and installs it over this app.,Perbarui mengunduhnya dan memasangnya di atas aplikasi ini.

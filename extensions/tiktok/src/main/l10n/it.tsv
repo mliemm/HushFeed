@@ -3292,3 +3292,14 @@ The microphone couldn't start. Close apps that use it and try again.	Impossibile
 LIVE noise suppression	Soppressione del rumore per le LIVE
 Turns down steady background noise like fans, air conditioning and traffic when you use the Bluetooth microphone. Strong removes more but can make your voice sound thinner.	Abbassa il rumore di fondo costante, come ventilatori, condizionatori e traffico, quando usi il microfono Bluetooth. Forte ne toglie di più, ma può rendere la tua voce più sottile.
 Strong	Forte
+Save in one tap from Download	Salva con un tocco da Scarica
+A tap on Download in the share sheet saves at once: every photo of a carousel, the image of a photo post without its sound, or the video, each the way your settings here say. Off, TikTok's own pickers and questions come back.	Un tocco su Scarica nel pannello di condivisione salva subito: ogni foto di un carosello, l'immagine di un post con foto senza il suo audio, o il video, ognuno come dicono le tue impostazioni qui. Spento, tornano i selettori e le domande di TikTok.
+Check for new builds of this app	Cerca nuove build di questa app
+Once a day when TikTok opens, ask patch.mliem.com if a newer build of TikTok is out and offer to install it. The request carries a token for this app and nothing about you.	Una volta al giorno all'apertura di TikTok, chiedi a patch.mliem.com se c'è una build più recente di TikTok e proponi di installarla. La richiesta porta un token per questa app e nulla su di te.
+Check for an update now	Cerca un aggiornamento ora
+Ask patch.mliem.com for a newer build of this app and offer to install it. Works even with the daily check off.	Chiedi a patch.mliem.com una build più recente di questa app e proponi di installarla. Funziona anche con il controllo giornaliero spento.
+This build has no update server set up	Nessun server di aggiornamento impostato
+Couldn't read this app's version. Reopen TikTok.	Impossibile leggere la versione. Riapri TikTok.
+Checking patch.mliem.com	Interrogazione di patch.mliem.com
+You have build %1$s. %2$s is on patch.mliem.com.	Hai la build %1$s. %2$s è su patch.mliem.com.
+Update downloads it and installs it over this app.	Aggiorna la scarica e la installa sopra questa app.

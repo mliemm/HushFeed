@@ -3292,3 +3292,14 @@ The microphone couldn't start. Close apps that use it and try again.	Mikrofon ba
 LIVE noise suppression	LIVE için gürültü bastırma
 Turns down steady background noise like fans, air conditioning and traffic when you use the Bluetooth microphone. Strong removes more but can make your voice sound thinner.	Bluetooth mikrofonunu kullandığında vantilatör, klima ve trafik gibi sabit arka plan gürültüsünü azaltır. Güçlü daha fazlasını temizler ama sesini daha ince gösterebilir.
 Strong	Güçlü
+Save in one tap from Download	İndir'den tek dokunuşla kaydet
+A tap on Download in the share sheet saves at once: every photo of a carousel, the image of a photo post without its sound, or the video, each the way your settings here say. Off, TikTok's own pickers and questions come back.	Paylaş menüsündeki İndir'e bir dokunuş hemen kaydeder: bir karuselin her fotoğrafı, bir fotoğraf gönderisinin görseli sesi olmadan ya da video, her biri buradaki ayarlarının söylediği gibi. Kapalıyken TikTok'un kendi seçicileri ve soruları geri gelir.
+Check for new builds of this app	Bu uygulamanın yeni derlemelerini ara
+Once a day when TikTok opens, ask patch.mliem.com if a newer build of TikTok is out and offer to install it. The request carries a token for this app and nothing about you.	Günde bir kez TikTok açılırken patch.mliem.com'a TikTok'un daha yeni bir derlemesi çıktı mı diye sor ve kurmayı öner. İstek bu uygulama için bir jeton taşır, seninle ilgili hiçbir şey taşımaz.
+Check for an update now	Şimdi güncelleme ara
+Ask patch.mliem.com for a newer build of this app and offer to install it. Works even with the daily check off.	patch.mliem.com'dan bu uygulamanın daha yeni bir derlemesini iste ve kurmayı öner. Günlük arama kapalıyken de çalışır.
+This build has no update server set up	Bu derlemede güncelleme sunucusu ayarlı değil
+Couldn't read this app's version. Reopen TikTok.	Sürüm okunamadı. TikTok uygulamasını yeniden açın.
+Checking patch.mliem.com	patch.mliem.com soruluyor
+You have build %1$s. %2$s is on patch.mliem.com.	Sende %1$s derlemesi var. patch.mliem.com'da %2$s var.
+Update downloads it and installs it over this app.	Güncelle bunu indirir ve bu uygulamanın üzerine kurar.

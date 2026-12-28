@@ -3295,3 +3295,14 @@ The microphone couldn't start. Close apps that use it and try again.	Микро�
 LIVE noise suppression	Потискане на шума за LIVE
 Turns down steady background noise like fans, air conditioning and traffic when you use the Bluetooth microphone. Strong removes more but can make your voice sound thinner.	Намалява постоянния фонов шум като вентилатори, климатици и трафик, когато използвате Bluetooth микрофона. Силното премахва повече, но може да направи гласа ви по-тънък.
 Strong	Силна
+Save in one tap from Download	Запазване с едно докосване от „Изтегляне“
+A tap on Download in the share sheet saves at once: every photo of a carousel, the image of a photo post without its sound, or the video, each the way your settings here say. Off, TikTok's own pickers and questions come back.	Едно докосване на „Изтегляне“ в листа за споделяне запазва веднага: всяка снимка от карусел, изображението на публикация със снимки без звука ѝ или видеото, всяко както казват настройките ти тук. Изключено, изборниците и въпросите на TikTok се връщат.
+Check for new builds of this app	Търсене на нови издания на това приложение
+Once a day when TikTok opens, ask patch.mliem.com if a newer build of TikTok is out and offer to install it. The request carries a token for this app and nothing about you.	Веднъж на ден при отваряне на TikTok питай patch.mliem.com дали има по-ново издание на TikTok и предложи да го инсталира. Заявката носи токен за това приложение и нищо за теб.
+Check for an update now	Проверка за актуализация сега
+Ask patch.mliem.com for a newer build of this app and offer to install it. Works even with the daily check off.	Поискай от patch.mliem.com по-ново издание на това приложение и предложи да го инсталира. Работи дори при изключена ежедневна проверка.
+This build has no update server set up	Това издание няма настроен сървър за актуализации
+Couldn't read this app's version. Reopen TikTok.	Версията не можа да се прочете. Отворете TikTok.
+Checking patch.mliem.com	Пита се patch.mliem.com
+You have build %1$s. %2$s is on patch.mliem.com.	Имаш издание %1$s. На patch.mliem.com е %2$s.
+Update downloads it and installs it over this app.	„Актуализиране“ го изтегля и го инсталира върху това приложение.

@@ -3295,3 +3295,14 @@ The microphone couldn't start. Close apps that use it and try again.	เริ�
 LIVE noise suppression	ลดเสียงรบกวนสำหรับ LIVE
 Turns down steady background noise like fans, air conditioning and traffic when you use the Bluetooth microphone. Strong removes more but can make your voice sound thinner.	ลดเสียงรบกวนพื้นหลังที่ดังต่อเนื่อง เช่น พัดลม แอร์ และเสียงรถ เมื่อใช้ไมโครโฟน Bluetooth แบบแรงจะลดได้มากกว่าแต่อาจทำให้เสียงของคุณบางลง
 Strong	แรง
+Save in one tap from Download	บันทึกด้วยการแตะครั้งเดียวจากดาวน์โหลด
+A tap on Download in the share sheet saves at once: every photo of a carousel, the image of a photo post without its sound, or the video, each the way your settings here say. Off, TikTok's own pickers and questions come back.	การแตะดาวน์โหลดในแผ่นแชร์จะบันทึกทันที: ทุกภาพของภาพชุด ภาพของโพสต์ภาพโดยไม่มีเสียง หรือวิดีโอ ตามที่การตั้งค่าของคุณที่นี่กำหนด ปิดอยู่ ตัวเลือกและคำถามของ TikTok เองจะกลับมา
+Check for new builds of this app	ตรวจหาบิลด์ใหม่ของแอปนี้
+Once a day when TikTok opens, ask patch.mliem.com if a newer build of TikTok is out and offer to install it. The request carries a token for this app and nothing about you.	วันละครั้งเมื่อเปิด TikTok ให้ถาม patch.mliem.com ว่ามีบิลด์ TikTok ใหม่กว่าหรือไม่ และเสนอติดตั้งให้ คำขอพาโทเคนของแอปนี้ไปด้วยและไม่มีอะไรเกี่ยวกับคุณ
+Check for an update now	ตรวจหาการอัปเดตตอนนี้
+Ask patch.mliem.com for a newer build of this app and offer to install it. Works even with the daily check off.	ขอ patch.mliem.com ให้ส่งบิลด์ใหม่กว่าของแอปนี้และเสนอติดตั้งให้ ใช้ได้แม้ปิดการตรวจรายวันอยู่
+This build has no update server set up	บิลด์นี้ยังไม่ได้ตั้งเซิร์ฟเวอร์อัปเดต
+Couldn't read this app's version. Reopen TikTok.	อ่านเวอร์ชันไม่ได้ เปิด TikTok ใหม่
+Checking patch.mliem.com	กำลังถาม patch.mliem.com
+You have build %1$s. %2$s is on patch.mliem.com.	คุณมีบิลด์ %1$s บน patch.mliem.com มี %2$s
+Update downloads it and installs it over this app.	อัปเดตจะดาวน์โหลดและติดตั้งทับแอปนี้

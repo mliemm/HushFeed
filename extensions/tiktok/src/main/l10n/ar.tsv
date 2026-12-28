@@ -3563,3 +3563,14 @@ The microphone couldn't start. Close apps that use it and try again.	تعذّر 
 LIVE noise suppression	كتم الضوضاء في البث المباشر
 Turns down steady background noise like fans, air conditioning and traffic when you use the Bluetooth microphone. Strong removes more but can make your voice sound thinner.	يخفض الضوضاء الثابتة في الخلفية مثل المراوح والمكيفات وحركة المرور عند استخدام ميكروفون البلوتوث. يزيل الخيار القوي ضوضاء أكثر لكنه قد يجعل صوتك أرفع.
 Strong	قوي
+Save in one tap from Download	الحفظ بلمسة واحدة من تنزيل
+A tap on Download in the share sheet saves at once: every photo of a carousel, the image of a photo post without its sound, or the video, each the way your settings here say. Off, TikTok's own pickers and questions come back.	لمسة على تنزيل في ورقة المشاركة تحفظ فورًا: كل صورة في مجموعة صور، أو صورة منشور صور دون صوته، أو الفيديو، كلٌّ كما تقوله إعداداتك هنا. عند الإيقاف تعود منتقي TikTok وأسئلته.
+Check for new builds of this app	البحث عن إصدارات جديدة من هذا التطبيق
+Once a day when TikTok opens, ask patch.mliem.com if a newer build of TikTok is out and offer to install it. The request carries a token for this app and nothing about you.	مرة واحدة يوميًا عند فتح TikTok، اسأل patch.mliem.com إن كان هناك إصدار أحدث من TikTok واعرض تثبيته. يحمل الطلب رمزًا لهذا التطبيق ولا شيء عنك.
+Check for an update now	البحث عن تحديث الآن
+Ask patch.mliem.com for a newer build of this app and offer to install it. Works even with the daily check off.	اطلب من patch.mliem.com إصدارًا أحدث من هذا التطبيق واعرض تثبيته. يعمل حتى مع إيقاف الفحص اليومي.
+This build has no update server set up	هذا الإصدار ليس له خادم تحديثات معد
+Couldn't read this app's version. Reopen TikTok.	تعذّرت قراءة الإصدار. أعد فتح TikTok.
+Checking patch.mliem.com	جارٍ سؤال patch.mliem.com
+You have build %1$s. %2$s is on patch.mliem.com.	لديك الإصدار %1$s. و%2$s على patch.mliem.com.
+Update downloads it and installs it over this app.	تحديث ينزّله ويثبّته فوق هذا التطبيق.
