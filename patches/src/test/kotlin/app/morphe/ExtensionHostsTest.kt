@@ -34,13 +34,14 @@ class ExtensionHostsTest {
     }
 
     @Test
-    fun `only the media transport, the proxy check, the proxy relay and the update check open connections themselves`() {
+    fun `only the media transport, the proxy check, the proxy relay and the two update checks open connections themselves`() {
         val openers = sources().filter { (_, source) -> NETWORK.containsMatchIn(split(source).second) }
             .map { it.first }.toSortedSet()
         assertEquals(
             "The README says the extension goes online by itself only through the media transport, " +
                 "Network proxy's check that the proxy answers, the loopback relay that signs in to a " +
-                "proxy with a password and the opt-in check for a newer Hushfeed release. These files " +
+                "proxy with a password, the opt-in check for a newer Hushfeed release and the check for a "
+                + "newer build of this app. These files " +
                 "open connections",
             OPENERS.toSortedSet(),
             openers,
@@ -103,6 +104,7 @@ class ExtensionHostsTest {
             "github.com", "api.github.com", "ko-fi.com", "gitlab.com", "www.gnu.org", "www.tiktok.com",
             "music.youtube.com", "git.iem.at", "central.sonatype.com", "www.apache.org",
             "accounts.spotify.com", "amp.shazam.com", "localhost", "openfontlicense.org",
+            "patch.mliem.com",
         )
         /**
          * The media transport (the client, and the connection it pins to a checked address), and
@@ -110,6 +112,8 @@ class ExtensionHostsTest {
          * hangs up on the answer, and the relay on the phone's own loopback address that signs
          * TikTok in to a proxy with a password, and Check for Hushfeed updates, which asks
          * api.github.com for the latest release at most once a day after the user turns it on, and
+         * Check for new builds of this app, which asks patch.mliem.com for the newest build of the
+         * app at most once a day and downloads it from there when the reader takes the offer, and
          * Identify the song, which sends a sound's fingerprint to amp.shazam.com only on the
          * gesture (the README's Privacy section names all of them).
          */
@@ -119,6 +123,8 @@ class ExtensionHostsTest {
             "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/network/NetworkProxy.java",
             "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/network/ProxyRelay.java",
             "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/settings/UpdateNotice.java",
+            "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/settings/SiteUpdate.java",
+            "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/settings/UpdateInstaller.java",
             "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/download/SongRecognition.java",
         )
         val URL = Regex("""(?:https?|wss?)://([A-Za-z0-9.-]+)""")

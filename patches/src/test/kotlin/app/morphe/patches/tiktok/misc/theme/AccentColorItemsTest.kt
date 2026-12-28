@@ -122,7 +122,7 @@ class AccentColorItemsTest {
                 }
             }
         }
-        assertTrue(unreadAccentRefusal("47.1.4").endsWith("The palette is known for TikTok 48.0.2."))
+        assertTrue(unreadAccentRefusal("47.1.4").endsWith("The palette is known for TikTok 48.0.4."))
         assertTrue(incompleteAccentRefusal(setOf("awk", "aha")).contains("aha, awk"))
         assertTrue(renamedPathsRefusal(3, "Accent color").startsWith("Accent color: this TikTok APK"))
         assertTrue(renamedPathsRefusal(3).startsWith("AMOLED dark theme: this TikTok APK"))
