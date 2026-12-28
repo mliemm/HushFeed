@@ -52,6 +52,9 @@ foreach ($entry in [Environment]::GetEnvironmentVariables('User').GetEnumerator(
 }
 if (-not $env:ANDROID_HOME) { $env:ANDROID_HOME = Join-Path $env:LOCALAPPDATA 'Android/Sdk' }
 $env:PATH = (Join-Path $env:ANDROID_HOME 'platform-tools') + ';' + $env:PATH
+# A fork publishes its own release, where the account running this has admin. Unset keeps the
+# upstream repo, so a checkout of this script still releases where it always did.
+if ($env:HUSHFEED_RELEASE_REPOSITORY) { $Repo.Repository = $env:HUSHFEED_RELEASE_REPOSITORY }
 $env:BUILD_QUEUE_PRIORITY = 'release'
 if ($env:BUILD_QUEUE_SCRIPT -and (Test-Path -LiteralPath $env:BUILD_QUEUE_SCRIPT -PathType Leaf)) { . $env:BUILD_QUEUE_SCRIPT }
 
