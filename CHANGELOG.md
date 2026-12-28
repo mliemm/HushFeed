@@ -35,6 +35,7 @@ Every Hushfeed release, newest first.
 * `Hold TikTok's save button to download` now works when you're signed out too. Signed out, TikTok gives the save button a tap and no long press at all, so holding it did nothing. A tap on it still does what it did before (#499).
 * `Show the room ID and your connection` can leave parts off the line now. Pick the room ID, ping, latency or download speed in the new `Hide parts of the room line` row right under it. In a LIVE, a tap on the line shrinks it to a small dot that stays out of the way from room to room, and a tap on the dot brings it back. Copying the room ID moved to a long press on the line (#534).
 * A tap on `Download` in the share sheet now saves in one go: every photo of a carousel, the image of a photo post (its sound only if you asked for sounds), or the video. TikTok's photo picker and its image-or-video question are gone from the way. The new `Save in one tap from Download` switch in Hushfeed settings > Downloads starts on; turn it off and a tap is TikTok's own flow again.
+* Saving a live photo from a comment saves its clip with the default patch set. The clip only ran when `Advanced downloads` was patched in as well, so a plain `Downloads` patch saved the still and dropped the motion. It follows `Downloads` now, which is the patch that adds it (#169).
 
 ## 0.85.0 (2026-11-24)
 

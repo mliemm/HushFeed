@@ -48,7 +48,11 @@ public final class CommentLivePhotoSaver {
     /** Called as TikTok saves the photo at {@code index} of {@code comment}'s images. */
     public static void saveClip(Object comment, int index) {
         try {
-            if (!SettingsStatus.advancedDownloadsEnabled) return;
+            // The Downloads patch installs this hook and is the patch the clip is documented
+            // under, so its own flag is the gate. Advanced downloads is a separate patch that
+            // starts off, and reading it here left the clip unsaved for everyone who kept the
+            // default patch set.
+            if (!SettingsStatus.downloadEnabled) return;
             List<String> urls = clipUrls(comment, index);
             HookStatus.bound(HOOK_FAMILY, urls.isEmpty() ? "still only" : "clip found");
             if (urls.isEmpty()) return;

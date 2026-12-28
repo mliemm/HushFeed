@@ -79,11 +79,11 @@ public class CommentLivePhotoSaverTest {
     @Before public void setUp() {
         Utils.setContext(RuntimeEnvironment.getApplication());
         HookStatus.clear();
-        downloadsWereEnabled = SettingsStatus.advancedDownloadsEnabled;
+        downloadsWereEnabled = SettingsStatus.downloadEnabled;
     }
 
     @After public void tearDown() {
-        SettingsStatus.advancedDownloadsEnabled = downloadsWereEnabled;
+        SettingsStatus.downloadEnabled = downloadsWereEnabled;
         HookStatus.clear();
     }
 
@@ -110,20 +110,20 @@ public class CommentLivePhotoSaverTest {
     }
 
     @Test public void aStillIsNotedAndLeftToTikTok() {
-        SettingsStatus.advancedDownloadsEnabled = true;
+        SettingsStatus.downloadEnabled = true;
         CommentLivePhotoSaver.saveClip(new Comment(Arrays.asList(new Image(null))), 0);
         assertTrue(report(), report().contains("comment live photo: 1 found, 0 missing"));
     }
 
     @Test public void aRenamedImageListIsNamedInTheExport() {
-        SettingsStatus.advancedDownloadsEnabled = true;
+        SettingsStatus.downloadEnabled = true;
         CommentLivePhotoSaver.saveClip(new RenamedComment(), 0);
         assertTrue(report(), report().contains("comment live photo: 1 found, 1 missing"));
         assertTrue(report(), report().contains("getImageList or imageList"));
     }
 
     @Test public void withoutStorageOnAndroid9TheClipIsAskedForBeforeAnyFetch() {
-        SettingsStatus.advancedDownloadsEnabled = true;
+        SettingsStatus.downloadEnabled = true;
         Shadows.shadowOf(RuntimeEnvironment.getApplication())
                 .denyPermissions(Manifest.permission.WRITE_EXTERNAL_STORAGE);
         ShadowToast.reset();
@@ -144,7 +144,7 @@ public class CommentLivePhotoSaverTest {
      * toast with the photo released again.
      */
     @Test public void aLivePhotoFetchesItsClipOnceAndSaysSoWhenTheFetchFails() throws Exception {
-        SettingsStatus.advancedDownloadsEnabled = true;
+        SettingsStatus.downloadEnabled = true;
         Shadows.shadowOf(RuntimeEnvironment.getApplication())
                 .grantPermissions(Manifest.permission.WRITE_EXTERNAL_STORAGE);
         assertEquals(0, MediaJobScheduler.queuedJobs() + MediaJobScheduler.runningJobs());
@@ -191,7 +191,7 @@ public class CommentLivePhotoSaverTest {
     }
 
     @Test public void withTheDownloadsPatchOffNothingIsReadOrNoted() {
-        SettingsStatus.advancedDownloadsEnabled = false;
+        SettingsStatus.downloadEnabled = false;
         CommentLivePhotoSaver.saveClip(new Comment(Arrays.asList(
                 new Image(new LivePhotoInfo(Arrays.asList("https://v.example/clip.mp4"))))), 0);
         assertTrue(report(), !report().contains("comment live photo"));
