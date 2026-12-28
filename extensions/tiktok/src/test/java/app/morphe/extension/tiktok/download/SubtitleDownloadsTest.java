@@ -238,6 +238,7 @@ public class SubtitleDownloadsTest {
         @Override public int delete(Uri uri, String selection, String[] args) { deleted++; return 1; }
     }
     @Test @Config(sdk = 30) public void scopedStorageUsesSubtitleCollectionAndProviderAssignedNameAndCleansFailures() throws Exception {
+        HostFileSystem.assumeRenameOverACommittedFile();
         var context = RuntimeEnvironment.getApplication();
         Provider provider = new Provider();
         var info = new android.content.pm.ProviderInfo();

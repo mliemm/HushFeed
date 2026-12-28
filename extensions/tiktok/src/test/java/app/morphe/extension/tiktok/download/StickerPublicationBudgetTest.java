@@ -149,6 +149,7 @@ public class StickerPublicationBudgetTest {
     @Test public void mp4RechecksSpaceBetweenEncodedSamples() throws Exception { exercise(Kind.MP4, Capacity.AFTER_BYTES); }
 
     private void exercise(Kind kind, Capacity capacity) throws Exception {
+        HostFileSystem.assumeRenameOverACommittedFile();
         Volume.capacity = capacity;
         Object refused = save(kind);
         boolean reportedSuccess = ReflectionHelpers.getField(refused, "success");

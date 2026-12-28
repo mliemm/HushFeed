@@ -217,6 +217,7 @@ public class RecordingQuarantineTest {
 
     @Test
     public void linkedMetadataIsNotReadAndPayloadLinksCannotEscapeRawExport() throws Exception {
+        HostFileSystem.assumeCanonicalPathResolvesLinks();
         String id = "0123456789abcdef0123456789abcdef";
         File directory = broken(id), outside = files.newFile("outside-linked-data");
         Files.write(outside.toPath(), new byte[] {42});
@@ -311,6 +312,7 @@ public class RecordingQuarantineTest {
 
     @Test
     public void aLinkedUuidDirectoryCannotBeOpenedOrHideOtherOwners() throws Exception {
+        HostFileSystem.assumeCanonicalPathResolvesLinks();
         File directory = files.newFolder("outside-directory"),
                 outside = new File(directory, "source.ts");
         Files.write(outside.toPath(), ORIGINAL);
