@@ -37,7 +37,7 @@ import org.robolectric.annotation.LooperMode;
 @LooperMode(LooperMode.Mode.PAUSED)
 public class InboxLayoutLifecycleTest {
     /**
-     * TikTok 47.0.3's names, two of the 46.2.3 names they replaced (v15, vid) and the wrapper
+     * TikTok 48.0.4's names, two of the 46.2.3 names they replaced (v15, vid) and the wrapper
      * every 47.0.3 chat cell shares (zci). Either older name put back into InboxFilter as a
      * fallback would resolve here and fail the test that says it is never tried. The other
      * 46.2.3 names are not registered, so this class would not notice one of them coming back;
@@ -45,7 +45,7 @@ public class InboxLayoutLifecycleTest {
      * 47.4.3's header, l92, is registered on the header so a list lookup going back to it fails
      * the header tests.
      */
-    private static final String[] RESOURCE_NAMES = {"48.0.2:osf", "47.4.3:l92", "48.0.2:q8z", "48.0.2:u_4", "48.0.2:g65", "48.0.2:x1u",
+    private static final String[] RESOURCE_NAMES = {"48.0.4:osf", "47.4.3:l92", "48.0.4:q8z", "48.0.4:u_4", "48.0.4:g65", "48.0.4:x1u",
             "user_name", "48.0.4:v5x", "48.0.4:bzf", "48.0.4:wak", "tv_request_unread_count", "48.0.4:orj", "zci", "48.0.4:fo_",
             "48.0.4:kup", "48.0.4:l95", "v15", "vid", "48.0.4:l93"};
     private final List<Inbox> inboxes = new ArrayList<>();

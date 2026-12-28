@@ -147,10 +147,10 @@ public class AndroidTargetChangesGuardTest {
     /**
      * Addresses written into the payload, and what is done with them.
      *
-     * <p>Three are fetched: the opt-in update check's api.github.com address (#377), Spotify's
-     * sign-in page (SpotifyWebLogin, in a WebView) and Shazam's tag address (SongRecognition),
-     * whose public certificates are logged like any public CA's, so none needs a Certificate
-     * Transparency opt-out. Every URL the media transport opens arrives from TikTok's own model objects, is
+     * <p>Four are fetched: the opt-in update check's api.github.com address (#377), the site
+     * update check's patch.mliem.com address, Spotify's sign-in page (SpotifyWebLogin, in a
+     * WebView) and Shazam's tag address (SongRecognition), whose public certificates are logged
+     * like any public CA's, so none needs a Certificate Transparency opt-out. Every URL the media transport opens arrives from TikTok's own model objects, is
      * required to be https, and is re-resolved and re-checked on every redirect hop, so there is
      * no host list in this repository to opt out of Certificate Transparency even if one were
      * wanted. A CT refusal arrives as an SSLHandshakeException, which is not in
@@ -201,6 +201,12 @@ public class AndroidTargetChangesGuardTest {
                 "fetched: the update check, only with Check for Hushfeed updates on, at most "
                         + "once a day, one GET with no redirect followed; GitHub's certificates "
                         + "are publicly logged, so CT enforcement passes it (#377)");
+        REVIEWED_ADDRESSES.put("https://patch.mliem.com/u/tiktok/latest.json",
+                "fetched: the site update check, only with Check for new builds of this app on, "
+                        + "at most once a day, one GET with no redirect followed and the answer's "
+                        + "own address checked against this host before anything is downloaded; "
+                        + "the host answers with a Google Trust Services certificate, which is "
+                        + "publicly logged, so CT enforcement passes it");
         REVIEWED_ADDRESSES.put("https://amp.shazam.com/discovery/v5/en/US/android/-/tag/",
                 "fetched: Identify the song, one POST of a sound's fingerprint (no audio) "
                         + "only when the reader picks the gesture, no redirect followed and no "
